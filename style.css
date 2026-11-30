@@ -767,3 +767,17 @@ video.cover-img{width:100%; height:100%; object-fit:cover; display:block}
 .sysmap figure img{width:100%; height:auto; display:block; border:1px solid rgba(0,0,0,.12); background:#fff}
 .sysmap .links-row{margin:0}
 .sysmap figcaption{font:400 11px/1.4 var(--f-mono); color:var(--ink-3); text-transform:uppercase; letter-spacing:.04em}
+
+/* ---------- Prototype space (project pages) ---------- */
+.proto-wrap{margin-top:56px; border-top:1px solid var(--rule); padding-top:10px}
+.proto-frame{position:relative; width:100%; aspect-ratio:16/10; overflow:hidden; border:1px solid var(--rule);
+  background-color:#F3F3F1; background-image:radial-gradient(rgba(0,0,0,.09) 1px, transparent 1.2px); background-size:22px 22px}
+.proto-frame iframe{position:absolute; inset:0; width:100%; height:100%; border:0; background:#F3F3F1}
+.proto-empty,.proto-loading{position:absolute; inset:0; display:grid; place-content:center; justify-items:center; gap:10px; margin:0; text-align:center}
+.proto-kicker{margin:0; font:500 11px/1 var(--f-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3)}
+.proto-soon{margin:0; font:400 clamp(30px,4vw,54px)/.9 var(--f-display); text-transform:uppercase; letter-spacing:-.03em; color:var(--ink)}
+.proto-loading{font:400 12px var(--f-mono); color:var(--ink-3)}
+.proto-frame:not(.is-loading) .proto-loading{display:none}
+.proto-actions{display:flex; justify-content:flex-end; margin-top:12px}
+.proto-actions a{font:500 11px var(--f-mono); letter-spacing:.06em; text-transform:uppercase; text-decoration:underline; text-underline-offset:4px}
+@media (max-width:720px){ .proto-frame{aspect-ratio:3/4} }

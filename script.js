@@ -519,24 +519,26 @@
     });
   }
 
-  /* ---------- Figma embed ---------- */
-  const toEmbed = url => 'https://www.figma.com/embed?embed_host=share&url=' + encodeURIComponent(url);
-  const isFigma = url => /^https:\/\/([\w-]+\.)?figma\.com\/(file|design|proto|board|deck|slides)\//.test(url.trim());
-  $$('.figma').forEach(box => {
-    const mount = url => {
-      box.innerHTML = `<iframe title="${box.dataset.title || 'Figma file'}" src="${toEmbed(url)}" loading="lazy" allowfullscreen></iframe>`;
-      const open = document.getElementById(box.id + '-open');
-      if (open) { open.href = url; open.hidden = false; }
-    };
-    const url = (box.dataset.figma || '').trim();
-    if (url) { mount(url); return; }
-    const form = $('form', box), input = $('input', box), err = $('.figma-err', box);
-    form?.addEventListener('submit', e => {
-      e.preventDefault();
-      if (!isFigma(input.value)) { err.textContent = 'That doesn’t look like a Figma link. Copy it from Share → Copy link in Figma.'; input.focus(); return; }
-      mount(input.value.trim());
-    });
-    input?.addEventListener('input', () => { if (err.textContent) err.textContent = ''; });
+  /* ---------- Prototype embed ----------
+     Each project page has <div class="proto-frame" data-prototype="">. Put the prototype link there.
+     Figma prototype/design links are turned into Figma's embed; any other embed URL is used as-is. */
+  const protoSrc = raw => {
+    let url = raw.trim();
+    const m = url.match(/src=["']([^"']+)["']/); if (m) url = m[1];          // a whole <iframe> was pasted
+    if (/^https:\/\/(embed\.figma\.com|www\.figma\.com\/embed)/.test(url)) return url;
+    if (/^https:\/\/([\w-]+\.)?figma\.com\/(proto|design|file|board|deck|slides)\//.test(url))
+      return 'https://www.figma.com/embed?embed_host=share&url=' + encodeURIComponent(url);
+    return url;
+  };
+  $$('.proto-frame').forEach(box => {
+    const raw = (box.dataset.prototype || '').trim();
+    if (!raw) return;                                                        // stays on "Coming soon"
+    const src = protoSrc(raw);
+    box.classList.add('is-loading');
+    box.innerHTML = `<p class="proto-loading">Loading prototype…</p><iframe title="${box.dataset.title || 'Prototype'}" src="${src}" loading="lazy" allow="fullscreen; clipboard-write" allowfullscreen></iframe>`;
+    $('iframe', box).addEventListener('load', () => box.classList.remove('is-loading'));
+    const open = document.getElementById(box.id + '-open');
+    if (open) { open.href = /figma\.com/.test(raw) && !/embed/.test(raw) ? raw : src; open.hidden = false; }
   });
 
   /* ---------- Copy email ---------- */
