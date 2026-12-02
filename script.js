@@ -535,7 +535,7 @@
     if (!raw) return;                                                        // stays on "Coming soon"
     const src = protoSrc(raw);
     box.classList.add('is-loading');
-    box.innerHTML = `<p class="proto-loading">Loading prototype…</p><iframe title="${box.dataset.title || 'Prototype'}" src="${src}" loading="lazy" allow="fullscreen; clipboard-write" allowfullscreen></iframe>`;
+    box.innerHTML = `<p class="proto-loading">Loading…</p><iframe title="${box.dataset.title || 'Prototype'}" src="${src}" loading="lazy" allow="fullscreen; clipboard-write" allowfullscreen></iframe>`;
     $('iframe', box).addEventListener('load', () => box.classList.remove('is-loading'));
     const open = document.getElementById(box.id + '-open');
     if (open) { open.href = /figma\.com/.test(raw) && !/embed/.test(raw) ? raw : src; open.hidden = false; }
