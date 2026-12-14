@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WCM Squad · E‑scooter rental app for White Carbon Motors · Sahil Pawar</title>
+<meta name="description" content="UX/UI and service design case study — WCM Squad, a social e‑scooter rental app for White Carbon Motors, Gandhinagar." />
+<link rel="stylesheet" href="vendor/rubik.css" />
+<script src="vendor/tailwind-browser.js"></script>
+<style type="text/tailwindcss">
+  @theme {
+    --color-black: #000000;
+    --color-wcm: #0F0F0F;
+    --color-charcoal: #2F2F2F;
+    --color-card: #232323;
+    --color-volt: #BBFF00;
+    --color-grey: #808080;
+    --color-paper: #F4F4F4;
+    --font-sans: "Rubik Variable", ui-sans-serif, system-ui, sans-serif;
+  }
+  @layer components {
+    .frame { @apply mx-auto w-full max-w-[1360px] px-2; }
+    .blk { @apply relative overflow-hidden rounded-2xl; }
+    .tag { @apply inline-flex items-center rounded-full border border-white/30 px-3.5 py-1 text-[10px] uppercase tracking-[0.08em] text-white/80; }
+    .tag-k { @apply inline-flex items-center rounded-full border border-black/25 px-3.5 py-1 text-[10px] uppercase tracking-[0.08em] text-black/70; }
+    .note { @apply text-[10px] font-medium uppercase leading-[1.35] tracking-[0.02em]; }
+    .phone { @apply relative shrink-0 overflow-hidden rounded-[38px] border-[6px] border-[#111] bg-white shadow-[0_30px_60px_-20px_rgba(0,0,0,.45)]; aspect-ratio: 390 / 844; }
+    .phone .scr { @apply h-full overflow-y-auto; scrollbar-width: none; }
+    .phone .scr::-webkit-scrollbar { display: none; }
+    .phone img { @apply block min-h-full w-full object-cover object-top; }
+    .widget { @apply absolute overflow-hidden rounded-[18px] shadow-[0_24px_50px_-18px_rgba(0,0,0,.35)]; }
+    .widget img { @apply block w-full; }
+  }
+</style>
+<style>
+  :root { --vh: 1vh; }
+  html { scroll-behavior: smooth; }
+  body { font-feature-settings: "ss01"; }
+  .up { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+  .up.in { opacity: 1; transform: none; }
+  .kb { animation: kb 18s ease-in-out infinite alternate; }
+  @keyframes kb { to { transform: scale(1.08) translate(-1%, -1%); } }
+  .notif { opacity: 0; transform: translateY(18px) scale(.98); transition: all .7s cubic-bezier(.2,.8,.2,1); }
+  .notif.show { opacity: 1; transform: none; }
+  .orb { transition: transform .6s ease, filter .6s ease; }
+  .orb.listening { animation: breathe 1.4s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: scale(1.08) rotate(8deg); filter: saturate(1.4); } }
+  .caret::after { content: "|"; margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .swap { transition: opacity .3s ease; }
+  .dots { background-image: radial-gradient(rgba(255,255,255,.9) 1.2px, transparent 1.4px); background-size: 12px 12px; -webkit-mask: radial-gradient(circle, #000 45%, transparent 70%); mask: radial-gradient(circle, #000 45%, transparent 70%); opacity: .8; }
+  .pill-in { opacity: 0; transform: translateX(16px); transition: all .6s ease; }
+  .pill-in.in { opacity: 1; transform: none; }
+  .grid-bg { background-image: linear-gradient(rgba(0,0,0,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.14) 1px, transparent 1px); background-size: 74px 74px; background-position: center; }
+  .big-num { font-size: clamp(160px, 30vw, 420px); line-height: .8; letter-spacing: -.06em; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .up, .notif, .pill-in { opacity: 1; transform: none; transition: none; }
+    .kb, .orb.listening, .caret::after { animation: none; }
+  }
+</style>
+</head>
+
+<body class="bg-black font-sans text-white antialiased selection:bg-volt selection:text-black">
+<main class="frame space-y-2 py-2">
+
+<!-- 01 · HERO PHOTO ---------------------------------------------------- -->
+<section class="blk h-[calc(var(--vh)*62)] min-h-[420px] md:h-[calc(var(--vh)*86)]">
+  <video id="heroVid" class="absolute inset-0 h-full w-full object-cover object-[50%_40%]" src="img/hero.mp4" poster="img/riders.webp" autoplay muted loop playsinline aria-label="Two riders on WCM scooters along the Gandhinagar riverfront"></video>
+  <button id="vidToggle" type="button" class="absolute bottom-6 right-5 z-10 rounded-full border border-white/30 bg-black/30 px-3 py-1 text-[10px] uppercase tracking-wider text-white/80 backdrop-blur md:right-8" aria-label="Pause video">Pause</button>
+  <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/30"></div>
+  <div class="absolute left-5 top-5 flex items-center gap-3 md:left-8 md:top-7">
+    <img src="img/squad-logo.png" alt="" class="h-9 w-9 rounded-full" />
+    <span class="note text-white/80">WCM Squad<br />Case study · 2025</span>
+  </div>
+  <p class="note absolute right-5 top-5 max-w-[220px] text-right text-white/70 md:right-8 md:top-7">E‑scooter rental for<br />White Carbon Motors,<br />Gandhinagar</p>
+  <div class="absolute bottom-6 left-5 right-5 flex flex-wrap items-end justify-between gap-4 md:bottom-8 md:left-8 md:right-8">
+    <h1 class="text-[13vw] font-semibold leading-[.85] tracking-[-.04em] md:text-[120px]">Ride. Belong.<br /><span class="text-volt">Level up.</span></h1>
+    <p class="note mb-10 max-w-[230px] text-white/70">UX research · Service design<br />UI design · NIFT Gandhinagar M.Des</p>
+  </div>
+</section>
+
+<!-- 02 · ABOUT + TEAM -------------------------------------------------- -->
+<section class="grid gap-2 md:grid-cols-2">
+  <div class="blk flex min-h-[560px] flex-col items-center justify-between bg-black px-6 py-10 text-center md:px-16">
+    <span class="tag">About the client</span>
+    <div class="up text-[22px] leading-[1.25] md:text-[26px]">
+      <p>White Carbon Motors builds electric scooters, smart batteries and clean energy networks for fast‑growing Indian cities.</p>
+      <p class="mt-6">Its mission is to <em class="text-volt">drive urban change through sustainable innovation</em>, and help people move cleaner, smarter and on their own terms.</p>
+    </div>
+    <p class="text-[11px] text-volt">Solving the first &amp; last mile.</p>
+  </div>
+
+  <div class="blk min-h-[560px] bg-charcoal">
+    <img src="img/team.webp" alt="The WCM team with O3 scooters outside the Gandhinagar office" class="absolute inset-0 h-full w-full object-cover object-[52%_50%]" />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+    <div id="notif" class="notif absolute bottom-6 left-1/2 flex w-[min(92%,360px)] -translate-x-1/2 items-center gap-3 rounded-2xl border border-white/15 bg-black/55 p-3 pr-4 backdrop-blur-md">
+      <img src="img/squad-logo.png" alt="" class="h-11 w-11 rounded-xl" />
+      <div class="min-w-0 flex-1">
+        <div class="flex justify-between text-[10px] text-white/50"><span>WCM SQUAD</span><span>now</span></div>
+        <p class="text-sm font-medium">Your O3 is <span id="eta">2:00</span> away</p>
+        <p class="text-[10px] text-white/60">Affordable · Sustainable · Convenient</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · HAND + PHONE -------------------------------------------------- -->
+<section class="blk h-[calc(var(--vh)*70)] min-h-[480px] md:h-[calc(var(--vh)*92)]">
+  <img src="img/hand-phone.webp" alt="A hand holding a phone showing the WCM Squad GNLU station screen" class="absolute inset-0 h-full w-full object-cover object-[45%_40%]" />
+  <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/75 to-transparent"></div>
+  <span class="tag absolute left-5 top-5 border-black/30 text-black/70 md:left-8 md:top-7">WCM Squad in real life</span>
+  <p class="note absolute right-5 top-5 max-w-[200px] text-right text-black/60 md:right-8 md:top-7">Station details first.<br />Helmet warning before<br />you walk over.</p>
+  <h2 class="up absolute bottom-8 left-0 right-0 px-6 text-center text-[28px] font-medium leading-[1.15] tracking-[-.02em] md:bottom-14 md:text-[46px]">
+    An app that feels as light<br /><span class="text-volt">as the scooter</span> you’re about to ride.
+  </h2>
+</section>
+
+<!-- 04 · DESK + VOICE BOOKING ----------------------------------------- -->
+<section class="grid gap-2 md:grid-cols-2">
+  <div class="blk min-h-[520px]">
+    <img src="img/desk.webp" alt="Phone with the WCM Squad splash screen on a desk" class="absolute inset-0 h-full w-full object-cover" />
+    <span class="tag absolute left-5 top-5 border-black/30 bg-white/60 text-black/70 backdrop-blur">Launch screen</span>
+  </div>
+
+  <div class="blk flex min-h-[520px] flex-col items-center justify-center bg-[#DCDBE3] px-6 py-12 text-white">
+    <span class="tag absolute left-1/2 top-6 -translate-x-1/2 border-white/70 text-white">AI voice booking · concept</span>
+    <button id="mic" type="button" class="relative mt-6 grid place-items-center rounded-full outline-none focus-visible:ring-4 focus-visible:ring-volt" aria-label="Try voice booking">
+      <span class="dots pointer-events-none absolute -inset-8 rounded-full md:-inset-10" aria-hidden="true"></span>
+      <video id="orb" class="orb relative h-[104px] w-[104px] rounded-full object-cover shadow-[0_30px_60px_-25px_rgba(60,60,90,.45)] md:h-[120px] md:w-[120px]" src="img/orb.mp4" poster="img/orb-poster.webp" autoplay muted loop playsinline></video>
+    </button>
+    <p id="vState" class="mt-8 text-base font-semibold tracking-[.06em] drop-shadow-[0_1px_2px_rgba(0,0,0,.15)]">TAP TO TALK</p>
+    <p id="vText" class="mt-1 h-5 text-xs text-white/90 drop-shadow-[0_1px_2px_rgba(0,0,0,.15)]">Tell me where you want to go</p>
+    <div id="vResult" class="mt-5 flex h-11 w-[min(90%,300px)] items-center justify-center rounded-full bg-white/35 text-xs text-white backdrop-blur">—</div>
+  </div>
+</section>
+
+<!-- 05 · BRAND MARK + HANDLEBAR --------------------------------------- -->
+<section class="blk bg-black pt-14 text-center">
+  <img src="img/wcm-logo.webp" alt="White Carbon Motors logo" class="mx-auto h-20 w-auto object-contain md:h-24" />
+  <p class="mt-4 text-lg text-white/70">White Carbon Motors</p>
+  <div class="relative mt-6 h-[calc(var(--vh)*38)] min-h-[260px] overflow-hidden">
+    <img src="img/handlebar.webp" alt="O3 handlebar and digital display lit at night" class="absolute inset-0 h-full w-full object-cover" />
+    <div class="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black to-transparent"></div>
+  </div>
+</section>
+
+<!-- 06 · PROCESS ------------------------------------------------------- -->
+<section class="blk bg-black px-6 pb-24 pt-10 md:px-10">
+  <p class="up mx-auto max-w-[620px] text-center text-[22px] leading-[1.3] md:text-[28px]">
+    From station visits to the final screen — how we moved through <span class="text-volt">five phases of listening, mapping and building</span> <span class="text-white/45">to make renting a scooter feel social.</span>
+  </p>
+  <div class="mx-auto mt-16 grid max-w-[1060px] grid-cols-2 gap-2 md:grid-cols-5">
+    <article class="rounded-xl bg-card p-3 md:mb-20">
+      <div class="flex justify-between border-b border-white/15 pb-2 text-[11px] uppercase"><span>Discovery</span><span class="text-white/50">6 days</span></div>
+      <ul class="mt-3 space-y-1.5 text-[11px] text-white/70"><li class="rounded-md bg-white/10 px-2 py-1">40+ papers</li><li class="rounded-md bg-white/10 px-2 py-1">Station visits</li><li class="rounded-md bg-white/10 px-2 py-1">32 interviews</li><li class="rounded-md bg-white/10 px-2 py-1">Yulu · Lime · Bird</li></ul>
+    </article>
+    <article class="rounded-xl bg-volt p-3 text-black md:mt-20">
+      <div class="flex justify-between border-b border-black/20 pb-2 text-[11px] uppercase"><span>Synthesis</span></div>
+      <ul class="mt-3 space-y-1.5 text-[11px]"><li class="rounded-md bg-black/10 px-2 py-1">6P system map</li><li class="rounded-md bg-black/10 px-2 py-1">Iceberg model</li><li class="rounded-md bg-black/10 px-2 py-1">Causal loops</li></ul>
+    </article>
+    <article class="rounded-xl bg-card p-3 md:mb-20">
+      <div class="flex justify-between border-b border-white/15 pb-2 text-[11px] uppercase"><span>Co‑design</span></div>
+      <ul class="mt-3 space-y-1.5 text-[11px] text-white/70"><li class="rounded-md bg-white/10 px-2 py-1">HMW workshops</li><li class="rounded-md bg-white/10 px-2 py-1">Journey maps</li><li class="rounded-md bg-white/10 px-2 py-1">Service blueprint</li></ul>
+    </article>
+    <article class="rounded-xl bg-volt p-3 text-black md:mt-20">
+      <div class="flex justify-between border-b border-black/20 pb-2 text-[11px] uppercase"><span>UX design</span></div>
+      <ul class="mt-3 space-y-1.5 text-[11px]"><li class="rounded-md bg-black/10 px-2 py-1">Heuristic audit</li><li class="rounded-md bg-black/10 px-2 py-1">User flows</li><li class="rounded-md bg-black/10 px-2 py-1">Wireframes</li></ul>
+    </article>
+    <article class="col-span-2 rounded-xl bg-card p-3 md:col-span-1 md:mb-20">
+      <div class="flex justify-between border-b border-white/15 pb-2 text-[11px] uppercase"><span>UI design</span></div>
+      <ul class="mt-3 space-y-1.5 text-[11px] text-white/70"><li class="rounded-md bg-white/10 px-2 py-1">Colour &amp; type</li><li class="rounded-md bg-white/10 px-2 py-1">27 hi‑fi screens</li><li class="rounded-md bg-white/10 px-2 py-1">Prototype</li></ul>
+    </article>
+  </div>
+</section>
+
+<!-- 07 · USER RESEARCH ------------------------------------------------- -->
+<section class="blk bg-black px-5 pb-16 md:px-6">
+  <div class="grid gap-10 md:grid-cols-[1fr_1.4fr]">
+    <div>
+      <span class="tag">User research</span>
+      <h2 class="up mt-4 text-[34px] font-medium leading-[1.05] tracking-[-.02em] md:text-[44px]">What do riders<br />actually want?</h2>
+      <p class="mt-2 max-w-[300px] text-xs text-white/60">We rode, waited and talked at Kudasan, iACE–PDEU and GNLU stations and at the GIDC assembly plant.</p>
+      <div class="mt-12 space-y-7">
+        <div><p class="text-[44px] font-medium leading-none text-volt"><span data-count="32">0</span></p><p class="mt-1 text-[11px] text-white/50">semi‑structured interviews<br />students, gig workers, staff</p></div>
+        <div><p class="text-[44px] font-medium leading-none text-volt"><span data-count="3">0</span></p><p class="mt-1 text-[11px] text-white/50">rental stations observed<br />over peak and night hours</p></div>
+        <div><p class="text-[44px] font-medium leading-none text-volt"><span data-count="5">0</span></p><p class="mt-1 text-[11px] text-white/50">system gaps found<br />with the 6P map</p></div>
+      </div>
+    </div>
+    <div>
+      <span class="tag">Key insights</span>
+      <div class="mt-4 space-y-2">
+        <article class="up rounded-xl bg-card p-5"><div class="flex items-start justify-between"><p class="text-[11px] text-volt">01</p><span class="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] text-white/60">Pain point</span></div><p class="mt-2 text-lg font-medium leading-snug">Riders don’t mind the scooter.<br />They mind the empty station.</p><p class="mt-2 text-xs text-white/45">Bikes were often out for repair and batteries moved by hand — with no way to check before walking over.</p></article>
+        <article class="up rounded-xl bg-card p-5"><div class="flex items-start justify-between"><p class="text-[11px] text-volt">02</p><span class="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] text-white/60">Behaviour</span></div><p class="mt-2 text-lg font-medium leading-snug">The old app was opened to book,<br />then deleted from memory.</p><p class="mt-2 text-xs text-white/45">Nothing to come back to between rides: no history, no progress, no people.</p></article>
+        <article class="up rounded-xl bg-card p-5"><div class="flex items-start justify-between"><p class="text-[11px] text-volt">03</p><span class="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] text-white/60">Safety</span></div><p class="mt-2 text-lg font-medium leading-snug">Night rides felt exposed.</p><p class="mt-2 text-xs text-white/45">Weak brakes, missing mirrors, no helmet at the station and no SOS in the app.</p></article>
+        <article class="up rounded-xl bg-card p-5"><div class="flex items-start justify-between"><p class="text-[11px] text-volt">04</p><span class="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] text-white/60">Identity</span></div><p class="mt-2 text-lg font-medium leading-snug">Students ride for each other,<br />not just to get somewhere.</p><p class="mt-2 text-xs text-white/45">Evening rides, campus groups, pride in the route — none of it lived in the product.</p></article>
+      </div>
+    </div>
+  </div>
+  <div class="mt-10 grid items-center gap-3 md:grid-cols-[1fr_1.4fr]">
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2"><span class="tag">Methods</span><span class="text-[11px] text-white/50">Ethnography</span><span class="text-[11px] text-white/50">Interviews</span><span class="text-[11px] text-white/50">Benchmarking</span><span class="text-[11px] text-white/50">System mapping</span></div>
+    <p class="rounded-full bg-volt px-5 py-2.5 text-[13px] font-medium text-black">The insight that drove everything: riders don’t want a better scooter. They want a crew.</p>
+  </div>
+</section>
+
+<!-- 08 · PROBLEM DEFINITION ------------------------------------------- -->
+<section class="blk bg-white px-5 py-16 text-black md:px-16">
+  <div class="text-center">
+    <span class="tag-k">Problem definition</span>
+    <h2 class="up mt-4 text-[30px] font-normal tracking-[-.01em] md:text-[34px]">One insight drove everything.</h2>
+  </div>
+  <div class="mx-auto mt-14 grid max-w-[860px] gap-4 rounded-2xl bg-volt p-6 md:grid-cols-2 md:p-6">
+    <div class="flex flex-col justify-center">
+      <p class="text-[11px]">Problem statement</p>
+      <p class="mt-2 text-lg font-semibold leading-snug">Young riders want to belong somewhere — and no rental app in the city was designed for that.</p>
+    </div>
+    <ol id="pills" class="space-y-2.5 text-[13px]">
+      <li class="pill-in rounded-full bg-[#F4F4F4] px-5 py-2.5 shadow-[0_8px_18px_-10px_rgba(0,0,0,.35)]"><span class="mr-3 text-black/40">01</span>No live availability → no trust.</li>
+      <li class="pill-in rounded-full bg-[#F4F4F4] px-5 py-2.5 shadow-[0_8px_18px_-10px_rgba(0,0,0,.35)]" style="transition-delay:.15s"><span class="mr-3 text-black/40">02</span>Booking‑only app → no reason to return.</li>
+      <li class="pill-in rounded-full bg-[#F4F4F4] px-5 py-2.5 shadow-[0_8px_18px_-10px_rgba(0,0,0,.35)]" style="transition-delay:.3s"><span class="mr-3 text-black/40">03</span>No safety layer, no community.</li>
+    </ol>
+  </div>
+  <div class="mt-12 text-center">
+    <span class="tag-k">How might we</span>
+    <p class="up mx-auto mt-4 max-w-[460px] text-[22px] leading-[1.2]">How might we design an e‑scooter rental app that feels social, safe and fully transparent?</p>
+    <a href="#ride" class="mt-5 inline-flex rounded-full bg-volt px-6 py-2 text-[11px] font-medium">We designed WCM Squad as the answer</a>
+  </div>
+</section>
+
+<!-- 09 · RIDE COMPLETE STAGE (white, floating UI) ---------------------- -->
+<section id="ride" class="blk bg-white text-black">
+  <div class="flex items-center justify-between p-5 md:p-7"><span class="tag-k">Ride complete screen</span><p class="note hidden max-w-[260px] text-right text-black/60 md:block">The end of a ride is the moment people feel good — so it pays out XP, badges and a card worth sharing.</p></div>
+  <div class="relative mx-auto h-[720px] max-w-[1100px] md:h-[820px]">
+    <p class="big-num pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 select-none font-semibold text-black/[.04]">+180</p>
+    <div class="phone absolute left-1/2 top-10 w-[280px] -translate-x-1/2 md:w-[320px]"><div class="scr"><img src="screens/ride-complete.webp" alt="Ride complete screen" /></div></div>
+    <div class="widget parallax left-[2%] top-[18%] hidden w-[250px] md:block" data-depth="18"><img src="ui/xp.webp" alt="+180 XP card" /></div>
+    <div class="widget parallax right-[2%] top-[42%] hidden w-[240px] md:block" data-depth="-14"><img src="ui/badges.webp" alt="Badges unlocked card" /></div>
+    <p class="note absolute bottom-[22%] left-[4%] hidden max-w-[210px] text-black/60 md:block">Big number, one line of context — “320 XP to Level 13” turns a finished ride into the next one.</p>
+    <p class="note absolute right-[4%] top-[18%] hidden max-w-[200px] text-black/60 md:block">Badges carry the squad culture: Night Rider, Eco Warrior.</p>
+  </div>
+</section>
+
+<!-- 10 · PHOTO + STATION LIST ----------------------------------------- -->
+<section class="grid gap-2 md:grid-cols-2">
+  <div class="blk min-h-[620px]">
+    <img src="img/team.webp" alt="Riders with WCM scooters" class="absolute inset-0 h-full w-full object-cover object-[8%_50%]" />
+    <span class="tag absolute bottom-5 left-5 bg-black/30 backdrop-blur">Squad culture</span>
+  </div>
+  <div class="blk flex min-h-[620px] flex-col items-center justify-center bg-wcm p-8">
+    <span class="tag absolute left-1/2 top-6 -translate-x-1/2">Station finder</span>
+    <div class="phone mt-8 w-[260px]"><div class="scr"><img src="screens/nearby-stations.webp" alt="Nearby stations" /></div></div>
+    <p class="note mt-6 max-w-[300px] text-center text-white/55">Each station is a card: photo, bikes left, walk time, distance. Nearest one wears the badge.</p>
+  </div>
+</section>
+
+<!-- 11 · INTERACTIVE PROTOTYPE ---------------------------------------- -->
+<section id="proto" class="blk bg-paper px-5 py-14 text-black md:px-14">
+  <div class="grid items-center gap-12 md:grid-cols-[1fr_auto]">
+    <div>
+      <span class="tag-k">Prototype · tap through</span>
+      <h2 class="up mt-4 text-[40px] font-medium leading-none tracking-[-.03em] md:text-[64px]">Take a ride.</h2>
+      <p class="mt-4 max-w-[340px] text-sm text-black/60">Nine screens, one booking. Tap the phone or pick a step.</p>
+      <ol id="steps" class="mt-8 max-w-[460px] divide-y divide-black/10 border-y border-black/10 text-sm"></ol>
+    </div>
+    <div class="flex flex-col items-center gap-4">
+      <button id="pPhone" type="button" class="phone w-[280px] cursor-pointer md:w-[300px]" aria-label="Next screen"><div class="scr pointer-events-none"><img id="pImg" class="swap" src="screens/home.webp" alt="Prototype screen" /></div></button>
+      <div class="flex items-center gap-2 text-xs">
+        <button id="pPrev" type="button" class="rounded-full border border-black/20 px-4 py-2">Back</button>
+        <span id="pCount" class="w-12 text-center text-black/50">1 / 9</span>
+        <button id="pNext" type="button" class="rounded-full bg-black px-4 py-2 text-volt">Next</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · RIDE PLANNER (toggle) + NIGHT SCREENS ------------------------- -->
+<section class="grid gap-2 md:grid-cols-2">
+  <div class="blk flex min-h-[640px] flex-col items-center justify-center bg-volt p-8 text-black">
+    <span class="tag-k absolute left-5 top-5">Ride planner</span>
+    <p class="note absolute right-5 top-5 max-w-[180px] text-right text-black/60">Choose time, not distance. Places change with it.</p>
+    <div class="mt-6 inline-flex rounded-full bg-black p-1" role="group" aria-label="Ride duration">
+      <button type="button" data-d="duration-30" class="dur rounded-full px-4 py-1.5 text-xs text-white/70">30 min</button>
+      <button type="button" data-d="duration-1h" class="dur rounded-full bg-volt px-4 py-1.5 text-xs font-medium text-black" aria-pressed="true">1 hour</button>
+      <button type="button" data-d="duration-2h" class="dur rounded-full px-4 py-1.5 text-xs text-white/70">2 hours</button>
+    </div>
+    <div class="phone mt-5 w-[260px]"><div class="scr"><img id="dImg" class="swap" src="screens/duration-1h.webp" alt="Ride duration, 1 hour" /></div></div>
+  </div>
+  <div class="blk relative flex min-h-[640px] items-center justify-center bg-wcm p-8">
+    <span class="tag absolute left-5 top-5">Before &amp; during the ride</span>
+    <div class="flex items-center gap-4">
+      <div class="phone w-[220px] -rotate-2 md:w-[240px]"><div class="scr"><img src="screens/safety-check.webp" alt="Pre-ride safety check" /></div></div>
+      <div class="phone hidden w-[220px] translate-y-10 rotate-2 lg:block lg:w-[240px]"><div class="scr"><img src="screens/live-ride.webp" alt="Live ride map with SOS" /></div></div>
+    </div>
+    <p class="note absolute bottom-5 left-5 max-w-[240px] text-white/55">Helmet, lights, brakes — checked before Start Ride unlocks. SOS stays one tap away on the map.</p>
+  </div>
+</section>
+
+<!-- 13 · BRAND ------------------------------------------------------- -->
+<section class="blk grid-bg flex h-[calc(var(--vh)*46)] min-h-[320px] items-center justify-center bg-volt text-black">
+  <span class="tag-k absolute left-5 top-5">Branding</span>
+  <div class="flex items-center gap-4 md:gap-8">
+    <img src="img/squad-logo.png" alt="WCM Squad mark" class="h-20 w-20 rounded-full md:h-36 md:w-36" />
+    <p class="text-[56px] font-semibold leading-none tracking-[-.05em] md:text-[140px]">Squad</p>
+  </div>
+</section>
+
+<section class="grid gap-2 md:grid-cols-2">
+  <div class="grid gap-2">
+    <div class="blk flex h-[300px] items-center justify-center bg-white">
+      <span class="tag-k absolute left-5 top-5">App icon</span>
+      <img src="img/squad-logo.png" alt="" class="h-28 w-28 rounded-[28px] bg-black p-1 shadow-[0_20px_40px_-12px_rgba(187,255,0,.6)]" />
+    </div>
+    <div class="blk flex h-[300px] items-center justify-center bg-[#E7E7E7]">
+      <span class="tag-k absolute left-5 top-5">Store card</span>
+      <div class="flex items-center gap-4 rounded-2xl bg-white p-3 pr-6 text-black shadow-lg">
+        <img src="img/squad-logo.png" alt="" class="h-14 w-14 rounded-xl bg-black p-0.5" />
+        <div><p class="font-semibold">WCM Squad</p><p class="text-[11px] text-black/50">Ride. Belong. Level up.</p><span class="mt-1.5 inline-block rounded-full bg-black px-4 py-0.5 text-[10px] font-semibold text-volt">GET</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="blk flex min-h-[608px] items-center justify-center bg-wcm">
+    <span class="tag absolute left-5 top-5">Splash</span>
+    <div class="phone w-[250px]"><div class="scr"><img src="screens/splash.webp" alt="Splash screen" /></div></div>
+  </div>
+</section>
+
+<!-- palette (project frame layout) -->
+<section class="grid h-[520px] grid-cols-4 grid-rows-2 gap-2 md:h-[480px] md:grid-cols-[1fr_1fr_.72fr_1.24fr]">
+  <button type="button" data-hex="#0F0F0F" class="sw blk row-span-2 flex flex-col justify-between border border-white/15 bg-wcm p-4 text-left text-[11px]"><span class="text-white/70">WCM Black</span><span class="text-white/50">0F0F0F</span></button>
+  <button type="button" data-hex="#BBFF00" class="sw blk row-span-2 flex flex-col justify-between bg-volt p-4 text-left text-[11px] text-black"><span>Electric Green</span><span>BBFF00</span></button>
+  <button type="button" data-hex="#FFFFFF" class="sw blk flex flex-col justify-between bg-white p-4 text-left text-[11px] text-black"><span>Pure White</span><span>FFFFFF</span></button>
+  <button type="button" data-hex="#808080" class="sw blk row-span-2 flex flex-col justify-between bg-grey p-4 text-left text-[11px] text-black"><span>Mid Grey</span><span>808080</span></button>
+  <button type="button" data-hex="#2F2F2F" class="sw blk flex flex-col justify-between bg-charcoal p-4 text-left text-[11px]"><span>Charcoal Grey</span><span class="text-white/60">2F2F2F</span></button>
+</section>
+<p class="py-1 text-center text-[10px] uppercase tracking-wider text-white/35">Rubik · tap a colour to copy <span id="copied" class="text-volt"></span></p>
+
+<!-- 14 · CULT ID (black) --------------------------------------------- -->
+<section class="blk relative flex min-h-[760px] items-center justify-center bg-black py-16">
+  <span class="tag absolute left-5 top-5">Cult ID</span>
+  <p class="note absolute right-5 top-5 hidden max-w-[240px] text-right text-white/55 md:block">KYC reframed as identity. Level, streak, badges and squad tags — the profile is the reward.</p>
+  <div class="phone w-[290px]"><div class="scr"><img src="screens/cult-id-profile.webp" alt="Cult ID profile" /></div></div>
+  <div class="widget parallax left-[6%] top-[30%] hidden w-[300px] md:block" data-depth="16"><img src="ui/level.webp" alt="Level progress" /></div>
+  <div class="widget parallax bottom-[18%] right-[6%] hidden w-[280px] md:block" data-depth="-12"><img src="ui/stats.webp" alt="Crew miles, day streak and badges" /></div>
+</section>
+
+<!-- 15 · MODEL SPECIFICATIONS (white) -------------------------------- -->
+<section class="blk bg-white px-5 py-14 text-black md:px-10">
+  <h2 class="text-center text-[24px] tracking-[.02em] md:text-[30px]">MODEL SPECIFICATIONS</h2>
+  <p class="mt-1 text-center text-[11px] text-black/50">WCM O3 · the scooter behind the app</p>
+  <div class="mt-10 grid items-center gap-8 md:grid-cols-[220px_1fr_240px]">
+    <dl id="specs" class="grid grid-cols-2 gap-x-6 gap-y-3 text-[11px] md:grid-cols-1">
+      <div><dt class="font-semibold">Top speed</dt><dd><span data-count="25">0</span> km/h</dd></div>
+      <div><dt class="font-semibold">Range</dt><dd><span data-count="60">0</span> km / charge</dd></div>
+      <div><dt class="font-semibold">Rated power</dt><dd><span data-count="250">0</span> W BLDC motor</dd></div>
+      <div><dt class="font-semibold">Battery</dt><dd>48V 20AH | 48V 24AH, portable</dd></div>
+      <div><dt class="font-semibold">Loading capacity</dt><dd><span data-count="120">0</span> kg</dd></div>
+      <div><dt class="font-semibold">Brakes</dt><dd>Front disc | rear drum</dd></div>
+      <div><dt class="font-semibold">Suspension</dt><dd>Hydraulic telescopic front | dual shocker rear</dd></div>
+      <div><dt class="font-semibold">Controller</dt><dd>Smart controller | electronic ABS</dd></div>
+      <div><dt class="font-semibold">Display</dt><dd>5" digital LCD</dd></div>
+      <div><dt class="font-semibold">Tyres</dt><dd>3"10" tubeless</dd></div>
+    </dl>
+    <img src="img/scooter-xray.webp" alt="X‑ray render of the O3 scooter showing wiring from battery to motor" class="mx-auto w-full max-w-[460px]" />
+    <img src="img/scooter-photo.webp" alt="WCM O3 scooter" class="w-full rounded-[40px] object-cover" />
+  </div>
+</section>
+
+<!-- 16 · MARKET ------------------------------------------------------ -->
+<section class="blk bg-black px-5 py-16 md:px-10">
+  <h2 class="text-center text-[26px] font-medium text-volt md:text-[32px]">Case study insights</h2>
+  <p class="mt-2 text-center text-xs text-white/45">Five Indian micro‑mobility players, and what each taught us.</p>
+  <div class="mx-auto mt-10 grid max-w-[980px] gap-px overflow-hidden rounded-2xl bg-white/10 sm:grid-cols-2 lg:grid-cols-5">
+    <div class="bg-black p-5"><p class="text-[11px] text-white/40">01</p><p class="mt-6 font-medium">Yulu</p><p class="mt-1 text-[11px] text-white/50">Dockless B2C rentals; real‑time availability done well.</p></div>
+    <div class="bg-black p-5"><p class="text-[11px] text-white/40">02</p><p class="mt-6 font-medium">Bounce Infinity</p><p class="mt-1 text-[11px] text-white/50">Moved from rentals to selling scooters with swappable batteries.</p></div>
+    <div class="bg-black p-5"><p class="text-[11px] text-white/40">03</p><p class="mt-6 font-medium">Zypp Electric</p><p class="mt-1 text-[11px] text-white/50">B2B EV‑as‑a‑service for delivery fleets.</p></div>
+    <div class="bg-black p-5"><p class="text-[11px] text-white/40">04</p><p class="mt-6 font-medium">Vogo</p><p class="mt-1 text-[11px] text-white/50">Dock‑based model; high infra cost and low use led it to scale down.</p></div>
+    <div class="bg-black p-5"><p class="text-[11px] text-white/40">05</p><p class="mt-6 font-medium">eBikeGo</p><p class="mt-1 text-[11px] text-white/50">Franchise rentals aimed at tier‑2 and tier‑3 cities.</p></div>
+  </div>
+  <p class="mx-auto mt-6 max-w-[520px] text-center text-sm text-white/70">None of them treated riders as a community. <span class="text-volt">That became our gap.</span></p>
+</section>
+
+<!-- 17 · COMMUNITY COLLAGE (lime) ------------------------------------ -->
+<section id="collage" class="blk relative h-[640px] bg-volt md:h-[720px]">
+  <span class="tag-k absolute left-5 top-5 z-10">Missions · squads · rewards</span>
+  <div class="widget parallax left-[4%] top-[12%] w-[46%] -rotate-[8deg] md:w-[300px]" data-depth="22"><img src="ui/squad.webp" alt="Night Riders squad card" /></div>
+  <div class="widget parallax right-[5%] top-[8%] w-[44%] rotate-[6deg] md:w-[290px]" data-depth="-16"><img src="ui/mission.webp" alt="Daily commuter mission" /></div>
+  <div class="widget parallax left-[30%] top-[34%] w-[50%] rotate-[3deg] md:left-[36%] md:w-[320px]" data-depth="10"><img src="ui/xp.webp" alt="+180 XP" /></div>
+  <div class="widget parallax bottom-[10%] left-[6%] w-[44%] rotate-[5deg] md:w-[280px]" data-depth="-20"><img src="ui/offer.webp" alt="Daily reward offer" /></div>
+  <div class="widget parallax bottom-[8%] right-[5%] w-[46%] -rotate-[4deg] md:w-[300px]" data-depth="14"><img src="ui/ride-bar.webp" alt="Live ride controls with SOS" /></div>
+  <div class="widget parallax right-[30%] top-[60%] hidden w-[200px] -rotate-[10deg] md:block" data-depth="-8"><img src="ui/battery.webp" alt="Battery 85%" /></div>
+</section>
+
+<!-- 18 · ALL SCREENS ------------------------------------------------- -->
+<section class="blk bg-white px-4 py-14 text-black md:px-10">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div><span class="tag-k">All screens</span><h2 class="mt-3 text-[32px] font-medium tracking-[-.02em] md:text-[44px]">27 screens, one rider.</h2></div>
+    <div id="tabs" class="flex flex-wrap gap-1" role="tablist"></div>
+  </div>
+  <div id="gallery" class="-mx-4 mt-10 flex snap-x gap-5 overflow-x-auto px-4 pb-3 md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0"></div>
+</section>
+
+<!-- 19 · STRATEGY + CLOSE ------------------------------------------- -->
+<section class="blk bg-wcm px-5 py-16 md:px-10">
+  <div class="grid gap-10 md:grid-cols-[1fr_1.4fr]">
+    <div>
+      <span class="tag">Beyond the app</span>
+      <h2 class="up mt-4 text-[34px] font-medium leading-[1.05] tracking-[-.02em] md:text-[44px]">Three rituals<br />to grow the squad.</h2>
+      <p class="mt-3 max-w-[300px] text-xs text-white/50">The app gives the culture a home. These give it a reason to show up.</p>
+    </div>
+    <div class="divide-y divide-white/10 border-y border-white/10">
+      <details class="group py-5" open><summary class="flex cursor-pointer list-none items-baseline gap-4"><span class="text-[11px] text-volt">01</span><span class="flex-1 text-xl">Pocket Freedom · campus drives</span><span class="text-white/40 transition group-open:rotate-45">+</span></summary><p class="mt-3 pl-8 text-sm text-white/55">Three‑day drives at PDEU, NIFT, IIT‑Gandhinagar and Karnavati: free test rides, QR stations, ten Student Captains per campus and a referral leaderboard.</p></details>
+      <details class="group py-5"><summary class="flex cursor-pointer list-none items-baseline gap-4"><span class="text-[11px] text-volt">02</span><span class="flex-1 text-xl">Green Gandhinagar Silent Ride</span><span class="text-white/40 transition group-open:rotate-45">+</span></summary><p class="mt-3 pl-8 text-sm text-white/55">A monthly mass ride from the riverfront to the gardens, with 1, 5, 15 and 23 km milestones and #SilentRevolution moments.</p></details>
+      <details class="group py-5"><summary class="flex cursor-pointer list-none items-baseline gap-4"><span class="text-[11px] text-volt">03</span><span class="flex-1 text-xl">O3 Night Drifters</span><span class="text-white/40 transition group-open:rotate-45">+</span></summary><p class="mt-3 pl-8 text-sm text-white/55">A late‑night ritual through empty streets. In the app: +30% XP for evening rides and a Night Riders channel.</p></details>
+    </div>
+  </div>
+  <p class="mt-12 text-[11px] text-white/40">Concept‑stage project — outcomes are projected. Pilot KPIs: sign‑ups per campus drive, monthly active riders, repeat‑ride rate, referral ratio, fleet availability.</p>
+</section>
+
+<footer class="blk flex h-[calc(var(--vh)*60)] min-h-[380px] flex-col items-center justify-center bg-black text-center">
+  <p class="text-[44px] font-semibold tracking-[.02em] text-volt md:text-[72px]">THANK YOU</p>
+  <p class="mt-4 text-[11px] text-white/45">Akash · Rohan · Pritam · Sahil · Vaibhav — NIFT Gandhinagar, with White Carbon Motors</p>
+</footer>
+
+</main>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+  const S = (n) => 'screens/' + n + '.webp';
+
+  // hero video: respect reduced motion, add pause control
+  const hv = document.getElementById('heroVid'), vt = document.getElementById('vidToggle');
+  if (reduce) { hv.removeAttribute('autoplay'); hv.pause(); vt.textContent = 'Play'; }
+  if (reduce) { const ob = document.getElementById('orb'); ob.removeAttribute('autoplay'); ob.pause(); }
+  vt.addEventListener('click', () => { if (hv.paused) { hv.play(); vt.textContent = 'Pause'; } else { hv.pause(); vt.textContent = 'Play'; } });
+
+  // reveal, counters, pills
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const el = e.target; io.unobserve(el);
+    if (el.dataset.count) {
+      const end = +el.dataset.count, t0 = performance.now(), d = reduce ? 0 : 1100;
+      const tick = (t) => { const p = d ? Math.min(1, (t - t0) / d) : 1; el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    } else if (el.id === 'pills') el.querySelectorAll('.pill-in').forEach((p) => p.classList.add('in'));
+    else if (el.id === 'notif') { setTimeout(() => el.classList.add('show'), 300); }
+    else el.classList.add('in');
+  }, { threshold: 0.2 }));
+  document.querySelectorAll('.up,[data-count],#pills,#notif').forEach((el) => io.observe(el));
+
+  // live ETA
+  const eta = document.getElementById('eta'); let s = 120;
+  setInterval(() => { s = s > 0 ? s - 1 : 120; eta.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }, 1000);
+
+  // image swap
+  const swap = (img, src, alt) => {
+    if (img.getAttribute('src') === src) return;
+    if (reduce) { img.src = src; img.alt = alt; return; }
+    img.style.opacity = 0;
+    setTimeout(() => { img.onload = () => (img.style.opacity = 1); img.src = src; img.alt = alt; if (img.complete) img.style.opacity = 1; }, 160);
+  };
+
+  // voice booking demo (concept)
+  const mic = document.getElementById('mic'), orb = document.getElementById('orb');
+  const vState = document.getElementById('vState'), vText = document.getElementById('vText'), vRes = document.getElementById('vResult');
+  let busy = false;
+  mic.addEventListener('click', () => {
+    if (busy) return; busy = true;
+    const phrase = 'Take me to Kudasan Lakefront for an hour';
+    orb.classList.add('listening'); vState.textContent = 'LISTENING...'; vText.textContent = ''; vText.classList.add('caret');
+    vRes.textContent = '—'; vRes.className = 'mt-5 flex h-11 w-[min(90%,300px)] items-center justify-center rounded-full bg-white/35 text-xs text-white backdrop-blur';
+    let k = 0;
+    const type = setInterval(() => {
+      vText.textContent = phrase.slice(0, ++k);
+      if (k >= phrase.length) {
+        clearInterval(type); vText.classList.remove('caret');
+        setTimeout(() => {
+          orb.classList.remove('listening'); vState.textContent = 'BOOKED';
+          vRes.innerHTML = '<span class="font-medium">GNLU Station</span>&nbsp;· 3 min walk · 1 hr · ₹100';
+          vRes.className = 'mt-5 flex h-11 w-[min(90%,300px)] items-center justify-center rounded-full bg-black/80 text-xs text-white backdrop-blur';
+          setTimeout(() => { vState.textContent = 'TAP TO TALK'; busy = false; }, 2500);
+        }, 500);
+      }
+    }, reduce ? 0 : 45);
+  });
+
+  // parallax widgets
+  if (!reduce && fine) {
+    document.querySelectorAll('section').forEach((sec) => {
+      const ws = sec.querySelectorAll('.parallax'); if (!ws.length) return;
+      ws.forEach((w) => (w.dataset.base = getComputedStyle(w).transform === 'none' ? '' : getComputedStyle(w).transform));
+      sec.addEventListener('mousemove', (e) => {
+        const r = sec.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        ws.forEach((w) => { const d = +w.dataset.depth; w.style.translate = `${x * d}px ${y * d}px`; });
+      });
+      sec.addEventListener('mouseleave', () => ws.forEach((w) => (w.style.translate = '0 0')));
+      ws.forEach((w) => (w.style.transition = 'translate .4s ease-out'));
+    });
+  }
+
+  // duration toggle
+  const dImg = document.getElementById('dImg');
+  document.querySelectorAll('.dur').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.dur').forEach((x) => { x.className = 'dur rounded-full px-4 py-1.5 text-xs text-white/70'; x.removeAttribute('aria-pressed'); });
+    b.className = 'dur rounded-full bg-volt px-4 py-1.5 text-xs font-medium text-black'; b.setAttribute('aria-pressed', 'true');
+    swap(dImg, S(b.dataset.d), 'Ride duration, ' + b.textContent);
+  }));
+
+  // palette copy
+  const copied = document.getElementById('copied');
+  document.querySelectorAll('.sw').forEach((b) => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.hex); copied.textContent = '· ' + b.dataset.hex + ' copied'; } catch { copied.textContent = '· ' + b.dataset.hex; }
+    setTimeout(() => (copied.textContent = ''), 1600);
+  }));
+
+  // prototype
+  const flow = [['home', 'Open the app'], ['nearby-stations', 'Find a station'], ['station-solo', 'Choose solo or squad'], ['duration-1h', 'Plan your time'], ['payment', 'Pay'], ['safety-check', 'Safety check'], ['live-ride', 'Ride'], ['ride-complete', 'Earn XP'], ['feedback', 'Rate the ride']];
+  const pImg = document.getElementById('pImg'), steps = document.getElementById('steps'), pc = document.getElementById('pCount');
+  let i = 0;
+  flow.forEach(([, l], k) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<button type="button" class="flex w-full items-center gap-4 py-2.5 text-left"><span class="w-6 text-[11px] text-black/40">${String(k + 1).padStart(2, '0')}</span><span class="flex-1">${l}</span><span class="dot h-2 w-2 rounded-full"></span></button>`;
+    li.firstChild.addEventListener('click', () => go(k)); steps.appendChild(li);
+  });
+  const go = (k) => {
+    i = (k + flow.length) % flow.length; swap(pImg, S(flow[i][0]), flow[i][1]);
+    pImg.parentElement.scrollTop = 0; pc.textContent = (i + 1) + ' / ' + flow.length;
+    [...steps.children].forEach((li, n) => { li.firstChild.style.fontWeight = n === i ? 600 : 400; li.querySelector('.dot').style.background = n === i ? '#0F0F0F' : 'transparent'; });
+  };
+  document.getElementById('pPhone').onclick = () => go(i + 1);
+  document.getElementById('pNext').onclick = () => go(i + 1);
+  document.getElementById('pPrev').onclick = () => go(i - 1);
+  go(0);
+
+  // gallery
+  const groups = {
+    'Start': [['splash', 'Splash'], ['sign-in', 'Sign in'], ['verify-otp', 'OTP'], ['onboard-1', 'Rent. Ride. Repeat.'], ['onboard-2', 'Earn XP'], ['onboard-3', 'Ride with squad'], ['create-cult-id', 'Create Cult ID']],
+    'Identity': [['home', 'Home'], ['cult-id-profile', 'Cult ID']],
+    'Book': [['nearby-stations', 'Stations'], ['station-solo', 'Solo ride'], ['station-squad', 'Squad ride'], ['station-iace', 'IACE station'], ['duration-30', '30 min'], ['duration-1h', '1 hour'], ['duration-2h', '2 hours'], ['duration-places', 'Places'], ['payment', 'Payment']],
+    'Ride': [['safety-check', 'Safety check'], ['live-ride', 'Live ride'], ['ride-complete', 'Ride complete'], ['feedback', 'Feedback']],
+    'Squad': [['missions', 'Missions'], ['squads', 'Squads'], ['community-feed', 'Feed'], ['community-chat', 'Chat'], ['offers-rewards', 'Offers']]
+  };
+  const tabs = document.getElementById('tabs'), gal = document.getElementById('gallery');
+  const render = (g) => {
+    gal.innerHTML = groups[g].map(([f, c]) => `<figure class="flex shrink-0 snap-center flex-col items-center gap-2"><div class="phone w-[200px] md:w-[210px]"><div class="scr"><img src="${S(f)}" alt="${c}"></div></div><figcaption class="text-[11px] text-black/50">${c}</figcaption></figure>`).join('');
+    [...tabs.children].forEach((t) => { const on = t.textContent === g; t.setAttribute('aria-selected', on); t.className = 'rounded-full px-4 py-1.5 text-xs ' + (on ? 'bg-black text-volt' : 'border border-black/15 text-black/60 hover:text-black'); });
+  };
+  Object.keys(groups).forEach((g) => { const t = document.createElement('button'); t.type = 'button'; t.role = 'tab'; t.textContent = g; t.onclick = () => render(g); tabs.appendChild(t); });
+  render('Start');
+})();
+</script>
+<script>
+/* When shown inside the portfolio (iframe), size "vh" from the portfolio window
+   and send in-page links (#ride) to the portfolio's scroll. */
+(() => {
+  if (window.parent === window) return;
+  let P; try { P = window.parent; void P.innerHeight; } catch (e) { return; }
+  const setVh = () => document.documentElement.style.setProperty('--vh', (P.innerHeight / 100) + 'px');
+  setVh(); P.addEventListener('resize', setVh);
+  document.documentElement.style.scrollBehavior = 'auto';
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return;
+    const t = document.querySelector(a.getAttribute('href')); if (!t) return;
+    e.preventDefault();
+    const f = window.frameElement; if (!f) return;
+    const y = f.getBoundingClientRect().top + t.getBoundingClientRect().top + P.scrollY;
+    P.scrollTo({ top: y, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>

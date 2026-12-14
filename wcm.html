@@ -58,11 +58,11 @@
   <div class="hero-media" data-reveal="clip">
     <!-- ▼▼ COVER VIDEO ▼▼
          To use your own video: put it in the "videos" folder (MP4, H.264; short loop, under ~8 MB)
-         and change "videos/wcm-loop.mp4" below to its name, e.g. "videos/wcm-hero.mp4".
+         and change "videos/wcm-hero.mp4" below to its name.
          You can delete the .webm line if you only have an MP4. The poster image shows while the video loads. -->
-    <video class="loop-vid" autoplay muted loop playsinline preload="metadata" poster="images/wcm-cover.jpg" aria-label="The team with White Carbon Motors O3 scooters">
-      <source src="videos/wcm-loop.mp4" type="video/mp4">
-      <source src="videos/wcm-loop.webm" type="video/webm">
+    <video class="loop-vid" autoplay muted loop playsinline preload="metadata" poster="images/wcm-hero-poster.jpg" aria-label="Two riders on WCM scooters along the riverfront">
+      <source src="videos/wcm-hero.mp4" type="video/mp4">
+      <source src="videos/wcm-hero.webm" type="video/webm">
     </video>
     <!-- ▲▲ COVER VIDEO ▲▲ -->
   </div>
@@ -74,7 +74,6 @@
     <div class="body"><p>White Carbon Motors (WCM), founded in 2020, is building sustainable mobility and energy systems for fast-growing megacities: electric vehicles, smart batteries and clean energy distribution networks. We mapped its whole ecosystem, from suppliers and stations to riders and policy, to find where the system gets stuck, then co-designed strategies and an app to help it solve the first and last mile commute.</p><p><b class="mono-s">Methods:</b> Organisation &amp; ecosystem mapping, SDG alignment, competitor case studies &amp; SWOT, field visit, ride-alongs, customer segmentation, iceberg model, 4P system map, causal loop diagram, touchpoints, gamification</p></div>
   </section>
 
-  <section class="gallery-wrap" aria-label="Project images"><span class="note hand-in" data-reveal aria-hidden="true">(A closer look)</span><div class="gallery"><figure data-reveal="up"><img src="images/wcm-rides.jpg" width="1400" height="777" alt="Field visits, co-design sessions and night rides with WCM users" loading="lazy" decoding="async"><figcaption>Field visits, co-design sessions and night rides with WCM users</figcaption></figure><figure data-reveal="up"><img src="images/wcm-app.jpg" width="1315" height="1400" alt="WCM app: rider type, KYC, stations, squad rides and booking" loading="lazy" decoding="async"><figcaption>WCM app: rider type, KYC, stations, squad rides and booking</figcaption></figure></div></section>
 
   <section class="sysmap" data-reveal="up" aria-labelledby="sysmap-h">
     <div class="figma-head"><h2 id="sysmap-h">System map of WCM</h2><span class="note" aria-hidden="true">(4P map + causal loops)</span></div>
@@ -92,6 +91,27 @@
     <div class="body"><p>The system map lays WCM out across Profit, People, Process and Product, plus Planet and Place. It shows where value is created (B2B logistics revenue, student rentals, solar charging) and where it breaks (manual battery logistics, breakdowns without on-site repair, limited charging hubs).</p><p>The causal loop diagram explains the dynamics:</p><ul><li><b>B1 Infrastructure Trap</b> (balancing): poor infrastructure → downtime and empty stations → poor service and churn → lost revenue → budget cuts → even less infrastructure.</li><li><b>R2 Cult of Adoption</b> (reinforcing): user satisfaction → loyalty and word of mouth → revenue growth → reinvestment in service quality.</li><li><b>R3 Eco-Hedonic Loop</b> (reinforcing): environmental consciousness and community engagement build feel-good, identity-driven value that keeps people riding.</li></ul></div></section>
   <section class="block" data-reveal="rule" aria-labelledby="thestr-h"><h2 id="thestr-h"><span class="idx">(05)</span>The strategies</h2>
     <div class="body"><h3>Pocket Freedom: the campus mobility strategy</h3><p>3-day campus mobility drives at IIT-G, PDEU, Karnavati and NIFT with free test rides, live O3 displays and QR stations, plus a free first month for the first 50 sign-ups. A Student Captain Program (10 per campus), Instagram takeovers, WhatsApp groups and a referral leaderboard drive engagement; Bronze, Silver and Gold loyalty tiers, subscriptions and semester packages drive retention. Referrals (three free rides each side) turn advocacy back into acquisition, a flywheel tracked through sign-ups, captain conversion, monthly active riders and referral-to-acquisition ratio.</p><h3>The “Green Gandhinagar Silent Ride”</h3><p>A monthly community ride from the Riverfront to the gardens with branded flags, Instagrammable moments and a “silence vs noise” message, backed by an exclusive club, milestone badges, UGC contests and #SilentRevolution.</p><h3>The WCM app</h3><p>An app that lets riders choose who they are (student, delivery partner or general user), verify through student ID or Aadhaar KYC, find bikes by station, ride solo or as a squad, and book pickup and return slots.</p></div></section>
+
+  <section class="squad-wrap" data-reveal="up" aria-labelledby="squad-h">
+    <div class="figma-head"><h2 id="squad-h">WCM Squad: the app</h2><span class="note" aria-hidden="true">(The case study)</span></div>
+    <!-- The case study lives in the "wcm-squad" folder (wcm-squad/index.html + its img, ui and screens folders).
+         To update it, replace that folder. The frame below grows to fit it automatically. -->
+    <iframe class="squad-frame" id="squad-frame" src="wcm-squad/index.html" title="WCM Squad case study" loading="lazy"></iframe>
+    <div class="proto-actions"><a href="wcm-squad/index.html" target="_blank" rel="noopener">Open the case study on its own ↗</a></div>
+  </section>
+  <script>
+  /* Grow the case-study frame to the height of its content (same site, so it can be measured). */
+  (() => {
+    const f = document.getElementById('squad-frame'); if (!f) return;
+    const fit = () => { try { const d = f.contentDocument; if (d && d.body) f.style.height = d.documentElement.scrollHeight + 'px'; } catch (e) {} };
+    f.addEventListener('load', () => {
+      fit();
+      try { new ResizeObserver(fit).observe(f.contentDocument.body); } catch (e) { setInterval(fit, 1000); }
+      [300, 1200, 3000].forEach(t => setTimeout(fit, t));
+    });
+    addEventListener('resize', () => setTimeout(fit, 150));
+  })();
+  </script>
 
   <section class="case-full" data-reveal="up" aria-labelledby="full-wcm-h">
     <div class="figma-head"><h2 id="full-wcm-h">Full case study</h2><span class="note" aria-hidden="true">(The whole story)</span></div>
