@@ -69,10 +69,6 @@
     <div class="body"><p>An AR-enabled in-store experience for Skyblue that turns browsing into play for children aged 6–14, while helping their parents decide. Gamified explore → play → earn loops blend WebAR with the store's lighting and spatial cues, with minimal changes to the store itself.</p><p><b class="mono-s">Platform:</b> WebAR (8th Wall) + Unity 3D, on in-store tablets and visitors' phones via QR</p><p><b class="mono-s">Methods:</b> Parent &amp; guardian interviews and surveys, brand-team workshops, floor-staff interviews, journey and empathy mapping, retail-psychology analysis</p></div>
   </section>
 
-  <section class="gallery-wrap" aria-label="Project images"><span class="note hand-in" data-reveal aria-hidden="true">(A closer look · tap to open full size)</span><div class="gallery gallery--pair">
-    <figure data-reveal="up"><a href="images/skyverse-journey-map.jpg" target="_blank" rel="noopener"><img src="images/skyverse-journey-map.jpg" width="1229" height="2048" alt="Nine-step in-store journey map: what a young visitor does, sees, feels and thinks, with design recommendations" loading="lazy" decoding="async"></a><figcaption>In-store journey map: nine steps from first impression to checkout</figcaption></figure>
-    <figure data-reveal="up"><a href="images/skyverse-ar-floor-plan.jpg" target="_blank" rel="noopener"><img src="images/skyverse-ar-floor-plan.jpg" width="1137" height="2048" alt="Store floor plan marking QR codes, image markers and shelf markers that trigger AR" loading="lazy" decoding="async"></a><figcaption>AR trigger map: QR, image and shelf markers across the store</figcaption></figure>
-  </div></section>
 
   <section class="block" data-reveal="rule" aria-labelledby="ctx-h"><h2 id="ctx-h"><span class="idx">(01)</span>Context</h2>
     <div class="body"><p>Skyblue's Experience Studio in Ahmedabad is a creative stationery store full of tactile, colourful spaces. Children are naturally drawn in, but nothing in the store gives their curiosity a structure, and parents, the real decision-makers, face shelves of unguided choice.</p><p>The brief: make AR a strategic tool for engagement and conversion, not a novelty, while staying true to Skyblue's values of creativity, accessibility, joyful utility and organised simplicity.</p></div></section>
@@ -84,6 +80,27 @@
     <div class="body"><p><b>A treasure-hunt quest guided by "Sky"</b>, an animated mascot based on Skyblue's bird logo, split into 3–4 five-minute chapters with natural exit points so parents can stop any time.</p><ul><li><b>Three kinds of trigger:</b> QR codes for the window display, image markers for the 3D dome and in-store spots, and shelf markers that reveal product stories and tutorials.</li><li><b>Dual mode:</b> a play layer for the child, and a parent info layer that appears after two minutes with a clear product comparison.</li><li><b>Child-first interaction rules:</b> 60–90 second loops, no more than two items on screen, tap targets of 48dp or more, gentle retries instead of error messages.</li><li><b>Reward to purchase:</b> a digital coupon unlocked at the end of the hunt and redeemed at the billing counter.</li></ul><h3>Child-centric UI kit</h3><div class="swatches" aria-label="Colour tokens"><span style="--c:#0077B6">primary-blue</span><span style="--c:#00B4D8">accent-sky</span><span style="--c:#FFD166">play-yellow · 6–8</span><span style="--c:#06D6A0">explorer-green · 9–12</span><span style="--c:#7B2FBE">teen-purple · 12–14</span><span style="--c:#F3F4F6">neutral-light</span></div><p>Colours, type sizes and navigation adapt to age: icon-only navigation and short, rounded text for ages 6–8, icon plus label for 9–14, and a creator layer that 12–14 year olds unlock.</p></div></section>
   <section class="block" data-reveal="rule" aria-labelledby="imp-h"><h2 id="imp-h"><span class="idx">(05)</span>The impact</h2>
     <div class="body"><p><b>Ethical by design:</b> no logins and no personal data, sessions wiped after 24 hours, a parent consent screen before play, a 15-minute session cap and a natural exit point every 90 seconds.</p><p><b>Targets for launch</b> (to be validated in in-store testing):</p><ul><li>Average engagement time of 14 minutes or more</li><li>Usability (SUS) score of 80 or more</li><li>85%+ parent approval</li><li>+15% purchase intent compared with non-AR zones</li></ul><p><b>Next:</b> moderated usability testing with children and parents, then Phase 2 with a Teen Creator mode, personalisation and a seasonal AR content calendar.</p></div></section>
+
+  <section class="squad-wrap" data-reveal="up" aria-labelledby="skyar-h">
+    <div class="figma-head"><h2 id="skyar-h">The full case study</h2><span class="note" aria-hidden="true">(Explore it)</span></div>
+    <!-- The case study lives in the "skyverse-ar" folder (skyverse-ar/index.html + its img and screens folders).
+         To update it, replace that folder. The frame below grows to fit it automatically. -->
+    <iframe class="squad-frame squad-frame--light" id="skyar-frame" src="skyverse-ar/index.html" title="Skyblue AR case study" loading="lazy"></iframe>
+    <div class="proto-actions"><a href="skyverse-ar/index.html" target="_blank" rel="noopener">Open the case study on its own ↗</a></div>
+  </section>
+  <script>
+  /* Grow the case-study frame to the height of its content (same site, so it can be measured). */
+  (() => {
+    const f = document.getElementById('skyar-frame'); if (!f) return;
+    const fit = () => { try { const d = f.contentDocument; if (d && d.body) f.style.height = d.documentElement.scrollHeight + 'px'; } catch (e) {} };
+    f.addEventListener('load', () => {
+      fit();
+      try { new ResizeObserver(fit).observe(f.contentDocument.body); } catch (e) { setInterval(fit, 1000); }
+      [300, 1200, 3000].forEach(t => setTimeout(fit, t));
+    });
+    addEventListener('resize', () => setTimeout(fit, 150));
+  })();
+  </script>
 
   <section class="proto-wrap" data-reveal="up" aria-labelledby="proto-skyverse-h">
     <div class="figma-head"><h2 id="proto-skyverse-h">Prototype</h2><span class="note" aria-hidden="true">(Click through it)</span></div>
