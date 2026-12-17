@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhizomorphic Bio-Material · Design Innovation case study</title>
+<meta name="claude:search" content="An interactive design case study about growing a biomaterial from wheat plant roots, following a seven-stage design innovation process from research to prototype. Visitors explore an interactive process framework, research maps, interview findings, material experiments and a plastic versus wheat-root tea bag comparison. Warm cream, sage and terracotta palette with a bold serif. Also a biomaterial, biofabrication or sustainable material design portfolio.">
+<meta name="color-scheme" content="light">
+<style>
+@font-face{font-family:"Abhaya";src:url(fonts/abhaya-libre-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Abhaya";src:url(fonts/abhaya-libre-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/in-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/in-500.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/in-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--cream:#FFFCF4;--sand:#ECE5C7;--green:#356941;--sage:#627E73;--tan:#C4956F;--blush:#F7DDD3;--peach:#FDEDE6;--gold:#BD8A44;--mint:#DFF8D6;--ink:#1E1E1E;--muted:#5D625A;--line:#E3DCC8;--r:22px;--ease:cubic-bezier(.2,.7,.2,1);--serif:"Abhaya",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--cream);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--serif);font-weight:800;color:var(--green);line-height:1.04;letter-spacing:-.005em}
+h2{font-size:clamp(36px,4.8vw,60px)}
+h3{font-size:clamp(26px,2.8vw,36px)}
+h4{font-size:17px;font-weight:600}
+p{max-width:68ch}
+.eb{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.lead{font-size:clamp(17px,1.6vw,19.5px);color:var(--muted);margin-top:16px}
+.sec{padding:110px 0}
+.sub{margin-top:90px}
+.sub>.note{color:var(--muted);margin:8px 0 28px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (max-width:640px){.wrap{padding:0 20px}.sec{padding:80px 0}.sub{margin-top:70px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tabs button{padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:14.5px;font-weight:500;color:var(--muted);transition:all .25s}
+.tabs button:hover{border-color:var(--sage)}
+.tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
+.ticks{list-style:none;display:grid;gap:10px}
+.ticks li{position:relative;padding-left:24px}
+.ticks li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:50% 0 50% 50%;background:var(--sage);transform:rotate(-45deg)}
+.fade{animation:fd .5s var(--ease)}
+@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+figcaption,.cap{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* nav */
+.nav{position:fixed;top:14px;left:0;right:0;z-index:50;pointer-events:none}
+.nav-in{pointer-events:auto;max-width:1200px;width:calc(100% - 28px);margin:0 auto;display:flex;align-items:center;gap:16px;padding:9px 12px 9px 22px;border-radius:999px;background:rgba(255,252,244,.72);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 30px rgba(53,105,65,.1)}
+.nav .b{font-family:var(--serif);font-weight:800;font-size:19px;color:var(--green);text-decoration:none;white-space:nowrap}
+.nav ol{list-style:none;display:flex;gap:4px;margin-left:auto}
+.nav ol a{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;text-decoration:none;font-size:13px;color:var(--muted);transition:all .25s}
+.nav ol a i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;background:var(--sand);color:var(--green)}
+.nav ol a:hover{color:var(--ink)}
+.nav ol a.on{background:var(--green);color:#fff}.nav ol a.on i{background:#fff}
+.nav .mb{display:none;margin-left:auto;padding:8px 16px;border-radius:999px;background:var(--green);color:#fff;font-size:13.5px}
+.prog{position:absolute;left:24px;right:24px;bottom:0;height:2px}.prog i{display:block;height:100%;width:0;background:var(--gold)}
+@media (max-width:1080px){.nav ol a span{display:none}}
+@media (max-width:700px){.nav ol{display:none;position:absolute;top:60px;right:14px;flex-direction:column;background:rgba(255,252,244,.97);padding:8px;border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.12)}.nav ol.open{display:flex}.nav ol a span{display:inline}.nav ol a{padding:11px 14px;font-size:15px}.nav .mb{display:block}}
+
+/* hero */
+.hero{position:relative;min-height:calc(var(--vh,1vh)*100);display:flex;align-items:center;padding:120px 0 70px;overflow:hidden}
+#roots{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(50px,7.4vw,104px);margin:16px 0 18px}
+.hero .tag{font-size:clamp(18px,1.9vw,23px);color:var(--ink);max-width:30ch}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 30px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line)}
+.meta dt{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);margin-bottom:3px}
+.meta dd{font-size:15px}
+.hero figure{position:relative;justify-self:center;width:min(380px,80vw)}
+.hero figure img{border-radius:200px 200px 24px 24px;aspect-ratio:3/4.4;object-fit:cover;box-shadow:0 30px 60px rgba(53,105,65,.22)}
+.hero .badge{position:absolute;left:-30px;bottom:40px;background:var(--green);color:#fff;border-radius:18px;padding:14px 18px;font-size:13.5px;line-height:1.4;max-width:200px;box-shadow:0 14px 30px rgba(0,0,0,.18);animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero .badge{left:10px}}
+
+/* glance */
+.gl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.gl div{border-radius:var(--r);padding:26px}
+.gl div:nth-child(1){background:var(--blush)}.gl div:nth-child(2){background:var(--mint)}.gl div:nth-child(3){background:var(--sand)}.gl div:nth-child(4){background:var(--green);color:#fff}
+.gl h4{font-family:var(--serif);font-size:24px;font-weight:800;margin-bottom:8px}
+.gl p{font-size:14.5px}
+@media (max-width:900px){.gl{grid-template-columns:1fr 1fr}}@media (max-width:560px){.gl{grid-template-columns:1fr}}
+
+.brief{background:var(--sand);border-radius:32px;padding:clamp(30px,5vw,64px);display:grid;grid-template-columns:.7fr 1.3fr;gap:50px;margin-top:60px}
+.brief h2{font-size:clamp(40px,5vw,70px);color:var(--ink)}
+.brief p+p{margin-top:16px}
+.brief mark{background:linear-gradient(transparent 58%,rgba(196,149,111,.45) 0);color:inherit}
+@media (max-width:800px){.brief{grid-template-columns:1fr;gap:20px}}
+
+/* framework */
+.fw{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.fw svg{width:100%;max-width:560px;margin:0 auto;display:block}
+.fw .nd{cursor:pointer}
+.fw .nd circle{transition:r .3s,stroke-width .3s;stroke:#fff;stroke-width:3}
+.fw .nd:hover circle,.fw .nd.on circle{stroke:var(--ink);stroke-width:4}
+.fw .nd text{pointer-events:none}
+.fw-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:32px;min-height:300px}
+.fw-card .n{font-family:var(--serif);font-weight:800;font-size:72px;line-height:.9}
+.fw-card h3{margin:6px 0 4px}
+.fw-card .q{font-size:13px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.fw-card a{display:inline-flex;margin-top:20px;font-weight:600;color:var(--green);text-decoration:none;border-bottom:1.5px solid}
+@media (max-width:860px){.fw{grid-template-columns:1fr}}
+
+/* stage header */
+.stage{position:relative;overflow:hidden;color:#fff;padding:100px 0 90px}
+.stage .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.stage .num{font-family:var(--serif);font-weight:800;font-size:clamp(120px,18vw,240px);line-height:.75;opacity:.95}
+.stage h2{color:#fff;font-size:clamp(40px,5vw,68px)}
+.stage .eb{color:rgba(255,255,255,.85)}
+.stage p{color:rgba(255,255,255,.9);margin-top:10px}
+.stage .dots{display:flex;gap:8px;margin-top:22px}
+.stage .dots i{width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);display:grid;place-items:center;font-style:normal;font-size:12px}
+.stage .dots i.on{background:#fff;color:var(--ink);border-color:#fff}
+.s1{background:#8A8FBF}.s2{background:#7FB3BF}.s3{background:#86B6C9}.s4{background:#9DB85A}.s5{background:#D9B13E}.s6{background:#C99A2E}.s7{background:#B9665A}
+
+/* chips by system */
+.sys{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.sysviz{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:150px;align-content:center}
+.sysviz span{padding:12px 20px;border-radius:999px;color:#fff;font-weight:500;animation:pop .5s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@media (max-width:860px){.sys{grid-template-columns:1fr}}
+
+/* compare toggle */
+.tr{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.tr .def{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);font-weight:700;color:var(--ink);line-height:1.25}
+@media (max-width:860px){.tr{grid-template-columns:1fr}}
+
+/* cloud */
+.cloud{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;padding:30px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.cloud span{padding:6px 13px;border-radius:999px;background:var(--peach);font-size:13.5px;transition:transform .3s var(--ease),background .3s}
+.cloud span:hover{transform:translateY(-3px) scale(1.05);background:var(--tan);color:#fff}
+.cloud span.big{background:var(--green);color:#fff;font-family:var(--serif);font-size:20px;font-weight:800;padding:8px 18px}
+
+/* meter */
+.meter{display:grid;gap:16px}
+.mrow{display:grid;grid-template-columns:150px 1fr 150px;gap:14px;align-items:center;font-size:15px}
+.mrow .t{height:18px;border-radius:18px;background:var(--sand);overflow:hidden}
+.mrow .t i{display:block;height:100%;width:0;border-radius:18px;background:var(--sage);transition:width 1.4s var(--ease)}
+.mrow.root .t i{background:var(--tan)}
+.mrow em{font-style:normal;font-size:13px;color:var(--muted)}
+@media (max-width:560px){.mrow{grid-template-columns:1fr}}
+
+/* eras */
+.era-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.era{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:border-color .3s}
+.era h4{font-family:var(--serif);font-size:22px;font-weight:800;color:var(--green);margin-bottom:12px}
+.era ul{padding-left:18px;display:grid;gap:7px;font-size:14.5px}
+.era b{color:#D14B2C;font-weight:600}
+@media (max-width:860px){.era-grid{grid-template-columns:1fr}}
+
+.refs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.ref{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s}
+.ref:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(53,105,65,.12)}
+.ref img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.ref div{padding:18px}
+.ref h4{font-family:var(--serif);font-size:21px;font-weight:800;color:var(--green)}
+.ref p{font-size:13.5px;color:var(--muted);margin-top:6px}
+@media (max-width:900px){.refs{grid-template-columns:1fr 1fr}}@media (max-width:520px){.refs{grid-template-columns:1fr}}
+
+/* acc */
+.acc{display:grid;gap:12px}
+.ac{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.ac>button{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;text-align:left;padding:18px 22px;font-weight:600}
+.ac>button i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--sand);display:grid;place-items:center;transition:transform .35s var(--ease)}
+.ac.open>button i{transform:rotate(45deg);background:var(--green);color:#fff}
+.ac .bd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.ac.open .bd{grid-template-rows:1fr}
+.ac .bd>div{overflow:hidden}
+.ac .in{padding:0 22px 20px}
+
+/* rings */
+.ringwrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.rings{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:0 auto}
+.rings button{position:absolute;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);transition:box-shadow .3s,filter .3s}
+.rings .r3{width:100%;height:100%;background:#D2B48C}
+.rings .r2{width:68%;height:68%;background:#9AA270}
+.rings .r1{width:38%;height:38%;background:#7A6A4F;overflow:hidden}
+.rings .r1 img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.rings button.on{box-shadow:0 0 0 5px var(--ink) inset}
+.rings span{position:absolute;left:50%;transform:translateX(-50%);font-weight:600;font-size:13px;letter-spacing:.12em;color:#fff;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.3)}
+@media (max-width:860px){.ringwrap{grid-template-columns:1fr}}
+
+/* quadrant */
+.quad{position:relative;aspect-ratio:1.5;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.quad::before,.quad::after{content:"";position:absolute;background:var(--line)}
+.quad::before{left:50%;top:0;bottom:0;width:1.5px}.quad::after{top:50%;left:0;right:0;height:1.5px}
+.quad .ax{position:absolute;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--sage);z-index:2}
+.quad .dot{position:absolute;transform:translate(-50%,-50%);font-size:12px;padding:4px 9px;border-radius:999px;background:var(--peach);white-space:nowrap;transition:all .3s var(--ease);z-index:1}
+.quad .dot:hover{background:var(--green);color:#fff;z-index:3}
+.quad.f .dot{opacity:.15}.quad.f .dot.hl{opacity:1;background:var(--tan);color:#fff}
+.qbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.qlist{display:none}
+@media (max-width:760px){.quad{display:none}.qlist{display:grid;gap:14px}.qlist h4{font-family:var(--serif);font-size:22px;font-weight:800;color:var(--green);margin-bottom:8px}#qbtns{display:none}}
+
+/* stakeholders */
+.stk{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.statbar{margin-bottom:16px}
+.statbar .l{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:6px}
+.statbar .l b{font-family:var(--serif);font-size:24px;color:var(--green)}
+.statbar .t{height:10px;border-radius:10px;background:var(--sand);overflow:hidden}
+.statbar .t i{display:block;height:100%;width:0;background:var(--tan);border-radius:10px;transition:width 1.2s var(--ease)}
+@media (max-width:860px){.stk{grid-template-columns:1fr}}
+
+.ten{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.ten div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.ten h4{font-size:15px;line-height:1.3}
+.ten .vs{display:flex;align-items:center;gap:6px;margin:12px 0;font-size:12px;font-weight:600}
+.ten .vs i{flex:1;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--sage) 50%,var(--tan) 50%);animation:tug 3s ease-in-out infinite}
+@keyframes tug{0%,100%{background-position:0}50%{background-position:12px}}
+.ten p{font-size:13.5px;color:var(--muted)}
+@media (max-width:1000px){.ten{grid-template-columns:1fr 1fr}}@media (max-width:520px){.ten{grid-template-columns:1fr}}
+
+.ins{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ins div{border-radius:var(--r);padding:30px;background:var(--green);color:#fff}
+.ins div:nth-child(2),.ins div:nth-child(3){background:var(--sand);color:var(--ink)}
+.ins h4{font-family:var(--serif);font-weight:800;font-size:26px;line-height:1.1;margin-bottom:10px}
+@media (max-width:700px){.ins{grid-template-columns:1fr}}
+
+.obs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:o}
+.obs div{border-top:3px solid var(--green);padding-top:16px}
+.obs div::before{counter-increment:o;content:counter(o);font-family:var(--serif);font-weight:800;font-size:64px;line-height:1;color:var(--tan)}
+.obs p{font-size:17px;font-weight:500;margin-top:6px}
+@media (max-width:860px){.obs{grid-template-columns:1fr 1fr}}
+
+.principle{margin-top:40px;background:var(--green);color:#fff;border-radius:32px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
+.principle .eq{font-family:var(--serif);font-weight:800;font-size:clamp(26px,3vw,40px);line-height:1.15}
+.principle .eq em{font-style:normal;color:#F3D9A4}
+@media (max-width:760px){.principle{grid-template-columns:1fr}}
+
+/* seeds */
+.seeds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.seed{border-radius:18px;padding:20px;background:#fff;border:1px solid var(--line)}
+.seed b{font-family:var(--serif);font-size:24px;font-weight:800;display:block}
+.seed .tag{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.seed.best{background:var(--green);color:#fff;border-color:var(--green)}.seed.best .tag{background:#fff;color:var(--green)}
+.seed.mix .tag{background:var(--sand)}.seed.poor .tag{background:var(--blush)}
+@media (max-width:760px){.seeds{grid-template-columns:1fr 1fr}}
+
+.media{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.media>div{border-radius:var(--r);padding:28px}
+.media>div:nth-child(1){background:var(--mint)}.media>div:nth-child(2){background:var(--peach)}
+.media h4{font-family:var(--serif);font-weight:800;font-size:26px;margin-bottom:10px}
+.pc{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;font-size:13.5px}
+.pc span{padding:5px 11px;border-radius:999px;background:#fff}
+@media (max-width:700px){.media{grid-template-columns:1fr}}
+
+.mat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mat .card h4{font-family:var(--serif);font-size:24px;font-weight:800;color:var(--green);margin-bottom:12px}
+.mat dt{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:12px}
+.mat dd{font-size:14.5px}
+@media (max-width:860px){.mat{grid-template-columns:1fr}}
+.flow{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:30px}
+.flow .bl{border-radius:999px;padding:24px 34px;text-align:center;font-weight:600}
+.flow .bl.a{background:#B8C9BC}.flow .bl.b{background:#F7E6B8;font-weight:500;font-size:14.5px;text-align:left}.flow .bl.c{background:var(--green);color:#fff}
+.flow .ar{font-size:28px;color:var(--sage)}
+
+/* properties */
+.props{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.prop{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.prop h4{font-family:var(--serif);font-weight:800;font-size:22px;color:var(--green);margin-bottom:12px}
+.prop dl{display:grid;gap:12px}
+.prop dt{font-weight:600;font-size:14px}
+.prop dd{font-size:13.5px;color:var(--muted)}
+.prop dd b{color:var(--ink);font-weight:600}
+@media (max-width:980px){.props{grid-template-columns:1fr 1fr}}@media (max-width:560px){.props{grid-template-columns:1fr}}
+
+/* tea */
+.tea{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.cmp{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cmp .hd{display:grid;grid-template-columns:1fr 1fr}
+.cmp .hd button{padding:16px;font-weight:600;border-bottom:3px solid transparent;color:var(--muted);transition:all .3s}
+.cmp .hd button.on{color:var(--ink);border-color:var(--tan)}
+.cmp .hd button.on.w{border-color:var(--green)}
+.cmp ul{list-style:none}
+.cmp li{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:14px 20px;border-top:1px solid var(--line);font-size:14.5px}
+.cmp li b{font-weight:600}
+.cmp li span.bad{color:#B6452C}.cmp li span.good{color:var(--green)}
+@media (max-width:860px){.tea{grid-template-columns:1fr}.cmp li{grid-template-columns:1fr;gap:2px}}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;grid-auto-flow:dense;gap:12px}
+.gal figure{border-radius:16px;overflow:hidden;position:relative}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:10px;bottom:10px;margin:0;background:rgba(255,252,244,.92);padding:4px 10px;border-radius:999px;font-size:12px;color:var(--ink)}
+.gal .w2{grid-column:span 2}.gal .w3{grid-column:span 3}.gal .h2{grid-row:span 2}
+@media (max-width:760px){.gal{grid-template-columns:repeat(2,1fr)}.gal .w3,.gal .w2{grid-column:span 2}}
+.ai{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ai figure{position:relative;border-radius:var(--r);overflow:hidden;background:#EFE6DA}
+.ai img{aspect-ratio:1;object-fit:cover;width:100%;transition:transform .8s var(--ease)}
+.ai figure:hover img{transform:scale(1.05) rotate(2deg)}
+.ai .lab{position:absolute;top:12px;left:12px;background:var(--ink);color:#fff;padding:4px 10px;border-radius:999px;font-size:11.5px;letter-spacing:.06em}
+@media (max-width:700px){.ai{grid-template-columns:1fr}}
+.apps{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.apps div{flex:1 1 260px;border-radius:var(--r);padding:26px;background:var(--blush)}
+.apps div:nth-child(2){background:var(--mint)}
+.apps h4{font-family:var(--serif);font-weight:800;font-size:26px}
+
+.end{background:var(--green);color:#fff;padding:110px 0 60px;text-align:center}
+.end h2{color:#fff;font-size:clamp(54px,9vw,120px)}
+.end .team{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:26px 0 40px}
+.end .team span{padding:8px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.4);font-size:14px}
+.end .team span.me{background:#fff;color:var(--green);font-weight:600}
+.end img{max-width:560px;width:100%;margin:0 auto;border-radius:24px}
+.end small{display:block;margin-top:40px;color:rgba(255,255,255,.7);font-size:13px}
+.totop{position:fixed;right:20px;bottom:20px;z-index:40;width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;opacity:0;transform:translateY(10px);transition:all .3s}
+.totop.show{opacity:1;transform:none}
+
+/* embedded in the portfolio (iframe) */
+html.embedded .nav,html.embedded .totop{display:none!important}
+html.embedded .hero{padding-top:80px}
+</style>
+<script>(function(){var emb=false;try{emb=window.parent!==window&&!!window.parent.document}catch(e){}
+if(!emb)return;var d=document.documentElement,P=window.parent;d.classList.add('embedded');
+function v(){d.style.setProperty('--vh',(P.innerHeight/100)+'px')}v();P.addEventListener('resize',v);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);
+ var t=id?document.getElementById(id):null;if(!t&&id!=='top')return;e.preventDefault();
+ var y=(t?t.getBoundingClientRect().top:-document.documentElement.getBoundingClientRect().top*0)+window.frameElement.getBoundingClientRect().top+P.scrollY-20;
+ P.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},true);})();</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="b" href="#top">Rhizomorphic</a>
+    <button class="mb" id="mb" aria-expanded="false" aria-controls="nl">Menu</button>
+    <ol id="nl"></ol>
+    <div class="prog"><i id="prog"></i></div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <canvas id="roots" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="rv">
+      <div class="eb">Design Innovation · NIFT Gandhinagar · M.Des 2024–26</div>
+      <h1>Growing a material from wheat roots</h1>
+      <p class="tag">A rhizomorphic bio-material: plant roots guided to grow into a dense, woven network, then treated into a usable, compostable composite.</p>
+      <dl class="meta">
+        <div><dt>Team</dt><dd>Meera, Akash, Rohan, Sahil, Vaibhav</dd></div>
+        <div><dt>My role</dt><dd>Visual design, research, documentation layout</dd></div>
+        <div><dt>Method</dt><dd>Vijay Kumar's 7-stage design innovation process</dd></div>
+        <div><dt>Outcome</dt><dd>Grown root-mat samples, templated root forms, application concepts</dd></div>
+      </dl>
+    </div>
+    <figure class="rv"><img src="img/hero.jpg" alt="A grown mat of wheat roots peeled from its tray, with green wheat shoots on top"><div class="badge">Our grown wheat-root mat, peeled from the tray</div></figure>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="gl rv">
+      <div><h4>Problem</h4><p>Biomaterials come almost entirely from the upper plant. Roots are thrown away after harvest, despite their strength and binding ability.</p></div>
+      <div><h4>Approach</h4><p>Seven stages: sense intent, know context, know people, frame insights, explore concepts, frame solutions, realise offerings.</p></div>
+      <div><h4>Experiment</h4><p>Grew wheat, mung, millet and chia roots on agar and cotton, in open trays and 3D-printed moulds.</p></div>
+      <div><h4>Result</h4><p>Wheat roots formed the densest network. Mats were enhanced with gum, gelatin, cotton and coir layers.</p></div>
+    </div>
+    <div class="brief rv">
+      <h2>Project brief</h2>
+      <div>
+        <p>The project introduces an innovative <mark>Rhizomorphic Bio-Material</mark>: a sustainable composite made by structuring the growth of plant roots (wheat, moong, bajra, chia) into a dense, fibrous network. The technique uses the natural strength and self-assembly of root systems to produce a pre-structured biomaterial.</p>
+        <p>After growth, the material was enhanced with experimental treatments: <mark>gum-based glazes and bioplastic layers</mark> to improve durability, surface finish and moisture resistance, exploring eco-friendly, bio-based products with tailored performance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="approach" style="padding-top:40px">
+  <div class="wrap">
+    <div class="rv"><div class="eb">Our approach</div><h2 style="margin-top:10px">Seven stages, from understanding to making</h2><p class="lead">We followed the design innovation process: moving between understanding and making, abstract and real. Select a stage.</p></div>
+    <div class="fw" style="margin-top:40px">
+      <svg viewBox="0 0 560 460" id="fwSvg" class="rv" role="img" aria-label="Seven-stage design innovation framework">
+        <rect x="120" y="70" width="320" height="320" rx="6" fill="#ECE5C7"/>
+        <line x1="280" y1="70" x2="280" y2="390" stroke="#fff" stroke-width="10"/><line x1="120" y1="230" x2="440" y2="230" stroke="#fff" stroke-width="10"/>
+        <g font-family="Inter" font-size="12" font-weight="600" fill="#5D625A" letter-spacing="1.5">
+          <text x="130" y="90">ANALYSIS</text><text x="430" y="90" text-anchor="end">SYNTHESIS</text><text x="130" y="380">RESEARCH</text><text x="430" y="380" text-anchor="end">REALIZATION</text>
+          <text x="280" y="58" text-anchor="middle" fill="#9A9A8A">ABSTRACT</text><text x="280" y="414" text-anchor="middle" fill="#9A9A8A">REAL</text>
+          <text x="108" y="234" text-anchor="end" fill="#9A9A8A">UNDERSTAND</text><text x="452" y="234" fill="#9A9A8A">MAKE</text>
+        </g>
+        <path d="M120 230 C 120 120 200 60 280 60 C 360 60 440 120 440 230 C 440 340 360 400 280 400 C 200 400 120 340 120 230" fill="none" stroke="#C4956F" stroke-width="1.5" stroke-dasharray="4 6"><animate attributeName="stroke-dashoffset" from="0" to="-100" dur="6s" repeatCount="indefinite"/></path>
+        <g id="fwNodes"></g>
+      </svg>
+      <div class="fw-card rv" id="fwCard" aria-live="polite"></div>
+    </div>
+    <figure class="sub rv"><img src="img/mental-model.jpg" alt="Mental model: the first three stages mapped onto discover, define, develop and deliver phases with methods along the way" loading="lazy" style="border-radius:var(--r);border:1px solid var(--line)"><figcaption>Mental model: how our research methods sat across the double diamond.</figcaption></figure>
+  </div>
+</section>
+
+<div id="stages"></div>
+
+<!-- STAGE 1 -->
+<section class="stage s1" id="st1"><div class="wrap"><div><div class="eb">Stage 1</div><h2>Sense intent</h2><p>Where is the opportunity, and why now?</p><div class="dots" data-s="1"></div></div><div class="num">1</div></div></section>
+<section class="sec">
+  <div class="wrap">
+    <div class="sys">
+      <div class="rv">
+        <div class="eb">From agriculture to design innovation</div>
+        <h3 style="margin-top:10px">Agriculture is a living system of relationships</h3>
+        <p style="margin-top:16px">Agriculture is one of humanity's earliest forms of design innovation: shaping environments, managing growth and balancing human needs with ecological processes. Today it is a living system where soil, roots, microorganisms and water interact, offering lessons in resilient, regenerative, interconnected systems.</p>
+      </div>
+      <div class="rv">
+        <div class="tabs" id="sysTabs"></div>
+        <div class="sysviz" id="sysViz"></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="tr">
+        <div class="rv"><figure><img src="img/tree-rhizome.jpg" alt="Diagram comparing a tree's hierarchical structure with a rhizome's horizontal network" loading="lazy" style="border-radius:var(--r);background:#fff"></figure></div>
+        <div class="rv">
+          <div class="eb">From biomaterials to rhizomorphic design</div>
+          <p class="def" style="margin-top:14px">Rhizomorphic design grows horizontally and adaptively, like roots, with no central hierarchy.</p>
+          <ul class="ticks" style="margin-top:20px">
+            <li>Inspired by rhizome theory (Deleuze &amp; Guattari)</li>
+            <li>Every part can regenerate when disrupted</li>
+            <li>Encourages co-growth between nature and design</li>
+            <li>Moves from linear, hierarchical design to organic, interconnected innovation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub rv">
+      <div class="eb">Buzz report</div>
+      <h3 style="margin-top:10px">What the biomaterial field is talking about</h3>
+      <p class="note">A structured scan across four domains: feasibility, sustainability, real-world use and market viability.</p>
+      <div class="tabs" id="buzzTabs"></div>
+      <div class="card" id="buzzOut" aria-live="polite"></div>
+    </div>
+
+    <div class="sub rv">
+      <div class="eb">Convergence map</div>
+      <h3 style="margin-top:10px">Recurring patterns in plant-based material innovation</h3>
+      <p class="note">Huge potential, held back by cost, scalability and supply-chain complexity. Six domains meet around biomaterials.</p>
+      <div class="cloud" id="cloud"></div>
+    </div>
+
+    <div class="sub">
+      <div class="tr">
+        <div class="rv">
+          <div class="eb">Intent statement</div>
+          <h3 style="margin-top:10px">Roots are the untapped part of the plant</h3>
+          <p style="margin-top:14px">Biomaterial sourcing is dominated by aerial plant parts: stems, leaves, seeds and fruit. Roots are a low-utilisation, neglected resource with untapped potential for mass-market biomaterials.</p>
+          <div class="meter" id="meter" style="margin-top:28px"></div>
+        </div>
+        <figure class="rv"><img src="img/fibres.jpg" alt="Bubble chart of plant fibre sources: stem, leaf, fruit and seed fibres, by-products and a small roots cluster" loading="lazy" style="border-radius:var(--r);border:1px solid var(--line);max-width:440px;margin:0 auto"></figure>
+      </div>
+    </div>
+
+    <div class="sub rv">
+      <div class="eb">Initial opportunity map (4 Ps)</div>
+      <h3 style="margin-top:10px">Judging the opportunity on four pillars</h3>
+      <p class="note">Intent: rhizomatic. Segment: economy and bio-material. Each pillar carries its own decision metrics.</p>
+      <div class="g4" id="ps"></div>
+    </div>
+
+    <div class="sub rv">
+      <div class="eb">Bio-fabrication ecosystem</div>
+      <h3 style="margin-top:10px">Who shapes the space</h3>
+      <div class="g4" style="margin-top:24px">
+        <div class="card"><h4>Focus areas</h4><ul class="ticks" style="margin-top:12px;font-size:14.5px"><li>Material science &amp; engineering</li><li>Product design &amp; manufacturing</li><li>Dye &amp; finishing</li><li>Ethics &amp; sustainability</li></ul></div>
+        <div class="card"><h4>Beneficiaries</h4><ul class="ticks" style="margin-top:12px;font-size:14.5px"><li>Healthcare and medicine</li><li>Industry and labs</li><li>Students and researchers</li><li>Farmers and makers</li></ul></div>
+        <div class="card"><h4>Collaborative environment</h4><ul class="ticks" style="margin-top:12px;font-size:14.5px"><li>Public–private partnerships</li><li>Global Biofoundries Alliance</li></ul></div>
+        <div class="card"><h4>Govt. initiatives</h4><ul class="ticks" style="margin-top:12px;font-size:14.5px"><li>BioE3 policy</li><li>Department of Biotechnology</li><li>BIRAC</li><li>National Biopharma Mission</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 2 -->
+<section class="stage s2" id="st2"><div class="wrap"><div><div class="eb">Stage 2</div><h2>Know context</h2><p>How did we get here, and who is already growing materials?</p><div class="dots" data-s="2"></div></div><div class="num">2</div></div></section>
+<section class="sec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eb">Innovation evolution map</div>
+      <h3 style="margin-top:10px">Three centuries of biofabrication</h3>
+      <p class="note">Pick a lens to compare how each era moved the field forward, or failed to.</p>
+      <div class="tabs" id="eraTabs"></div>
+      <div class="era-grid" id="eraGrid"></div>
+    </div>
+
+    <div class="sub rv">
+      <div class="eb">Precedents</div>
+      <h3 style="margin-top:10px">People already growing with roots</h3>
+      <div class="refs" style="margin-top:26px">
+        <div class="ref"><img src="img/ref-rootbound.jpg" alt="Rootbound dress by Diana Scherer" loading="lazy"><div><h4>Rootbound</h4><p>Diana Scherer's dress of interwoven plant roots, shown in Fashioned from Nature at the V&amp;A.</p></div></div>
+        <div class="ref"><img src="img/ref-baubotanik.jpg" alt="Baubotanik living building" loading="lazy"><div><h4>Baubotanik</h4><p>Dr Ferdinand Ludwig's living buildings fuse man-made scaffolds with trees.</p></div></div>
+        <div class="ref"><img src="img/ref-bridges.jpg" alt="Living root bridge in Meghalaya" loading="lazy"><div><h4>Living Root Bridges</h4><p>Khasi and Jaintia bridges in Meghalaya, whose strength grows with the roots.</p></div></div>
+        <div class="ref"><img src="img/ref-fullgrown.jpg" alt="Chair grown from a tree by Full Grown" loading="lazy"><div><h4>Full Grown</h4><p>Alice and Gavin Munro grow furniture from trees pruned and trained into shape.</p></div></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <div class="tr">
+        <figure class="rv"><img src="img/ref-scherer.jpg" alt="A textile of plant roots grown into a lace-like geometric pattern" loading="lazy" style="border-radius:var(--r)"><figcaption>Root textile grown on a template · Diana Scherer, “Interwoven”.</figcaption></figure>
+        <div class="rv">
+          <div class="eb">Rootsystem domestication</div>
+          <h3 style="margin-top:10px">Templates teach roots where to grow</h3>
+          <p style="margin-top:14px">Digitally designed templates guide root growth, “domesticating” the underground network into a textile-like material: a collaboration between human design and the plant's own intelligence. This became the backbone of our experiments.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub rv">
+      <div class="eb">Literature review</div>
+      <h3 style="margin-top:10px">Digital biofabrication: the variables you can design</h3>
+      <p class="note">From research on realising the potential of plant roots for product design. Open a group to see its levers.</p>
+      <div class="acc" id="params"></div>
+    </div>
+
+    <div class="sub rv">
+      <div class="eb">Sustainable materials for jewellery</div>
+      <h3 style="margin-top:10px">Four future scenarios</h3>
+      <div class="g4" style="margin-top:24px" id="scen"></div>
+      <p class="cap">Plus a precedent: coconut leaf sheath turned into jewellery, reframing an agricultural by-product as a high-value fibre.</p>
+    </div>
+
+    <div class="sub rv">
+      <div class="eb">Trend matrix · highlights</div>
+      <h3 style="margin-top:10px">Where the openings are</h3>
+      <div class="g4" style="margin-top:24px" id="trend"></div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 3 -->
+<section class="stage s3" id="st3"><div class="wrap"><div><div class="eb">Stage 3</div><h2>Know people</h2><p>Who would grow, make and use a root material?</p><div class="dots" data-s="3"></div></div><div class="num">3</div></div></section>
+<section class="sec">
+  <div class="wrap">
+    <div class="ringwrap">
+      <div class="rv">
+        <div class="eb">Activity culture map</div>
+        <h3 style="margin-top:10px">An offering lives inside activities and culture</h3>
+        <p class="note">Our offering, biofabricated root jewellery, sits at the centre. Select a ring.</p>
+        <div class="chips" id="ringOut" aria-live="polite"></div>
+      </div>
+      <div class="rings rv" id="rings">
+        <button class="r3" data-r="2" aria-label="Culture ring"></button><span style="bottom:3%">CULTURE</span>
+        <button class="r2" data-r="1" aria-label="Activity ring"></button><span style="bottom:19%">ACTIVITY</span>
+        <button class="r1 on" data-r="0" aria-label="Offering"><img src="img/proto-mould.jpg" alt=""></button><span style="top:47%">OFFERING</span>
+      </div>
+    </div>
+
+    <div class="sub rv">
+      <div class="eb">Know people map</div>
+      <h3 style="margin-top:10px">Who could work with the material</h3>
+      <p class="note">From traditional to experimental, from craft-based to tech-based. Highlight a quadrant.</p>
+      <div class="quad" id="quad">
+        <span class="ax" style="top:10px;left:50%;transform:translateX(-50%)">EXPERIMENTAL</span><span class="ax" style="bottom:10px;left:50%;transform:translateX(-50%)">TRADITIONAL</span>
+        <span class="ax" style="left:12px;top:calc(50% + 8px)">CRAFT-BASED</span><span class="ax" style="right:12px;top:calc(50% + 8px)">TECH-BASED</span>
+      </div>
+      <div class="qbtns tabs" id="qbtns"></div>
+      <div class="qlist" id="qlist"></div>
+    </div>
+
+    <div class="sub">
+      <div class="tr">
+        <div class="rv">
+          <div class="eb">Interviews</div>
+          <h3 style="margin-top:10px">Farmers, artisans and consumers</h3>
+          <p style="margin-top:14px">In soil and hydroponic farming alike, the upper plant is harvested and the roots are discarded, despite their strength, binding ability and natural growth patterns. We spoke to the people at each end of a possible root supply chain to understand behaviours, motivations, barriers and needs.</p>
+        </div>
+        <figure class="rv"><img src="img/tray.jpg" alt="A tray of young wheat grass grown for the experiments" loading="lazy" style="border-radius:var(--r)"></figure>
+      </div>
+      <div class="tabs rv" id="stkTabs" style="margin-top:40px"></div>
+      <div class="stk card rv" id="stk" aria-live="polite"></div>
+    </div>
+
+    <div class="sub rv">
+      <div class="eb">Tensions &amp; contradictions</div>
+      <h3 style="margin-top:10px">What pulls in opposite directions</h3>
+      <div class="ten" style="margin-top:24px" id="ten"></div>
+    </div>
+
+    <div class="sub rv">
+      <div class="eb">Insights</div>
+      <h3 style="margin-top:10px">Four things we learnt</h3>
+      <div class="ins" style="margin-top:24px">
+        <div><h4>Agri waste is hidden value</h4><p>Farmers see waste; artisans and consumers see potential. That gap is a new supply chain.</p></div>
+        <div><h4>Story matters more than the material</h4><p>Consumers connect strongly with origin stories: 50% rated them “very important”.</p></div>
+        <div><h4>Demonstration is needed</h4><p>Seeing and feeling the product reduces confusion and fear.</p></div>
+        <div><h4>Match cultural aesthetics</h4><p>Consumers prefer earthy, premium, natural-looking products.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 4 -->
+<section class="stage s4" id="st4"><div class="wrap"><div><div class="eb">Stage 4</div><h2>Frame insights</h2><p>What makes the wheat root worth designing with?</p><div class="dots" data-s="4"></div></div><div class="num">4</div></div></section>
+<section class="sec">
+  <div class="wrap">
+    <div class="rv"><div class="eb">Design insight</div><h3 style="margin-top:10px">Through growing wheat roots, we observed that they…</h3></div>
+    <div class="obs rv" style="margin-top:30px">
+      <div><p>Form dense, interwoven networks</p></div>
+      <div><p>Naturally create structural integrity and texture</p></div>
+      <div><p>Respond to moisture, nutrients and space</p></div>
+      <div><p>Embody rhizomatic logic: decentralised, adaptive, non-hierarchical</p></div>
+    </div>
+    <div class="principle rv">
+      <div class="eb" style="color:#F3D9A4">Design principle</div>
+      <div><p class="eq">Random root fibres + <em>growth templates</em> → a pre-engineered woven mat → combined with <em>bioplastic (PLA)</em></p><p style="margin-top:16px;color:rgba(255,255,255,.88)">Guiding root growth with templates gives the mat uniform strength and insulation and keeps it lightweight, so it combines more easily with a bioplastic into a stronger, sustainable product.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 5 -->
+<section class="stage s5" id="st5"><div class="wrap"><div><div class="eb">Stage 5</div><h2>Explore concepts</h2><p>Which roots, which medium, which mould?</p><div class="dots" data-s="5"></div></div><div class="num">5</div></div></section>
+<section class="sec">
+  <div class="wrap">
+    <figure class="rv"><img src="img/sketch.jpg" alt="Hand-drawn brainstorming sketch: introduction, literature, methodology and the first wheat, moong, chia and bajra experiment" loading="lazy" style="border-radius:var(--r);border:1px solid var(--line)"><figcaption>Early brainstorm: mapping the why, what and how, and planning experiment no. 1.</figcaption></figure>
+
+    <div class="sub rv">
+      <div class="eb">Choosing the root</div>
+      <h3 style="margin-top:10px">Fibrous roots fit the brief</h3>
+      <p class="note">Of tap, fibrous and adventitious roots, fibrous roots offer the properties we needed: filtration, acoustic and thermal insulation, flexibility, porosity, bonding, high surface area, biodegradability, low cost, rapid renewal and strength.</p>
+      <div class="seeds" id="seeds"></div>
+    </div>
+
+    <div class="sub rv">
+      <div class="eb">Growth medium</div>
+      <h3 style="margin-top:10px">Agar or cotton?</h3>
+      <div class="media" style="margin-top:24px">
+        <div><h4>Agar agar</h4><p>Gives a good medium and dissolves later, so roots are easy to extract.</p><div class="pc"><span>✓ Easy extraction</span><span>✕ More prone to fungus</span></div></div>
+        <div><h4>Cotton + water</h4><p>Growth is good, but excess water retention leads to fungus, and roots can't be extracted on their own.</p><div class="pc"><span>✓ Good growth</span><span>✕ Fungus</span><span>✕ Can't isolate roots</span></div></div>
+      </div>
+    </div>
+
+    <div class="sub rv">
+      <div class="eb">Fabrication</div>
+      <h3 style="margin-top:10px">From open trays to 3D-printed moulds</h3>
+      <p class="note">Semi-controlled growth in trays, then fully controlled growth in moulds we designed and 3D-printed, so the roots grow into a chosen pattern.</p>
+      <figure><img src="img/explore.jpg" alt="Board showing root types, seeds tested, growth media and semi- and fully-controlled growth with 3D-printed moulds" loading="lazy" style="border-radius:var(--r)"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 6 -->
+<section class="stage s6" id="st6"><div class="wrap"><div><div class="eb">Stage 6</div><h2>Frame solutions</h2><p>Make it stronger, then find where it beats plastic.</p><div class="dots" data-s="6"></div></div><div class="num">6</div></div></section>
+<section class="sec">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eb">Material enhancement</div>
+      <h3 style="margin-top:10px">Three ways to toughen the mat</h3>
+      <div class="mat" style="margin-top:24px">
+        <div class="card"><h4>Gum arabic / tannin resin</h4><dl><dt>Process</dt><dd>Coating the mat to add durability and stiffness while keeping root porosity.</dd><dt>Outcome</dt><dd>A rigid, water-resistant core with good stiffness and high biodegradability.</dd></dl></div>
+        <div class="card"><h4>Bioplastic</h4><dl><dt>Process</dt><dd>Hot compression moulding or extrusion (dry/melt process).</dd><dt>Evaluated on</dt><dd>Source and sustainability, end-of-life, mechanical performance, thermal and moisture behaviour, processing.</dd></dl></div>
+        <div class="card"><h4>Cotton &amp; coir</h4><dl><dt>Process</dt><dd>Blending or fibre lay-up in an adhesive matrix such as starch or gluten.</dd><dt>Outcome</dt><dd>More durability and stiffness; keeps thermal insulation from root porosity plus coir's natural water resistance.</dd></dl></div>
+      </div>
+      <div class="flow">
+        <div class="bl a">Rhizomorphic<br>sample</div><span class="ar">+</span>
+        <div class="bl b">1 · Gum arabic<br>2 · Gelatin layer<br>3 · Cotton<br>4 · Coir</div><span class="ar">→</span>
+        <div class="bl c">Enhanced<br>sample</div>
+      </div>
+    </div>
+
+    <div class="sub rv">
+      <div class="eb">Wheat root attributes</div>
+      <h3 style="margin-top:10px">Porous, light, strong enough, fully biodegradable</h3>
+      <p class="note">Property profile compiled from literature on related root fibres (maize), not lab-tested on our samples.</p>
+      <div class="props" id="props"></div>
+    </div>
+
+    <div class="sub">
+      <div class="tea">
+        <div class="rv">
+          <div class="eb">Application · single-use plastics</div>
+          <h3 style="margin-top:10px">A tea bag without the plastic</h3>
+          <p style="margin-top:14px">Food containers, wraps, sachets, utensils, hygiene and medical disposables… and brewing aids. Nylon/PET tea bags release microplastics into hot water. A porous, light, compostable root mat fits the job.</p>
+          <figure style="margin-top:20px"><img src="img/teabags.jpg" alt="Paper tea bag next to a plastic mesh tea bag" loading="lazy" style="border-radius:18px"></figure>
+        </div>
+        <div class="cmp rv">
+          <div class="hd"><button id="tP" class="on">Nylon / PET tea bag</button><button id="tW" class="w">Wheat-root tea bag</button></div>
+          <ul id="teaList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAGE 7 -->
+<section class="stage s7" id="st7"><div class="wrap"><div><div class="eb">Stage 7</div><h2>Realise offerings</h2><p>What we grew, and where it could go.</p><div class="dots" data-s="7"></div></div><div class="num">7</div></div></section>
+<section class="sec">
+  <div class="wrap">
+    <div class="rv"><div class="eb">Grown in our studio</div><h3 style="margin-top:10px">From seed to root mat</h3></div>
+    <div class="gal rv" style="margin-top:26px">
+      <figure class="w3 h2"><img src="img/grass.jpg" alt="Dense wheat grass grown in a long tray" loading="lazy"><figcaption>Wheat, 2 weeks</figcaption></figure>
+      <figure class="w2"><img src="img/proto-grow.jpg" alt="Seeds sprouting roots on brown paper" loading="lazy"><figcaption>Germination</figcaption></figure>
+      <figure class="h2"><img src="img/mat-hand.jpg" alt="Hand lifting a root mat from its tray" loading="lazy"><figcaption>Lifting the mat</figcaption></figure>
+      <figure class="w2"><img src="img/tray2.jpg" alt="Tray of mung bean shoots" loading="lazy"><figcaption>Mung trial</figcaption></figure>
+      <figure class="w2 h2"><img src="img/proto-mould.jpg" alt="3D-printed flower mould next to the flower-shaped root form grown in it" loading="lazy"><figcaption>Mould + grown form</figcaption></figure>
+      <figure class="w2 h2"><img src="img/proto-block.jpg" alt="Thick dried root block held in a hand" loading="lazy"><figcaption>Dried root block</figcaption></figure>
+      <figure class="w2 h2"><img src="img/pot.jpg" alt="Roots grown around a cylindrical form, shoots on the outside" loading="lazy" style="object-position:center 30%"><figcaption>Cylindrical form</figcaption></figure>
+    </div>
+
+    <div class="sub rv">
+      <div class="eb">Concept visualisations</div>
+      <h3 style="margin-top:10px">Where the templated forms could lead</h3>
+      <p class="note">AI-generated visualisations used to imagine finished pieces from our flower mould. Not photographs of made products.</p>
+      <div class="ai">
+        <figure><span class="lab">AI CONCEPT</span><img src="img/ai-1.jpg" alt="AI visualisation of a flower-shaped object woven from roots" loading="lazy"></figure>
+        <figure><span class="lab">AI CONCEPT</span><img src="img/ai-2.jpg" alt="AI visualisation of a lattice flower form in root material" loading="lazy"></figure>
+        <figure><span class="lab">AI CONCEPT</span><img src="img/ai-3.jpg" alt="AI visualisation of a root-woven flower form with a metal ring" loading="lazy"></figure>
+      </div>
+    </div>
+
+    <div class="sub rv">
+      <div class="eb">Applications</div>
+      <h3 style="margin-top:10px">Two directions for the material</h3>
+      <div class="apps">
+        <div><h4>Packaging</h4><p style="margin-top:8px">Compostable alternatives for single-use items, starting with tea bags and brewing aids.</p></div>
+        <div><h4>Fashion &amp; lifestyle accessories</h4><p style="margin-top:8px">Templated, co-grown forms such as jewellery, where the origin story adds value.</p></div>
+      </div>
+    </div>
+
+    <div class="sub rv">
+      <div class="eb">Open challenges</div>
+      <h3 style="margin-top:10px">What still needs work</h3>
+      <div class="g3" style="margin-top:24px">
+        <div class="card"><h4>Moisture</h4><p style="margin-top:6px;font-size:14.5px;color:var(--muted)">Roots absorb water, which weakens them, and wet media invite fungus. Treatments and coatings need testing.</p></div>
+        <div class="card"><h4>Scale &amp; standards</h4><p style="margin-top:6px;font-size:14.5px;color:var(--muted)">Scalability, regulation and standardisation remain hurdles for root-based composites.</p></div>
+        <div class="card"><h4>People</h4><p style="margin-top:6px;font-size:14.5px;color:var(--muted)">Farmers need process knowledge and support; artisans need training and tools; consumers need demonstration.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <div class="eb" style="color:#F3D9A4">Design Innovation · Rhizomorphic Bio-Material</div>
+    <h2 style="margin-top:10px">Thank you</h2>
+    <div class="team"><span>Meera</span><span>Akash</span><span>Rohan</span><span class="me">Sahil</span><span>Vaibhav</span></div>
+    <img src="img/team.jpg" alt="The team smiling with a grown root sample" loading="lazy">
+    <small>NIFT Gandhinagar · Master of Design · Batch 2024–26</small>
+  </div>
+</section>
+
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
+const tabs=(box,labels,fn,first=0)=>{labels.forEach((l,i)=>{const b=el('button',i===first?'on':'',l);b.onclick=()=>{$$('button',box).forEach(x=>x.classList.toggle('on',x===b));fn(i)};box.appendChild(b)});fn(first)};
+
+/* stages data */
+const ST=[['Sense intent','Understand · abstract','Buzz report, convergence map, intent statement, opportunity map','#8A8FBF'],['Know context','Research · real','Innovation evolution map, precedents, literature review, trend matrix','#7FB3BF'],['Know people','Research · real','Activity culture map, know people map, interviews','#86B6C9'],['Frame insights','Analysis · abstract','Design insight, design principle','#9DB85A'],['Explore concepts','Synthesis · abstract','Brainstorming, root and seed trials, growth media, moulds','#D9B13E'],['Frame solutions','Synthesis · plans','Material enhancement, property profile, application','#C99A2E'],['Realise offerings','Realization · real','Grown samples, concept visualisations, applications','#B9665A']];
+
+/* nav */
+const nl=$('#nl');ST.forEach((s,i)=>nl.appendChild(el('li','',`<a href="#st${i+1}"><i>${i+1}</i><span>${s[0]}</span></a>`)));
+const links=$$('#nl a'),secs=links.map(a=>$(a.getAttribute('href')));
+$('#mb').onclick=()=>{const o=nl.classList.toggle('open');$('#mb').setAttribute('aria-expanded',o)};links.forEach(a=>a.onclick=()=>nl.classList.remove('open'));
+function onS(){let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)cur=i});if($('.end').getBoundingClientRect().top<innerHeight*.35)cur=-1;links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+  $('#prog').style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%';$('#totop').classList.toggle('show',scrollY>900)}
+addEventListener('scroll',onS,{passive:true});onS();$('#totop').onclick=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});
+$$('.dots').forEach(d=>{const s=+d.dataset.s;d.innerHTML=ST.map((_,i)=>`<i class="${i+1===s?'on':''}">${i+1}</i>`).join('')});
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(e=>io.observe(e));
+const once=(node,fn,t=.35)=>new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();fn()}},{threshold:t}).observe(node);
+
+/* hero roots */
+{const cv=$('#roots'),ctx=cv.getContext('2d');let w,h,dpr=Math.min(devicePixelRatio||1,2),tips=[],frames=0;
+ function size(){w=cv.clientWidth;h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);tips=[];for(let i=0;i<14;i++)tips.push({x:Math.random()*w,y:-10,a:Math.PI/2+(Math.random()-.5)*.6,l:0,wd:2.4})}
+ size();addEventListener('resize',size);
+ function step(){ctx.strokeStyle='rgba(196,149,111,.28)';ctx.lineCap='round';
+  for(const t of tips){if(t.wd<.25||t.y>h+20)continue;const nx=t.x+Math.cos(t.a)*2.2,ny=t.y+Math.sin(t.a)*2.2;ctx.lineWidth=t.wd;ctx.beginPath();ctx.moveTo(t.x,t.y);ctx.lineTo(nx,ny);ctx.stroke();t.x=nx;t.y=ny;t.a+=(Math.random()-.5)*.25;t.a=Math.max(.25,Math.min(Math.PI-.25,t.a));t.wd*=.9975;
+   if(Math.random()<.012&&tips.length<420)tips.push({x:t.x,y:t.y,a:t.a+(Math.random()<.5?-1:1)*(.5+Math.random()*.6),l:0,wd:t.wd*.7})}
+  if(++frames<900&&!RM)requestAnimationFrame(step)}
+ if(RM){for(let i=0;i<600;i++)step()}else step()}
+
+/* framework */
+const P=[[280,230],[218,312],[205,256],[222,120],[318,116],[365,166],[355,298]];
+const fwN=$('#fwNodes');
+P.forEach((p,i)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','nd');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label','Stage '+(i+1)+': '+ST[i][0]);
+  g.innerHTML=`<circle cx="${p[0]}" cy="${p[1]}" r="${i?24:28}" fill="${ST[i][3]}"/><text x="${p[0]}" y="${p[1]+7}" text-anchor="middle" fill="#fff" font-family="Abhaya, serif" font-weight="800" font-size="22">${i+1}</text>`;
+  const f=()=>fwShow(i);g.onclick=f;g.onmouseenter=f;g.onkeydown=e=>{if(e.key==='Enter')f()};fwN.appendChild(g)});
+function fwShow(i){$$('.nd',fwN).forEach((g,k)=>g.classList.toggle('on',k===i));const s=ST[i];
+  $('#fwCard').innerHTML=`<div class="fade"><div class="n" style="color:${s[3]}">${i+1}</div><h3>${s[0]}</h3><div class="q">${s[1]}</div><p style="margin-top:16px">${s[2]}</p><a href="#st${i+1}">Go to stage ${i+1} →</a></div>`}
+fwShow(0);
+
+/* systems */
+const sys=[['Social','#B9665A',['Health','Gender','Tradition','Culture','Recognition of traditional & diversified land use','Cultivation & commercialisation of traditional foods']],['Economic','#BD8A44',['Income','Marketing','Trade','Valuation of environmental services']],['Environmental','#627E73',['Soil','Water','Climate','Biodiversity']]];
+tabs($('#sysTabs'),sys.map(s=>s[0]),i=>{$('#sysViz').innerHTML=sys[i][2].map((t,k)=>`<span style="background:${sys[i][1]};animation-delay:${k*60}ms">${t}</span>`).join('')});
+
+/* buzz */
+const buzz=[['Technical','Types of biomaterial and fabrication',['Nanofibrous scaffolds, electrospinning','3D and coaxial bioprinting','Hydrogel bio-inks, nanofibres','Electroactive scaffolds, conductive polymers','Biodegradable elastomers','Designer and engineered proteins','Self-assembly, bioprocessing','PCL, silk fibroin, hyaluronic acid','Cellulose, PLA, collagen, chitosan','Marine organisms, plant fibres']],
+['Environmental','Impact and sourcing',['Sustainable biomaterials','Bio-waste, bio-tar, biomass','Eco-friendly packaging','Sustainable carbon materials','Biodegradability','Biocompatibility','Cell-free biomaterials']],
+['Social','Application and health',['Tissue engineering, regenerative medicine','Wound healing','Drug delivery systems','Surgical sutures','Active and intelligent packaging','Dairy products']],
+['Economical','Market and product',['Advanced carbon materials','Shelf life','Mechanical strength as a marketable quality']]];
+tabs($('#buzzTabs'),buzz.map(b=>b[0]),i=>{const b=buzz[i];$('#buzzOut').innerHTML=`<div class="fade"><h4 style="font-family:var(--serif);font-size:26px;font-weight:800;color:var(--green)">${b[0]} <span style="font-family:var(--sans);font-size:15px;font-weight:400;color:var(--muted)">· ${b[1]}</span></h4><div class="chips" style="margin-top:16px">${b[2].map(t=>`<span>${t}</span>`).join('')}</div></div>`});
+
+/* cloud */
+const big=['Environmental','Technological','Culture','Market','Industry','Economic'];
+const kw=['Biodegradability & compostability','Life cycle assessment','Ethical sourcing','Renewable resources','Biodiversity conservation','Natural fibre composites','Social & environmental justice','Climate resilience','Carbon footprint reduction','Heritage preservation','Plant-based fibres','Renewable feedstocks','Traditional crafts','Closed-loop production','Ritual uses of natural materials','Low-energy manufacturing','Pollution prevention','Collective eco-consciousness','Biomimicry','Green chemistry','Green manufacturing','Waste minimisation','Material heritage','Eco-biofabrication','Process optimisation','Indigenous bioproduct','Modular design','Regenerative design','Biodegradable polymers','Biopolymer composites','3D bioprinting','Acceptance of bioplastics','Digital manufacturing','Circular economy','Raw material supply','Microfluidics fabrication','Employment generation','Local material','Market adaptation','Green fashion','Natural aesthetics','Cost of production','Innovation pipeline','High manufacturing costs','Scalability','Intellectual property','Upstream supply chain','Regulatory frameworks','Supply–demand gap','Investment'];
+const mix=[];kw.forEach((k,i)=>{mix.push(`<span>${k}</span>`);if(i%9===4&&big.length)mix.push(`<span class="big">${big.shift()}</span>`)});big.forEach(b=>mix.push(`<span class="big">${b}</span>`));$('#cloud').innerHTML=mix.join('');
+
+/* meter */
+const mt=[['Stem / bast fibres',92,'Highly established'],['Leaf fibres',78,'High / established'],['Seed / fruit fibres',78,'High / established'],['Roots',14,'Low utilisation']];
+$('#meter').innerHTML=mt.map(m=>`<div class="mrow ${m[0]==='Roots'?'root':''}"><span>${m[0]}</span><div class="t"><i data-w="${m[1]}"></i></div><em>${m[2]}</em></div>`).join('')+'<p class="cap">Qualitative scale of how established each source is.</p>';
+once($('#meter'),()=>$$('#meter i').forEach(i=>i.style.width=i.dataset.w+'%'));
+
+/* 4Ps */
+const ps=[['People','#F7DDD3',['Fair labour practices','Worker safety','Pay equity','Green job creation','Community well-being','Inclusivity','Food security']],['Planet','#DFF8D6',['Life cycle assessment','Carbon footprint','GHG emissions','Water footprint','Water conservation','Biodiversity impact','Land-use change avoidance']],['Product','#ECE5C7',['Functionality','Durability','Cost-competitiveness','Mechanical & barrier properties','Lightweighting','Repairability','Product lifespan','Consumer acceptance','Non-toxicity']],['Practices / process','#FDEDE6',['Renewable sourcing','Green chemistry','Energy efficiency','Closed-loop systems','Waste valorisation','Traceability','Regulatory compliance','Transparency','Biodegradability / recyclability']]];
+$('#ps').innerHTML=ps.map(p=>`<div class="card" style="background:${p[1]};border:0"><h4 style="font-family:var(--serif);font-size:24px;font-weight:800">${p[0]}</h4><ul class="ticks" style="margin-top:12px;font-size:14px">${p[2].map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('');
+
+/* eras */
+const eras=['17th–18th century','18th–19th century','19th–20th century'];
+const lens=[['Competitors\' super-hits',[['<b>Natural dye and fermentation</b> techniques spread across Asia & Europe','<b>Colonial eco-architecture</b> using lime, mud and plant fibres'],['Mauveine and aniline, the <b>first synthetic dye</b>','Synthetic indigo replaces fermented indigo','Viscose rayon merges biology with chemistry','Nylon 6,6 marks the rise of <b>engineered polymers</b>','Biomaterials for <b>medicine</b> emerge from polymer research'],['Interdisciplinary biomaterial design; <b>“living architecture”</b> coined','Suzanne Lee\'s <b>BioCouture</b> grows bacterial cellulose garments','Bolt Threads, Modern Meadow, MycoWorks pioneer <b>lab-grown silk and leather</b>']]],
+['Proto-biofabrication hits',[['Indigo fermentation → microbial dye','Rhizomorphic soil systems for stabilisation and moisture retention','Networked ecological practices: proto-rhizome logic'],['Cellulose acetate & rayon redefine plant fibres','Microbial fermentation in dyeing and leather tanning','<b>Rhizomorphic agriculture</b> inspires interlinked growth systems','Wax models & natural resins mimic tissues'],['Bacterial cellulose fashion: “grown garments”','Spider silk proteins via microbes (Spiber, Japan)','Mycelium replaces leather and foam','<b>3D bioprinting</b> shifts']]],
+['Key innovations',[['Biological processes recognised as fabrication tools','Rhizomorphic thinking: roots as distributed, non-hierarchical growth'],['Shift from natural to synthetic fibre chemistry','Rise of biogenic composites (plant fibre + binder)','Latex and collagen as biomaterial analogues','Rhizome-based thinking in design and ecology'],['Materials are cultured, not manufactured','Bioarchitecture: materials that grow and self-organise','Material ecosystems mimic living symbiosis']]],
+['Ongoing innovations',[['Bio-knowledge circulates via colonial trade (indigo, silk, muslin)','Early biomimicry: nature\'s patterns for structure','Awareness of interconnectivity: roots, networks, living matter'],['Convergence of biology and material science','Rhizomorphic systems guide soil and fibre design','Cross-influence: textiles, medicine, architecture'],['Biomimicry and material ecology guide architecture and fashion','Circular bio-economy from lab-grown proteins','Labs blur biotech, fashion and construction','<b>Diana Scherer\'s “Interwoven”</b>']]],
+['Unsuccessful innovations',[['Untreated biomaterials fail under industrial scaling','Monoculture indigo damages rhizomatic balance','Loss of microbial and root biodiversity'],['Decline of natural dye crafts','Weak durability of early bio-fibres','Monoculture indigo causes ecological loss','Colonial suppression of indigenous bio-knowledge'],['High cost and slow scalability of biomaterials','Consumer hesitation toward lab-grown materials','Ethical concerns in stem-cell and synthetic biology','<b>Biofabrication waste still under-researched at industrial level</b>']]]];
+tabs($('#eraTabs'),lens.map(l=>l[0]),i=>{$('#eraGrid').innerHTML=lens[i][1].map((col,k)=>`<div class="era fade"><h4>${eras[k]}</h4><ul>${col.map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('')});
+
+/* params */
+const pr=[['Material ingredients',['Organism: plant type, root type','Composition: + algae, + hemp, + fabric','Template material: organic or non-organic','Colour: indigo, bacteria','Composite: + algae, + mycelium, + bioplastic']],['Growing conditions',['Nutrients: fertiliser, hormone','Gravitropism: gravity, centrifugal force','Growing media: agar, water or coco coir, and amount']],['Material structure',['Dimension: 2D, 3D, 4D','Composition: heterogeneity, density, microstructure, layering','Geometry: biomimetic, algorithmic','Barrier: form, direction']],['Material processing',['Transforming: 3D forming, cutting, sewing','Surface treatment: soaking, coating']]];
+pr.forEach((p,i)=>{const d=el('div','ac'+(i?'':' open'),`<button aria-expanded="${!i}">${p[0]}<i>+</i></button><div class="bd"><div><div class="in"><ul class="ticks">${p[1].map(t=>`<li>${t}</li>`).join('')}</ul></div></div></div>`);
+  const b=$('button',d);b.onclick=()=>{const o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)};$('#params').appendChild(d)});
+
+const sc=[['Designing sensibly','Materials that consider product lifespan and recycling after use.'],['Reshaping waste','Materials made from other sectors\' waste.'],['Modelling nature','Natural resources upcycled into new materials.'],['Making in lab','Materials grown from cells or polymers with new processes.']];
+$('#scen').innerHTML=sc.map((s,i)=>`<div class="card" style="${i===2?'background:var(--green);color:#fff;border-color:var(--green)':''}"><div style="font-family:var(--serif);font-weight:800;font-size:40px;line-height:1;color:${i===2?'#F3D9A4':'var(--tan)'}">0${i+1}</div><h4 style="margin:8px 0 6px">${s[0]}</h4><p style="font-size:14px">${s[1]}</p>${i===2?'<p style="font-size:12.5px;margin-top:10px;opacity:.85">← where our root material sits</p>':''}</div>`).join('');
+
+const tm=[['Technology','Emerging','Research on digital biofabrication with plant roots shows roots explored as structural, hybrid materials, not waste.'],['Business','Emerging','Root-grown materials could form new value chains: material farming → crafting → premium consumer product.'],['People / culture','Shift','Materials valued for origin, growth and natural lifecycle, not just function.'],['Policy','Mixed','Root-based composites are being explored, but regulation, standards and scalability are hurdles.']];
+$('#trend').innerHTML=tm.map(t=>`<div class="card"><span style="font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--mint)">${t[1]}</span><h4 style="font-family:var(--serif);font-size:24px;font-weight:800;color:var(--green);margin:12px 0 6px">${t[0]}</h4><p style="font-size:14px;color:var(--muted)">${t[2]}</p></div>`).join('');
+
+/* rings */
+const rg=[['Offering',['Biofabricated root jewellery: grown, templated and finished root forms']],['Activity',['Cultivating root systems','Designing growth templates','Monitoring growth patterns','Harvesting and preserving roots','Sculpting or weaving roots post-growth','Dyeing with natural pigments','Co-growing jewellery','Wearing the biofabricated jewellery','Storytelling and display','Composting after use']],['Culture',['Hybrid craftsmanship','New materialism','Cultural symbolism','Sustainability ethics','Aesthetic of authenticity','Mindful making','Indigenous knowledge systems','Ecological sensibility','Craft–tech fusion','Futures culture','Eco-luxury culture','Identity ecology','Eco-spirituality','Bio-art culture','Bioethics','Collective learning','Circular craft culture','Participatory design culture','Regenerative design thinking','Bioregional identity']]];
+const ringShow=i=>{$$('#rings button').forEach(b=>b.classList.toggle('on',+b.dataset.r===i));$('#ringOut').innerHTML=`<h4 style="width:100%;font-family:var(--serif);font-size:26px;font-weight:800;color:var(--green)">${rg[i][0]}</h4>`+rg[i][1].map((t,k)=>`<span class="fade" style="animation-delay:${k*30}ms">${t}</span>`).join('')};
+$$('#rings button').forEach(b=>b.onclick=e=>{e.stopPropagation();ringShow(+b.dataset.r)});ringShow(1);
+
+/* quadrant */
+const ppl=[['Hybrid process artisans',689,205],['Bio-design researchers',1035,209],['Experimental jewellery technologists',1234,205],['Artisan innovators',487,232],['Eco-conscious makers',709,254],['Tech-integrated jewellers',1244,254],['Material experimenters',497,282],['Material scientists',1135,292],['Bio-craft designers',689,322],['Root fabrication specialists',998,333],['3D printing experts',1228,344],['Craft researchers',517,361],['Natural dye users',756,361],['Biotech engineers',1085,374],['Sustainable jewellers',517,411],['AI-based product designers',1264,412],['Botanical crafters',746,421],['Bio-lab innovators',975,415],['Root-based weavers',656,461],['Smart material developers',1067,461],['Goldsmiths',709,576],['CAD designers',1016,621],['Sustainable material suppliers',1284,611],['Beadwork artisans',464,640],['Silversmiths',656,643],['Industrial jewellers',1067,681],['Traditional jewellers',768,684],['Design educators',1234,691],['Stone setters',601,712],['Quality control managers',1225,744],['Tribal ornament makers',471,766],['Product engineers',1016,760],['Design technologists',1272,783],['Local craft cooperatives',656,793],['Manufacturing specialists',1175,831],['Handloom jewellery makers',585,847],['Craft guild members',679,892],['3D modelers',1067,892],['Jewellery production managers',1264,883],['Metal engravers',454,902]];
+const q=$('#quad');ppl.forEach(p=>{const qd=(p[2]<520?'e':'t')+(p[1]<940?'c':'k');const d=el('span','dot',p[0]);d.dataset.q=qd;
+  const x=8+((p[1]-440)/(1300-440))*84,y=10+((p[2]-200)/(910-200))*80;d.style.left=Math.min(88,x)+'%';d.style.top=y+'%';q.appendChild(d)});
+$('#qlist').innerHTML=[['Experimental · craft-based','ec'],['Experimental · tech-based','ek'],['Traditional · craft-based','tc'],['Traditional · tech-based','tk']].map(g=>`<div class="card"><h4>${g[0]}</h4><div class="chips">${ppl.filter(p=>(p[2]<520?'e':'t')+(p[1]<940?'c':'k')===g[1]).map(p=>`<span>${p[0]}</span>`).join('')}</div></div>`).join('');
+const qs=[['All',''],['Experimental craft','ec'],['Experimental tech','ek'],['Traditional craft','tc'],['Traditional tech','tk']];
+tabs($('#qbtns'),qs.map(x=>x[0]),i=>{const k=qs[i][1];q.classList.toggle('f',!!k);$$('.dot',q).forEach(d=>d.classList.toggle('hl',d.dataset.q===k))});
+
+/* stakeholders */
+const sk=[['Farmers','Grow sugarcane, wheat, banana, vegetables, legumes.',[['Willing to try growing roots into shapes',80],['Recognise roots\' strength & binding ability',60]],[['Behaviours',['Roots usually left in soil','Plant waste used as compost or cattle feed','Hard waste: cotton stems, banana stumps, green millet']],['Needs',['Scientific / process knowledge','Financial support','Tools for root extraction','Help with logistics']],['Motivation',['Additional income','Better waste management','Environmental improvement']]]],
+['Artisans','Leatherworkers, wood, paper and dye artisans, terracotta, crochet.',[['See the material as strong',50],['See the material as flexible',50],['Find it culturally valuable but unfamiliar',25]],[['Behaviours',['Handle natural materials regularly','Mix of high-skill and low-preparation crafts','Challenges: quality, cost, labour-intensive processes']],['Needs',['Training and guidance','Tools suited to new materials','Tutorials / knowledge kits','Clear understanding of material behaviour']]]],
+['Consumers','Choose natural materials: bamboo, cotton, clay, wood.',[['Feel comfort with natural materials',83],['Rate origin stories “very important”',50]],[['Expectations',['Strength, durability, biodegradability','Aesthetic appeal','Transparent sourcing','Fair pricing']],['Barriers',['Price','Fragility fears','Hygiene doubts','Lack of trust / awareness']],['First reactions',['“Shocking”','“Confusing”']]]]];
+tabs($('#stkTabs'),sk.map(s=>s[0]),i=>{const s=sk[i];$('#stk').innerHTML=`<div class="fade"><h4 style="font-family:var(--serif);font-size:30px;font-weight:800;color:var(--green)">${s[0]}</h4><p style="color:var(--muted);margin:4px 0 22px">${s[1]}</p>${s[2].map(b=>`<div class="statbar"><div class="l"><span>${b[0]}</span><b>${b[1]}%</b></div><div class="t"><i data-w="${b[1]}"></i></div></div>`).join('')}</div><div class="fade">${s[3].map(g=>`<h4 style="margin:${g===s[3][0]?0:18}px 0 8px">${g[0]}</h4><ul class="ticks" style="font-size:14.5px">${g[1].map(t=>`<li>${t}</li>`).join('')}</ul>`).join('')}</div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#stk .t i').forEach(x=>x.style.width=x.dataset.w+'%')))});
+
+const tn=[['Curiosity','Low awareness','High interest, but little understanding of new materials.'],['Artisan openness','Skill gap','Willing to try, but need training and tools.'],['Farmer willingness','System barriers','Motivated, but lack knowledge, logistics and money.'],['Consumer desire','Quality expectations','Want sustainability plus durability and a premium feel.'],['Nature aesthetic','Hygiene concerns','The natural look is loved; unfamiliarity creates fear.']];
+$('#ten').innerHTML=tn.map(t=>`<div><h4>${t[0]} vs ${t[1].toLowerCase()}</h4><div class="vs"><span style="color:var(--sage)">${t[0].split(' ')[0]}</span><i></i><span style="color:var(--tan)">${t[1].split(' ')[0]}</span></div><p>${t[2]}</p></div>`).join('');
+
+/* seeds */
+const sd=[['Wheat','best','Best result: densest root mat'],['Mung bean','mix','Tested: mixed root structure'],['Pearl millet','mix','Tested: mixed root structure'],['Chia','poor','Poor, less dense roots']];
+$('#seeds').innerHTML=sd.map(s=>`<div class="seed ${s[1]}"><b>${s[0]}</b><span class="tag">${s[2]}</span></div>`).join('');
+
+/* props */
+const pp=[['Physical',[['Porosity','<b>High</b> · key for light construction and insulation'],['Density','<b>Low, ≈0.3–0.6 g/cm³</b> · suits packaging'],['Appearance','Opaque, off-white to light tan']]],['Mechanical',[['Structure','Dense, interwoven fibrous network; internal reinforcement'],['Stiffness','<b>High</b> (cellulose); raises modulus in composites'],['Tensile strength','<b>Moderate</b> · better as filler than high-load reinforcement'],['Compressive','<b>Good</b> when compressed and moulded']]],['Thermal',[['Insulation','<b>Excellent</b> · trapped air from high porosity'],['Stability','<b>Moderate</b> · degrades around 200–250 °C']]],['Chemical & environmental',[['Composition','Lignocellulosic: high cellulose & hemicellulose, lignin'],['Water absorption','<b>High</b> · major challenge; needs treatment'],['Biodegradability','<b>Full</b> · compostable natural polymers']]]];
+$('#props').innerHTML=pp.map(p=>`<div class="prop"><h4>${p[0]}</h4><dl>${p[1].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl></div>`).join('');
+
+/* tea */
+const tea=[['Material','Synthetic polymers from petroleum','Plant material from wheat roots'],['Microplastics','Releases billions of micro- and nano-plastic particles into hot water','No micro- or nano-plastic release'],['Chemical leaching','May leach phthalates, BPA, epichlorohydrin','Unlikely, if growing and drying are clean'],['Health risk','Possible inflammation, hormone disruption, reproductive risks','Very low'],['Biodegradability','Non-biodegradable','Fully biodegradable and compostable'],['Environment','Adds to plastic pollution in water and soil','Minimal impact; can be composted']];
+function teaShow(w){$('#tP').classList.toggle('on',!w);$('#tW').classList.toggle('on',w);$('#teaList').innerHTML=tea.map(r=>`<li class="fade"><b>${r[0]}</b><span class="${w?'good':'bad'}">${w?'✓ ':'✕ '}${w?r[2]:r[1]}</span></li>`).join('')}
+$('#tP').onclick=()=>teaShow(false);$('#tW').onclick=()=>teaShow(true);teaShow(false);
+let teaAuto=null;once($('#teaList'),()=>{if(!RM)teaAuto=setTimeout(()=>teaShow(true),2200)});[$('#tP'),$('#tW')].forEach(b=>b.addEventListener('click',()=>clearTimeout(teaAuto)));
+}
+</script>
+</body>
+</html>
