@@ -481,8 +481,8 @@ body.notes-off .cursor .note{display:none}
 .cover-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform 1s var(--ease-out)}
 .cluster.hover .t-art .cover-img{transform:scale(1.1)}
 .hero-media img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
-.ribbon .rb img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .5s var(--ease-out)}
-.ribbon .rb.hot img{transform:scale(1.2)}
+.ribbon .rb img,.ribbon .rb video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .5s var(--ease-out)}
+.ribbon .rb.hot img,.ribbon .rb.hot video{transform:scale(1.2)}
 .mrow .thumb img,.peek img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
 
 /* Fallback art for projects without images yet */
@@ -797,3 +797,4 @@ video.cover-img{width:100%; height:100%; object-fit:cover; display:block}
 /* WCM Squad case study, embedded full width and grown to its content height */
 .squad-wrap{margin-top:56px; border-top:1px solid var(--rule); padding-top:10px}
 .squad-frame{display:block; width:100%; height:100vh; border:0; border-radius:16px; background:#000; overflow:hidden}
+.squad-frame--light{background:#fff; border:1px solid var(--rule)}
