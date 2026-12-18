@@ -69,7 +69,6 @@
     <div class="body"><p>A research-driven UX audit and redesign of Nappa Dori's e-commerce site, so a luxury leather brand's digital experience feels as refined as its products.</p><p><b class="mono-s">Platform:</b> E-commerce website</p><p><b class="mono-s">Tools:</b> Figma, Miro, AI tools</p></div>
   </section>
 
-  <section class="gallery-wrap" aria-label="Project images"><span class="note hand-in" data-reveal aria-hidden="true">(A closer look)</span><div class="gallery"><figure data-reveal="up"><img src="images/nappa-website.jpg" alt="The redesigned website, desktop and phone" loading="lazy"><figcaption>The redesigned website, desktop and phone</figcaption></figure><figure data-reveal="up"><img src="images/nappa-desktop.jpg" alt="New homepage" loading="lazy"><figcaption>New homepage</figcaption></figure><figure data-reveal="up"><img src="images/nappa-mobile.jpg" alt="Mobile product pages" loading="lazy"><figcaption>Mobile product pages</figcaption></figure><figure data-reveal="up"><img src="images/nappa-palette.jpg" alt="Brand colour palette drawn from leather, craft and travel" loading="lazy"><figcaption>Brand colour palette drawn from leather, craft and travel</figcaption></figure><figure data-reveal="up"><img src="images/nappa-lifestyle.jpg" alt="Lifestyle imagery that carries the brand story" loading="lazy"><figcaption>Lifestyle imagery that carries the brand story</figcaption></figure></div></section>
 
   <section class="block" data-reveal="rule" aria-labelledby="ctx-h"><h2 id="ctx-h"><span class="idx">(01)</span>Context</h2>
     <div class="body"><p>Nappa Dori, founded in 2010 by Gautam Sinha, is one of India's best-known premium leather and lifestyle brands: bags, travel accessories, stationery and home objects, plus Café Dori and The Dori Edit. Its website has to carry that craft story online.</p></div></section>
@@ -82,23 +81,26 @@
   <section class="block" data-reveal="rule" aria-labelledby="imp-h"><h2 id="imp-h"><span class="idx">(05)</span>The impact</h2>
     <div class="body"><div class='metrics'><div class='metric'><b>−40%</b><span>Cognitive load: fewer navigation options</span></div><div class='metric'><b>+60%</b><span>CTA visibility: larger, clearer buttons</span></div><div class='metric'><b>44px</b><span>Mobile tap targets, meeting accessibility standards</span></div><div class='metric'><b>+35%</b><span>More whitespace for visual breathing room</span></div></div><p class='mono-s' style='color:var(--ink-3)'>Design targets from the audit</p></div></section>
 
-  <section class="case-full" data-reveal="up" aria-labelledby="full-nappa-h">
-    <div class="figma-head"><h2 id="full-nappa-h">Full case study</h2><span class="note" aria-hidden="true">(The whole story)</span></div>
-    <div class="cf-board" id="cf-nappa" style="width:100%;max-width:none;margin-left:0;margin-right:0"><img src="images/case2/nappa-01.jpg" width="960" height="1400" alt="Nappa Dori — full case study board" loading="lazy" decoding="async"><img src="images/case2/nappa-02.jpg" width="960" height="1400" alt="" loading="lazy" decoding="async"><img src="images/case2/nappa-03.jpg" width="960" height="1400" alt="" loading="lazy" decoding="async"><img src="images/case2/nappa-04.jpg" width="960" height="1400" alt="" loading="lazy" decoding="async"><img src="images/case2/nappa-05.jpg" width="960" height="1400" alt="" loading="lazy" decoding="async"><img src="images/case2/nappa-06.jpg" width="960" height="1400" alt="" loading="lazy" decoding="async"><img src="images/case2/nappa-07.jpg" width="960" height="1400" alt="" loading="lazy" decoding="async"><img src="images/case2/nappa-08.jpg" width="960" height="1400" alt="" loading="lazy" decoding="async"><img src="images/case2/nappa-09.jpg" width="960" height="1400" alt="" loading="lazy" decoding="async"><img src="images/case2/nappa-10.jpg" width="960" height="601" alt="" loading="lazy" decoding="async"></div>
-    <button class="cf-toggle mono-s" type="button" aria-expanded="false" aria-controls="cf-nappa"><span>Show full case study</span> ↓</button>
+  <section class="squad-wrap" data-reveal="up" aria-labelledby="nap-case-h">
+    <div class="figma-head"><h2 id="nap-case-h">The full case study</h2><span class="note" aria-hidden="true">(Explore it)</span></div>
+    <!-- The case study lives in the "nappa-case" folder (nappa-case/index.html + its fonts, img and ui folders).
+         To update it, replace that folder. The frame below grows to fit it automatically. -->
+    <iframe class="squad-frame squad-frame--light" id="nap-case-frame" src="nappa-case/index.html" title="Nappa Dori case study" loading="lazy" style="width:100%;height:100vh;border:0;border-radius:16px;background:#fff"></iframe>
+    <div class="proto-actions"><a href="nappa-case/index.html" target="_blank" rel="noopener">Open the case study on its own ↗</a></div>
   </section>
-  <section class="proto-wrap" data-reveal="up" aria-labelledby="proto-nappa-dori-h">
-    <div class="figma-head"><h2 id="proto-nappa-dori-h">Prototype</h2><span class="note" aria-hidden="true">(Click through it)</span></div>
-    <!-- ▼▼ PROTOTYPE LINK ▼▼
-         Paste your prototype link between the quotes of data-prototype="" below.
-         Figma: open the prototype → Share → Copy link (a figma.com/proto/… link). A Figma embed link,
-         or a ProtoPie / Framer / YouTube embed link, works too. Leave it empty to show "Coming soon". -->
-    <div class="proto-frame" id="proto-nappa-dori" data-prototype="" data-title="Nappa Dori prototype">
-      <div class="proto-empty"><p class="proto-kicker">Interactive prototype</p><p class="proto-soon">Coming soon</p></div>
-    </div>
-    <!-- ▲▲ PROTOTYPE LINK ▲▲ -->
-    <div class="proto-actions"><a id="proto-nappa-dori-open" href="#" target="_blank" rel="noopener" hidden>Open the prototype full screen ↗</a></div>
-  </section>
+  <script>
+  /* Grow the case-study frame to the height of its content (same site, so it can be measured). */
+  (() => {
+    const f = document.getElementById('nap-case-frame'); if (!f) return;
+    const fit = () => { try { const d = f.contentDocument; if (d && d.body) f.style.height = d.documentElement.scrollHeight + 'px'; } catch (e) {} };
+    f.addEventListener('load', () => {
+      fit();
+      try { new ResizeObserver(fit).observe(f.contentDocument.body); } catch (e) { setInterval(fit, 1000); }
+      [300, 1200, 3000].forEach(t => setTimeout(fit, t));
+    });
+    addEventListener('resize', () => setTimeout(fit, 150));
+  })();
+  </script>
 
   <div class="links-row" data-reveal="up"><a href="https://www.behance.net/gallery/250964293/Website-Redesign" target="_blank" rel="noopener">Full case study on Behance ↗</a><a href="contact.html">Ask me about it</a></div>
 
