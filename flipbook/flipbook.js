@@ -340,6 +340,9 @@ function preview(el) {
   const url = el.dataset.pdf || PDF_URL;
   const title = el.dataset.title || 'Portfolio';
   const download = el.dataset.download !== 'false';
+  const kicker = el.dataset.kicker || 'Flip book';
+  const desc = el.dataset.desc || '';
+  const link = el.dataset.link, linkLabel = el.dataset.linkLabel || 'Read the case study';
   const fallback = el.dataset.fallback;   // optional: where to send readers while the PDF isn't uploaded
   el.classList.add('pfb');
   el.innerHTML = `
@@ -347,12 +350,14 @@ function preview(el) {
       <span class="pfb-cover-book"><canvas class="pfb-cover-canvas" aria-hidden="true"></canvas><span class="pfb-cover-ph" aria-hidden="true">${I.book}</span></span>
     </button>
     <div class="pfb-meta">
-      <p class="pfb-kicker">Flip book</p>
+      <p class="pfb-kicker">${kicker}</p>
       <h3 class="pfb-title">${title}</h3>
-      <p class="pfb-sub">Loading…</p>
+      ${desc ? `<p class="pfb-desc">${desc}</p>` : ''}
+      <p class="pfb-sub">Loading the book…</p>
       <div class="pfb-actions">
         <button type="button" class="pfb-open">Open the book</button>
         ${download ? `<a class="pfb-dl" href="${url}" download>Download PDF</a>` : ''}
+        ${link ? `<a class="pfb-dl pfb-link" href="${link}">${linkLabel} →</a>` : ''}
       </div>
     </div>`;
   const sub = el.querySelector('.pfb-sub');

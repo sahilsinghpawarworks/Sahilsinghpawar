@@ -105,3 +105,6 @@
 .pfb.is-empty.has-cover .pfb-cover-book{border:0; background:#fff; transform:perspective(1200px) rotateY(-9deg);
   box-shadow:1px 0 0 #ecebe7, 2px 0 0 #fff, 3px 0 0 #e4e3df, 4px 0 0 #fff, 5px 0 0 #dddcd8, 0 22px 40px -18px rgba(0,0,0,.35)}
 .pfb.is-empty.has-cover .pfb-cover-ph{display:none}
+
+.pfb-desc{margin:16px 0 0; font:400 15px/1.55 var(--pfb-body, inherit); color:var(--pfb-ink); max-width:46ch}
+@media (max-width:720px){ .pfb-desc{margin-inline:auto} }
