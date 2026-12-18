@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Gig Workers · Sahil Singh Pawar</title>
+  <title>Next Shift · Sahil Singh Pawar</title>
   <meta name="description" content="Trend Research Forecast 2026–28: a forecast of how last-mile gig delivery in India&#x27;s gig economy will evolve, published as a designed trend book.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,8 +52,8 @@
 <main id="main" tabindex="-1">
 
 <div class="page">
-  <div class="topnav"><a class="back" href="work.html" data-back><span aria-hidden="true">←</span> All work</a><span class="crumb">Trend Research &amp; Forecasting · Gig Workers</span></div>
-  <div class="titlebar"><h1 class="display" data-split>Gig Workers</h1></div>
+  <div class="topnav"><a class="back" href="work.html" data-back><span aria-hidden="true">←</span> All work</a><span class="crumb">Trend Research &amp; Forecasting · Next Shift</span></div>
+  <div class="titlebar"><h1 class="display" data-split>Next Shift</h1></div>
   <div class="chips"><a class="chip" href="work.html#research">Research</a><a class="chip" href="work.html#strategy-design">Strategy Design</a><a class="chip" href="work.html#visual-branding">Visual Branding</a></div>
   <div class="hero-media" data-reveal="clip"><img src="images/gig-cover.jpg" alt="The future of India&#x27;s last-mile delivery (2026–28)"></div>
   <p class="scroll-more"><span class="note hand-in" data-reveal>(Scroll for more)</span><span class="arr" aria-hidden="true">↓</span></p>
@@ -64,7 +64,6 @@
     <div class="body"><p>Trend research into the future of India's last-mile delivery, published as the book <i>Trend Research Forecast 2026–28: The Evolution of Last-Mile Gig Service in India's Gig Economy</i>.</p><p><b class="mono-s">Methods:</b> Trend research, forecasting, editorial &amp; book design</p></div>
   </section>
 
-  <section class="gallery-wrap" aria-label="Project images"><span class="note hand-in" data-reveal aria-hidden="true">(A closer look)</span><div class="gallery"><figure data-reveal="up"><img src="images/gig-book.jpg" width="1500" height="1125" alt="The trend book" loading="lazy" decoding="async"><figcaption>The trend book</figcaption></figure><figure data-reveal="up"><img src="images/gig-spread.jpg" width="1500" height="1125" alt="Inside the book: gig culture and the next shift" loading="lazy" decoding="async"><figcaption>Inside the book: gig culture and the next shift</figcaption></figure><figure data-reveal="up"><img src="images/gig-trends.jpg" width="1190" height="842" alt="Trends profile: four shifts shaping last-mile work" loading="lazy" decoding="async"><figcaption>Trends profile: four shifts shaping last-mile work</figcaption></figure></div></section>
 
   <section class="block" data-reveal="rule" aria-labelledby="contex-h"><h2 id="contex-h"><span class="idx">(01)</span>Context</h2>
     <div class="body"><p>Gig culture describes a labour market where people work as freelancers, independent contractors or temporary workers on short-term "gigs" rather than in permanent, full-time jobs, with a high degree of flexibility and autonomy. In India's cities, last-mile delivery riders have become its most visible face.</p></div></section>
@@ -75,11 +74,26 @@
   <section class="block" data-reveal="rule" aria-labelledby="theboo-h"><h2 id="theboo-h"><span class="idx">(04)</span>The book</h2>
     <div class="body"><p>The forecast is published as a designed trend book, with a monochrome cover cut through by the motion blur of a rider at night, and a red-and-black editorial system with illustrated trend profiles that keep each shift easy to read and compare.</p></div></section>
 
-  <section class="flipbook-wrap" data-reveal="up" style="display:block;width:100%;clear:both;margin-top:56px" aria-labelledby="flip-gig-h">
-    <div class="figma-head"><h2 id="flip-gig-h">Flip through the book</h2><span class="note" aria-hidden="true">(Turn the pages)</span></div>
-    <div class="flipbook" style="position:relative;width:100%;height:min(85vh,820px);min-height:480px;margin-top:16px;overflow:hidden"><iframe src="https://heyzine.com/flip-book/b32d8fb458.html" title="Trend Research Forecast 2026–28 — flip book" allowfullscreen allow="clipboard-write" scrolling="no" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block"></iframe></div>
-    <p class="flip-open"><a href="https://heyzine.com/flip-book/b32d8fb458.html" target="_blank" rel="noopener">Open the book full screen ↗</a></p>
+  <section class="squad-wrap" data-reveal="up" aria-labelledby="ns-case-h">
+    <div class="figma-head"><h2 id="ns-case-h">The full case study</h2><span class="note" aria-hidden="true">(Explore it)</span></div>
+    <!-- The case study lives in the "next-shift-case" folder (next-shift-case/index.html + its book, fonts and img folders).
+         To update it, replace that folder. The frame below grows to fit it automatically. -->
+    <iframe class="squad-frame squad-frame--light" id="ns-case-frame" src="next-shift-case/index.html" title="Next Shift case study" loading="lazy" allow="fullscreen" allowfullscreen style="width:100%;height:100vh;border:0;border-radius:16px;background:#fff"></iframe>
+    <div class="proto-actions"><a href="next-shift-case/index.html" target="_blank" rel="noopener">Open the case study on its own ↗</a></div>
   </section>
+  <script>
+  /* Grow the case-study frame to the height of its content (same site, so it can be measured). */
+  (() => {
+    const f = document.getElementById('ns-case-frame'); if (!f) return;
+    const fit = () => { try { const d = f.contentDocument; if (d && d.body) f.style.height = d.documentElement.scrollHeight + 'px'; } catch (e) {} };
+    f.addEventListener('load', () => {
+      fit();
+      try { new ResizeObserver(fit).observe(f.contentDocument.body); } catch (e) { setInterval(fit, 1000); }
+      [300, 1200, 3000].forEach(t => setTimeout(fit, t));
+    });
+    addEventListener('resize', () => setTimeout(fit, 150));
+  })();
+  </script>
   <div class="links-row" data-reveal="up"><a href="contact.html">Ask me about it</a></div>
 
   <nav class="pager" aria-label="More projects">

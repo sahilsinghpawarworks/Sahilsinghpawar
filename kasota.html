@@ -64,7 +64,6 @@
     <div class="body"><p>A comprehensive ecosystem map of the Kasota craft practised in Tejgarh village, Chhota Udepur, Gujarat. Using a systems-thinking approach, the project identifies and analyses the craft's components and interdependencies: artisans, raw material, market dynamics, cultural significance and external influences.</p><p><b class="mono-s">Methods:</b> Field study, place–people mapping, causal loop analysis, craft documentation book</p></div>
   </section>
 
-  <section class="gallery-wrap" aria-label="Project images"><span class="note hand-in" data-reveal aria-hidden="true">(A closer look)</span><div class="gallery"><figure data-reveal="up"><img src="images/kasota-overview.jpg" width="2000" height="1125" alt="Project overview and objectives, with the artisans of Kasota weaving" loading="lazy" decoding="async"><figcaption>Project overview and objectives, with the artisans of Kasota weaving</figcaption></figure><figure data-reveal="up"><img src="images/kasota-tejgarh.jpg" width="2000" height="1125" alt="Tejgarh village: communities, livelihoods and settlement patterns" loading="lazy" decoding="async"><figcaption>Tejgarh village: communities, livelihoods and settlement patterns</figcaption></figure><figure data-reveal="up"><img src="images/kasota-loop.jpg" width="2000" height="1125" alt="Causal loop of the Kasota craft ecosystem" loading="lazy" decoding="async"><figcaption>Causal loop of the Kasota craft ecosystem</figcaption></figure></div></section>
 
   <section class="block" data-reveal="rule" aria-labelledby="contex-h"><h2 id="contex-h"><span class="idx">(01)</span>Context</h2>
     <div class="body"><p>Tejgarh is a rural settlement that blends natural diversity, traditional livelihoods and evolving community structures. Agriculture and livestock are the main livelihood. Rathwa, Nayak, Tadvi and Muslim communities live in their own <i>faliyas</i> (neighbourhoods), alongside the Vankar weavers who keep Kasota, a traditional woven textile, alive.</p></div></section>
@@ -75,15 +74,30 @@
   <section class="block" data-reveal="rule" aria-labelledby="thesol-h"><h2 id="thesol-h"><span class="idx">(04)</span>The solution</h2>
     <div class="body"><p>The loops point to where effort pays off: strategic interventions, policy recommendations and innovative approaches that make Kasota economically viable for artisans while keeping its identity. That means diversified and contemporary products, collaboration with design institutes, and telling the craft's sustainability story to new markets. The research is documented in a craft book.</p></div></section>
 
-  <section class="flipbook-wrap" data-reveal="up" style="display:block;width:100%;clear:both;margin-top:56px" aria-labelledby="flip-kasota-h">
-    <div class="figma-head"><h2 id="flip-kasota-h">Flip through the book</h2><span class="note" aria-hidden="true">(Turn the pages)</span></div>
-    <div class="flipbook" style="position:relative;width:100%;height:min(85vh,820px);min-height:480px;margin-top:16px;overflow:hidden"><iframe src="https://heyzine.com/flip-book/688e0bba53.html" title="Kasota: the legacy of Tejgarh weaving — flip book" allowfullscreen allow="clipboard-write" scrolling="no" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0;display:block"></iframe></div>
-    <p class="flip-open"><a href="https://heyzine.com/flip-book/688e0bba53.html" target="_blank" rel="noopener">Open the book full screen ↗</a></p>
+  <section class="squad-wrap" data-reveal="up" aria-labelledby="kas-case-h">
+    <div class="figma-head"><h2 id="kas-case-h">The full case study</h2><span class="note" aria-hidden="true">(Explore it)</span></div>
+    <!-- The case study lives in the "kasota-case" folder (kasota-case/index.html + its fonts and img folders).
+         To update it, replace that folder. The frame below grows to fit it automatically. -->
+    <iframe class="squad-frame squad-frame--light" id="kas-case-frame" src="kasota-case/index.html" title="Kasota case study" loading="lazy" style="width:100%;height:100vh;border:0;border-radius:16px;background:#fff"></iframe>
+    <div class="proto-actions"><a href="kasota-case/index.html" target="_blank" rel="noopener">Open the case study on its own ↗</a></div>
   </section>
+  <script>
+  /* Grow the case-study frame to the height of its content (same site, so it can be measured). */
+  (() => {
+    const f = document.getElementById('kas-case-frame'); if (!f) return;
+    const fit = () => { try { const d = f.contentDocument; if (d && d.body) f.style.height = d.documentElement.scrollHeight + 'px'; } catch (e) {} };
+    f.addEventListener('load', () => {
+      fit();
+      try { new ResizeObserver(fit).observe(f.contentDocument.body); } catch (e) { setInterval(fit, 1000); }
+      [300, 1200, 3000].forEach(t => setTimeout(fit, t));
+    });
+    addEventListener('resize', () => setTimeout(fit, 150));
+  })();
+  </script>
   <div class="links-row" data-reveal="up"><a href="contact.html">Ask me about it</a></div>
 
   <nav class="pager" aria-label="More projects">
-    <a href="gig-workers.html" class="pg prev"><span class="mono-s">← Previous</span><span class="display">Gig Workers</span></a>
+    <a href="gig-workers.html" class="pg prev"><span class="mono-s">← Previous</span><span class="display">Next Shift</span></a>
     <a href="work.html" class="pg all"><span class="mono-s">All work</span></a>
     <a href="aipan.html" class="pg next"><span class="mono-s">Next →</span><span class="display">Aipan</span></a>
   </nav>
