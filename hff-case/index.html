@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every Knot Counts · A systems approach to Happy Faces Foundation · Case study</title>
+<meta name="claude:search" content="Every Knot Counts: an interactive systems-thinking case study of Happy Faces Foundation, Ahmedabad, a grassroots organisation that trains women in macramé, dry nashta snacks and banana-fibre paper. Visitors explore its history, mental model, people and spaces, three product lines and how each is made, markets and e-commerce, a day in the life of a packer, a paradigm shift, a causal loop of reinforcing and balancing loops, and a leverage-point intervention. Warm sand, ink and macramé teal. Also a systems design, social enterprise or service design portfolio.">
+<meta name="color-scheme" content="light">
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--s:#DFC99A;--s2:#F1E6CC;--s3:#F8F2E4;--ink:#2B241D;--ink2:#4D4237;--grey:#7D7064;--line:#E3D7BF;--t:#1D6A86;--t2:#DCEBF0;--b:#7A5C3A;--red:#B0473B;--green:#3F7A4E;--max:1180px;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--s3);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.06;letter-spacing:-.015em}
+h2{font-size:clamp(34px,4.4vw,56px)}
+h3{font-size:clamp(22px,2.2vw,29px)}
+em.it{font-family:Fraunces;font-style:italic;font-weight:400;color:var(--t)}
+.k{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--b)}
+.k::before{content:"";width:22px;height:2px;background:currentColor}
+.lead{font-size:clamp(17.5px,1.5vw,20px);color:var(--ink2);max-width:62ch}
+.note{font-size:13px;color:var(--grey)}
+section{padding:116px 0;position:relative}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:18px 64px;align-items:end;margin-bottom:52px}
+.sec-head .k{grid-column:1/-1;margin-bottom:6px}
+.rope{height:18px;background:repeating-linear-gradient(115deg,var(--s) 0 6px,#C9AE78 6px 9px,var(--s) 9px 12px);opacity:.9}
+.chip{padding:6px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:13.5px;font-weight:500;animation:pop .4s backwards}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+.nav.s{background:rgba(248,242,228,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces;font-size:20px;font-weight:500}
+.logo svg{width:28px;height:28px}
+.nav ul{display:flex;gap:2px;list-style:none}
+.nav ul a{display:block;padding:8px 12px;border-radius:99px;font-size:14px;font-weight:500;text-decoration:none;transition:background .2s}
+.nav ul a:hover{background:rgba(0,0,0,.06)}
+.nav ul a.on{background:var(--ink);color:#fff}
+.menu-b{display:none;border:1.5px solid currentColor;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--t);width:0}
+/* hero */
+.hero{min-height:calc(var(--vh,1vh)*100);display:grid;grid-template-columns:1.1fr .9fr;background:var(--s);position:relative;overflow:hidden}
+.hero-l{padding:130px 56px 80px max(32px,calc((100vw - var(--max))/2 + 32px));display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(64px,9vw,128px);line-height:.92;letter-spacing:-.035em;margin:18px 0 18px}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--t);display:block}
+.hero .sub{font-family:Fraunces;font-size:clamp(20px,2vw,26px);line-height:1.3;max-width:26ch}
+.hero .lead{margin-top:18px;max-width:42ch;color:var(--ink2)}
+.meta{display:grid;grid-template-columns:repeat(3,auto);gap:16px 34px;margin-top:36px;padding-top:20px;border-top:1.5px solid var(--ink);max-width:620px}
+.meta dt{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--b)}
+.meta dd{font-size:15px;font-weight:500;margin-top:2px;line-height:1.4}
+.hero-r{position:relative;overflow:hidden}
+.hero-r img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.hero-r .tagl{position:absolute;left:22px;bottom:26px;background:var(--s3);padding:10px 16px;border-radius:99px;font-family:Fraunces;font-style:italic;font-size:17px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.knotline{position:absolute;left:0;top:0;bottom:0;width:100%;pointer-events:none;z-index:1;opacity:.35}
+/* glance */
+.glance{background:var(--ink);color:#F2EADB;padding:0}
+.glance .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.glance .g{padding:36px 26px 38px;border-left:1px solid rgba(255,255,255,.14)}
+.glance .g:first-child{border-left:0;padding-left:0}
+.glance b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--s);margin-bottom:8px}
+.glance p{font-size:15.5px;line-height:1.5;color:rgba(242,234,219,.85)}
+/* intro */
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.intro p+p{margin-top:12px}
+.vm{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:64px}
+.vmc{border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--line)}
+.vmc img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.vmc div{padding:22px 24px 24px}
+.vmc small{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--t)}
+.vmc p{font-family:Fraunces;font-size:21px;line-height:1.35;margin-top:6px}
+.obj{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:var(--s2);border-radius:var(--r);padding:32px}
+.obj img{border-radius:10px}
+.fourp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.fourp span{background:#fff;border-radius:10px;padding:12px 14px;font-family:Fraunces;font-size:19px;display:flex;align-items:center;gap:10px}
+.fourp span b{width:26px;height:26px;border-radius:50%;background:var(--t);color:#fff;font-family:Inter;font-size:12px;display:grid;place-items:center}
+/* timeline */
+.history{background:#fff}
+.years{display:flex;justify-content:space-between;position:relative;margin:20px 0 26px}
+.years::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--line)}
+.yfill{position:absolute;left:0;top:50%;height:2px;background:var(--t);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.yb{position:relative;z-index:2;width:62px;height:62px;border-radius:50%;background:#fff;border:2px solid var(--line);font-family:Fraunces;font-size:17px;transition:all .3s}
+.yb.done{border-color:var(--t)}
+.yb[aria-pressed=true]{background:var(--t);border-color:var(--t);color:#fff;transform:scale(1.1)}
+.ypanel{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:var(--s3);border-radius:var(--r);padding:30px 34px;min-height:190px}
+.ypanel .yr{font-family:Fraunces;font-size:clamp(64px,8vw,104px);line-height:1;color:var(--t)}
+.ypanel h4{font-family:Fraunces;font-size:24px;font-weight:500;margin-bottom:6px}
+.ypanel p{color:var(--ink2);font-size:16px;max-width:62ch}
+/* mental model */
+.mm{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.card small{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--b)}
+.card h3{margin:6px 0 10px}
+.card p{font-size:15.5px;color:var(--ink2)}
+.flowline{display:flex;align-items:center;gap:10px;margin:26px 0 4px}
+.flowline span{padding:10px 16px;border-radius:99px;border:1.5px solid var(--ink);font-weight:500;font-size:14.5px;background:#fff}
+.flowline span.c{background:var(--t);color:#fff;border-color:var(--t);width:72px;height:72px;border-radius:50%;display:grid;place-items:center;padding:0}
+.flowline i{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px);background-size:24px 2px;animation:dash 1s linear infinite}
+@keyframes dash{to{background-position:24px 0}}
+.dia svg{width:100%;height:auto;display:block}
+.dia text{font-family:Inter;font-size:11.5px;font-weight:600}
+.eco{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.petals{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:0 auto}
+.petals button{position:absolute;width:34%;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--ink);background:#fff;font-family:Fraunces;font-size:18px;transition:all .25s;display:grid;place-items:center}
+.petals button[aria-pressed=true]{background:var(--ink);color:#fff}
+.petals .core{position:absolute;left:30%;top:30%;width:40%;aspect-ratio:1;border-radius:50%;background:var(--s);display:grid;place-items:center;font-family:Fraunces;font-size:20px;border:0;z-index:2}
+.petals .core[aria-pressed=true]{background:var(--t);color:#fff}
+.eco-out{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;min-height:200px}
+.eco-out small{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--t)}
+.eco-out h3{margin:6px 0 10px}
+.eco-out .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+/* people */
+.people{background:var(--s2)}
+.rings{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.rbox{position:relative;max-width:520px;width:100%;aspect-ratio:1;margin:0 auto}
+.rbox button{position:absolute;border-radius:50%;display:grid;place-items:start center;padding-top:5%;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:box-shadow .3s}
+.rbox .r4{inset:0;background:#fff;border:1.5px dashed var(--b)}
+.rbox .r3{inset:13%;background:var(--s)}
+.rbox .r2{inset:26%;background:#C9AE78}
+.rbox .r1{inset:39%;background:var(--t);color:#fff;place-items:center;padding:0}
+.rbox button[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
+.rlist{display:grid;gap:8px;margin-top:16px}
+.rlist div{display:flex;gap:12px;align-items:center;background:#fff;border-radius:10px;padding:12px 14px;font-weight:500;font-size:15px;animation:pop .4s backwards}
+.rlist i{width:10px;height:10px;border-radius:50%;background:var(--t);flex:none}
+.spaces{margin-top:90px}
+.ptabs{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px;margin-bottom:18px}
+.ptabs button{padding:9px 18px;border-radius:99px;font-size:14.5px;font-weight:600}
+.ptabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.plan{background:#fff;border-radius:var(--r);padding:14px;border:1px solid var(--line)}
+.plan img{border-radius:8px;cursor:zoom-in}
+/* product lines */
+.lines{background:var(--s3)}
+.ltabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:30px}
+.ltab{text-align:left;border-radius:var(--r);overflow:hidden;background:#fff;border:2px solid transparent;display:grid;grid-template-columns:96px 1fr;align-items:center;transition:all .25s}
+.ltab img{width:96px;height:96px;object-fit:cover}
+.ltab span{padding:0 16px}
+.ltab small{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--b)}
+.ltab b{display:block;font-family:Fraunces;font-size:22px;font-weight:500}
+.ltab[aria-selected=true]{border-color:var(--ink);box-shadow:6px 6px 0 var(--s)}
+.lp[hidden]{display:none}
+.lhero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.lhero img{border-radius:var(--r);aspect-ratio:8/7;object-fit:cover;width:100%}
+.lhero h3{font-size:clamp(30px,3.4vw,44px);margin:10px 0 14px}
+.lhero p{color:var(--ink2);font-size:16.5px}
+.steps{margin-top:56px}
+.steps h4,.gal h4,.maps h4{font-family:Fraunces;font-size:24px;font-weight:500;margin-bottom:14px}
+.strack{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.sb{flex:1 0 120px;text-align:left;border-radius:12px;overflow:hidden;background:#fff;border:1.5px solid var(--line);transition:all .25s}
+.sb img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(.5);transition:filter .3s}
+.sb span{display:block;padding:8px 10px 10px;font-size:13px;font-weight:500;line-height:1.3}
+.sb span i{font-style:normal;color:var(--t);font-weight:600;margin-right:4px}
+.sb[aria-pressed=true]{border-color:var(--t);box-shadow:0 0 0 2px var(--t)}
+.sb[aria-pressed=true] img{filter:none}
+.sout{margin-top:14px;display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:#fff;border-radius:12px;padding:16px 20px;border:1px solid var(--line)}
+.sout b{font-family:Fraunces;font-size:36px;color:var(--t);line-height:1}
+.sout p{font-size:15.5px}
+.sout p strong{display:block;font-size:17px}
+.sout .nav2{display:flex;gap:6px}
+.sout .nav2 button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center}
+.sout .nav2 button:disabled{opacity:.25}
+.gal{margin-top:56px}
+.ggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gi{border-radius:12px;overflow:hidden;background:#fff;position:relative}
+.gi img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s}
+.gi:hover img{transform:scale(1.05)}
+.gi span{position:absolute;left:8px;bottom:8px;background:rgba(248,242,228,.95);font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px}
+.maps{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.maps figure{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.maps figure img{border-radius:8px;cursor:zoom-in;aspect-ratio:16/9;object-fit:cover;object-position:center}
+.maps figcaption{font-size:13.5px;color:var(--grey);margin-top:8px;display:flex;justify-content:space-between}
+.maps figcaption b{color:var(--ink);font-weight:600}
+/* market */
+.market{background:#fff}
+.mk{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.chan{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.chan div{border-radius:12px;padding:18px;background:var(--s3)}
+.chan small{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--t)}
+.chan ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chan li{font-size:13.5px;padding:5px 11px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+.fulfil{list-style:none;display:grid;gap:8px;counter-reset:f;margin-top:18px}
+.fulfil li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;font-size:15px;padding:10px 14px;border-radius:10px;background:var(--s3)}
+.fulfil li::before{counter-increment:f;content:counter(f);width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center}
+/* day in life */
+.dil{background:var(--ink);color:#F2EADB}
+.dil .k{color:var(--s)}
+.dil .lead{color:rgba(242,234,219,.8)}
+.dwrap{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:start}
+.dsvg{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:16px}
+.dsvg svg{width:100%;height:auto;display:block}
+.dsvg text{font-family:Inter;font-size:12px;font-weight:600}
+.dctl{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.dctl button{padding:10px 16px;border-radius:99px;border:1.5px solid rgba(255,255,255,.4);font-weight:600;font-size:14px}
+.dctl button.pri{background:var(--s);color:var(--ink);border-color:var(--s)}
+.dlist{list-style:none;display:grid;gap:6px;counter-reset:d}
+.dlist li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:10px 12px;border-radius:10px;font-size:14.5px;color:rgba(242,234,219,.6);transition:all .3s}
+.dlist li::before{counter-increment:d;content:counter(d);width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);font-size:11.5px;font-weight:600;display:grid;place-items:center}
+.dlist li.on{background:rgba(223,201,154,.16);color:#fff}
+.dlist li.on::before{background:var(--s);color:var(--ink);border-color:var(--s)}
+.dlist li.done{color:rgba(242,234,219,.85)}
+.dnode rect,.dnode ellipse{transition:fill .3s,stroke .3s}
+.dnode.on rect,.dnode.on ellipse{fill:var(--s);stroke:var(--s)}
+.dnode.on text{fill:var(--ink)}
+/* paradigm */
+.para{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.stack{display:grid;gap:8px}
+.stk{display:grid;grid-template-columns:70px 1fr;text-align:left;border-radius:12px;overflow:hidden;border:1.5px solid var(--line);background:#fff;transition:all .3s}
+.stk b{font-family:Fraunces;font-size:20px;display:grid;place-items:center;background:var(--s2);font-weight:500}
+.stk div{padding:12px 16px}
+.stk small{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.stk p{font-size:15px;line-height:1.35}
+.stk .eff{display:none;margin-top:8px;font-family:Fraunces;font-style:italic;font-size:17px;color:var(--t)}
+.stk[aria-expanded=true]{border-color:var(--t)}
+.stk[aria-expanded=true] b{background:var(--t);color:#fff}
+.stk[aria-expanded=true] .eff{display:block;animation:pop .4s}
+.now{background:var(--t);color:#fff;border-radius:var(--r);padding:26px}
+.now small{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--t2)}
+.now p{font-family:Fraunces;font-size:24px;line-height:1.3;margin-top:8px}
+.sust{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.sust h4{font-family:Fraunces;font-size:21px;font-weight:500;margin-bottom:12px;color:var(--green)}
+.sust ol{list-style:none;display:grid;gap:8px;counter-reset:s}
+.sust li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;font-size:15px}
+.sust li::before{counter-increment:s;content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center}
+.sbar{height:6px;border-radius:99px;background:var(--s2);margin-top:14px;overflow:hidden}
+.sbar i{display:block;height:100%;width:0;background:var(--green);transition:width 1.6s}
+/* system & loops */
+.sys{background:#fff}
+.sysmap{display:grid;grid-template-columns:.7fr 1.3fr;gap:36px;align-items:center}
+.sysmap figure{background:var(--s3);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.sysmap img{border-radius:8px;cursor:zoom-in}
+.loops{margin-top:90px;display:grid;grid-template-columns:.75fr 1.25fr;gap:36px;align-items:start}
+.lg h4{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin:0 0 10px;color:var(--b)}
+.lg+.lg{margin-top:22px}
+.lbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lbtn{text-align:left;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--s3);transition:all .25s}
+.lbtn b{font-family:Fraunces;font-size:21px;font-weight:500;display:block;line-height:1}
+.lbtn span{font-size:12.5px;color:var(--grey);line-height:1.3;display:block;margin-top:3px}
+.lbtn.r[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.lbtn.b[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.lbtn[aria-pressed=true] span{color:rgba(255,255,255,.85)}
+.chain{background:var(--ink);color:#F2EADB;border-radius:var(--r);padding:26px;min-height:420px}
+.chain .ttl{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.chain .ttl h3{color:#fff;font-size:24px}
+.pill{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:99px;color:#fff}
+.cycle{position:relative;width:100%;max-width:540px;aspect-ratio:1;margin:0 auto}
+.cycle svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;transform:translate(-50%,-50%);background:#F2EADB;color:var(--ink);border-radius:9px;padding:6px 9px;font-size:12px;font-weight:600;text-align:center;max-width:120px;line-height:1.25;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:nodein .5s backwards}
+@keyframes nodein{from{opacity:0;transform:translate(-50%,-40%) scale(.9)}}
+.flowdash{stroke-dasharray:4 8;animation:fl 1.2s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-24}}
+.chain .read{margin-top:12px;font-size:15px;color:rgba(242,234,219,.85);border-top:1px solid rgba(255,255,255,.15);padding-top:14px}
+/* intervention */
+.iv{background:var(--s)}
+.iv .lead{color:var(--ink)}
+.lever{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.lever blockquote{font-family:Fraunces;font-size:clamp(26px,3vw,38px);line-height:1.2}
+.lever blockquote em{font-style:italic;color:var(--t)}
+.berg{background:#fff;border-radius:var(--r);padding:20px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-top:22px}
+.berg svg{width:150px}
+.berg ul{list-style:none;display:grid;gap:8px}
+.berg li{font-size:14px;line-height:1.35}
+.berg li b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--b)}
+.isteps{display:grid;gap:10px}
+.is{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;text-align:left;background:#fff;border-radius:12px;padding:16px 18px;border:2px solid transparent;transition:all .25s}
+.is i{width:34px;height:34px;border-radius:50%;background:var(--s2);font-style:normal;font-family:Fraunces;font-size:17px;display:grid;place-items:center;transition:all .25s}
+.is b{display:block;font-size:16px}
+.is span{font-size:14px;color:var(--grey);display:block;margin-top:2px}
+.is[aria-pressed=true]{border-color:var(--ink)}
+.is[aria-pressed=true] i{background:var(--t);color:#fff}
+.loopviz{margin-top:14px;background:var(--ink);color:#F2EADB;border-radius:12px;padding:16px 18px;font-size:14.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.loopviz span{padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.1)}
+.loopviz span.on{background:var(--s);color:var(--ink)}
+.loopviz i{font-style:normal;color:var(--s)}
+/* team */
+.team{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start}
+.me{border:1.5px solid var(--ink);border-radius:var(--r);padding:28px;background:#fff;position:relative;box-shadow:8px 8px 0 var(--s)}
+.me .badge{position:absolute;top:-12px;left:22px;background:var(--t);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 11px;border-radius:99px}
+.me h3{font-size:30px}
+.me ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.me li{font-size:14px;font-weight:500;padding:7px 13px;border-radius:99px;background:var(--s2)}
+.crew{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+.crew li{font-size:14.5px;padding:10px 14px;border-radius:10px;background:var(--s3);border:1px solid var(--line)}
+.credits{font-size:14.5px;color:var(--grey);display:grid;gap:12px}
+.credits b{color:var(--ink);font-weight:600}
+footer{background:var(--s);padding:90px 0 0;overflow:hidden}
+footer .big{font-family:Fraunces;font-size:clamp(60px,11vw,160px);line-height:.9;letter-spacing:-.04em}
+footer .big em{font-style:italic;font-weight:400;color:var(--t)}
+footer .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin:36px 0 40px;padding-top:20px;border-top:1.5px solid var(--ink);font-size:14px}
+.totop{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;z-index:40;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;pointer-events:none}
+.totop.v{opacity:1;transform:none;pointer-events:auto}
+.lightbox{position:fixed;inset:0;z-index:80;background:rgba(43,36,29,.92);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.lightbox.on{opacity:1;pointer-events:auto}
+.lightbox img{max-width:96vw;max-height:calc(var(--vh,1vh)*88);border-radius:8px;background:#fff}
+.lightbox p{color:#F2EADB;font-size:14px;margin-top:10px;text-align:center}
+.lightbox button{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;background:#fff;font-size:20px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+@media (max-width:1080px){
+ .nav ul{display:none;position:absolute;top:66px;right:20px;flex-direction:column;background:var(--s3);border:1px solid var(--line);border-radius:16px;padding:8px;min-width:200px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
+ .nav ul.open{display:flex}
+ .menu-b{display:block}
+}
+@media (max-width:900px){
+ section{padding:80px 0}
+ .wrap{padding:0 20px}
+ .hero{grid-template-columns:1fr;min-height:auto}
+ .hero-l{padding:110px 20px 44px}
+ .hero-r{height:380px}
+ .meta{grid-template-columns:1fr 1fr}
+ .glance .wrap{grid-template-columns:1fr 1fr}
+ .glance .g{padding:22px 16px;border-top:1px solid rgba(255,255,255,.14)}
+ .glance .g:nth-child(odd){border-left:0;padding-left:0}
+ .sec-head,.intro,.vm,.obj,.mm,.eco,.rings,.lhero,.maps,.mk,.dwrap,.para,.sysmap,.loops,.lever,.team{grid-template-columns:1fr}
+ .sec-head{gap:16px;margin-bottom:36px}
+ .obj{padding:22px}
+ .ypanel{grid-template-columns:1fr;gap:6px;padding:24px}
+ .yb{width:44px;height:44px;font-size:13px}
+ .ltabs{grid-template-columns:1fr}
+ .ggrid{grid-template-columns:repeat(2,1fr)}
+ .sout{grid-template-columns:auto 1fr}
+ .sout .nav2{grid-column:1/-1}
+ .berg{grid-template-columns:1fr}
+ .berg svg{margin:0 auto}
+}
+@media (max-width:560px){
+ body{font-size:16px}
+ .chan{grid-template-columns:1fr}
+ .petals button{font-size:13px}
+ .petals .core{font-size:14px}
+ .dsvg{overflow-x:auto}
+ .dsvg svg{min-width:560px}
+ .crew{grid-template-columns:1fr}
+ .node{font-size:10px;padding:5px 6px;max-width:84px}
+ .chain{padding:16px}
+ .hero h1{font-size:58px}
+}
+html.embedded .nav,html.embedded .totop{display:none!important}
+html.embedded .lightbox{position:absolute;inset:auto 0 auto 0;top:0}
+</style>
+<script>(function(){var emb=false;try{emb=window.parent!==window&&!!window.parent.document}catch(e){}
+if(!emb)return;var d=document.documentElement,P=window.parent;d.classList.add('embedded');
+function v(){d.style.setProperty('--vh',(P.innerHeight/100)+'px')}v();P.addEventListener('resize',v);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);
+ var t=id&&document.getElementById(id);if(!t)return;e.preventDefault();
+ var y=t.getBoundingClientRect().top+window.frameElement.getBoundingClientRect().top+P.scrollY-20;
+ P.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},true);})();</script>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="#1D6A86" stroke-width="2.4"/><path d="M8 10c4 0 8 8 12 8M8 18c4 0 8-8 12-8" fill="none" stroke="#2B241D" stroke-width="2.2" stroke-linecap="round"/></svg>Every Knot Counts</a>
+    <button class="menu-b" id="menuB" aria-expanded="false" aria-controls="navList">Menu</button>
+    <ul id="navList">
+      <li><a href="#context">Context</a></li>
+      <li><a href="#people">People</a></li>
+      <li><a href="#lines">Products</a></li>
+      <li><a href="#day">A day</a></li>
+      <li><a href="#system">System</a></li>
+      <li><a href="#intervention">Intervention</a></li>
+    </ul>
+  </div>
+  <div class="prog" id="prog"></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-l">
+    <span class="k">Systems design case study · Happy Faces Foundation</span>
+    <h1>Every knot <em>counts.</em></h1>
+    <p class="sub">A systems approach to a women-led craft organisation in Ahmedabad.</p>
+    <p class="lead">We mapped how Happy Faces Foundation turns raw materials and women's skills into macramé, snacks and banana-fibre goods. Then we found the leverage point that could make the whole system stronger.</p>
+    <dl class="meta">
+      <div><dt>Organisation</dt><dd>Happy Faces Foundation,<br>Ahmedabad</dd></div>
+      <div><dt>Framework</dt><dd>4 P's · causal loops ·<br>leverage points</dd></div>
+      <div><dt>Team</dt><dd>7 designers</dd></div>
+    </dl>
+  </div>
+  <div class="hero-r"><img src="img/group.jpg" alt="Women artisans of Happy Faces Foundation standing together outside their centre" width="890" height="1060"><span class="tagl">"Everyone is special"</span></div>
+</header>
+
+<div class="glance">
+  <div class="wrap">
+    <div class="g"><b>The organisation</b><p>A grassroots foundation that trains women from underserved communities in crafts and helps them sell their work.</p></div>
+    <div class="g"><b>The objective</b><p>Map its ecosystem through People, Places, Process and Practice, then find gaps and opportunities.</p></div>
+    <div class="g"><b>The method</b><p>Actor maps, floor plans, material flows, a day-in-the-life study, a system map and a causal loop diagram.</p></div>
+    <div class="g"><b>The outcome</b><p>A structure-level intervention: an ongoing collaboration loop between artisans and design students.</p></div>
+  </div>
+</div>
+
+<!-- CONTEXT -->
+<section id="context">
+  <div class="wrap">
+    <div class="intro">
+      <div class="rv">
+        <span class="k">01 · Introduction</span>
+        <h2 style="margin:16px 0 20px">Turning hidden potential into <em class="it">visible impact.</em></h2>
+      </div>
+      <div class="rv">
+        <p class="lead" style="font-size:17px">Happy Faces Foundation (HFF) helps underprivileged women become self-reliant through skills and entrepreneurship. It trains them to make handmade products, from eco-friendly items to traditional crafts, and helps them reach local and global markets.</p>
+        <p class="lead" style="font-size:17px;margin-top:12px">Founder Mrs. Reeta Bhagat chose to create opportunities rather than offer charity. A small initiative has grown into a movement about dignity, confidence and community, where each product carries a woman's story.</p>
+      </div>
+    </div>
+    <div class="vm">
+      <div class="vmc rv"><img src="img/vision.jpg" alt="An elderly artisan working on a macramé piece" loading="lazy"><div><small>Vision</small><p>To empower women to carve out their identity and build the confidence to have social and economic agency in their lives.</p></div></div>
+      <div class="vmc rv"><img src="img/mission.jpg" alt="An artisan smiling as she works macramé cords" loading="lazy"><div><small>Mission</small><p>To create sustainable employment for women from diverse socio-economic backgrounds.</p></div></div>
+    </div>
+    <div class="obj rv">
+      <div>
+        <span class="k">Objective</span>
+        <p class="lead" style="margin-top:14px;font-size:17px">To map and understand HFF's ecosystem using the 4 P's framework, then find gaps and opportunities and propose design interventions that strengthen its social impact.</p>
+        <div class="fourp"><span><b>1</b>People</span><span><b>2</b>Places</span><span><b>3</b>Process</span><span><b>4</b>Practice</span></div>
+      </div>
+      <img src="img/objective.jpg" alt="Women sitting and working banana fibre beneath a 'Happy Faces, everyone is special' banner" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="history" id="history">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="k">02 · History</span>
+      <h2>Five women <em class="it">to 500 households.</em></h2>
+      <p class="lead">HFF's growth year by year. Choose a year.</p>
+    </div>
+    <div class="years rv" id="years"><span class="yfill" id="yfill"></span></div>
+    <div class="ypanel rv" id="ypanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- MENTAL MODEL -->
+<section id="model">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="k">03 · Mental model</span>
+      <h2>Raw material in, <em class="it">livelihoods out.</em></h2>
+      <p class="lead">Every product-making organisation sources, processes and sells. HFF does the same, but its real product is the women it trains.</p>
+    </div>
+    <div class="mm">
+      <div class="card rv">
+        <small>Basic flow</small>
+        <h3>From raw material to market</h3>
+        <p>HFF trains women in skills that turn raw materials into market-ready items. It bridges the gap from raw material to finished product, and from making to selling.</p>
+        <div class="flowline" aria-hidden="true"><span>Raw material</span><i></i><span class="c">HFF</span><i></i><span>Product</span></div>
+      </div>
+      <div class="card dia rv">
+        <small>Mental model of HFF</small>
+        <svg viewBox="0 0 420 250" role="img" aria-label="Diamond: human, environmental and economic resources inter-related, managed by the organisation">
+          <path d="M210 24 L384 125 L210 226 L36 125 Z" fill="none" stroke="#2B241D" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <path d="M210 24 V226 M36 125 H384" stroke="#1D6A86" stroke-width="1.5" class="flowdash"/>
+          <rect x="150" y="108" width="120" height="34" rx="17" fill="#1D6A86"/><text x="210" y="129" text-anchor="middle" fill="#fff">Inter-relationships</text>
+          <text x="210" y="16" text-anchor="middle">ORGANISATION</text><text x="210" y="244" text-anchor="middle">ECONOMIC RESOURCE</text>
+          <text x="30" y="110" text-anchor="start">HUMAN</text><text x="390" y="110" text-anchor="end">ENVIRONMENTAL</text>
+          <text x="210" y="68" text-anchor="middle" fill="#7D7064" font-weight="500">managing the relationships</text>
+          <text x="210" y="190" text-anchor="middle" fill="#7D7064" font-weight="500">resultant</text>
+        </svg>
+      </div>
+    </div>
+    <div class="eco">
+      <div class="petals rv" id="petals">
+        <button data-e="0" style="left:33%;top:0">Market</button>
+        <button data-e="1" style="left:0;top:33%">Environment</button>
+        <button data-e="2" style="right:0;top:33%">Practices</button>
+        <button data-e="3" style="left:33%;bottom:0">Information</button>
+        <button class="core" data-e="4" aria-pressed="true">Organisation</button>
+      </div>
+      <div class="rv">
+        <span class="k">Abstract</span>
+        <p class="lead" style="margin:12px 0 18px;font-size:16.5px">The inner environment (the filled circle) is the organisation's core work. The outer environment (the open circles) keeps influencing and supporting it. Select a circle.</p>
+        <div class="eco-out" id="ecoOut" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PEOPLE & SPACES -->
+<section class="people" id="people">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="k">04 · People &amp; places</span>
+      <h2>Who is at the <em class="it">Ahmedabad centre.</em></h2>
+      <p class="lead">We mapped the key actors from the founder outward, by role. Select a ring.</p>
+    </div>
+    <div class="rings">
+      <div class="rbox rv" id="rbox">
+        <button class="r4" data-r="3" aria-pressed="false">Outside partners</button>
+        <button class="r3" data-r="2" aria-pressed="false">Makers</button>
+        <button class="r2" data-r="1" aria-pressed="false">Coordination</button>
+        <button class="r1" data-r="0" aria-pressed="true">Leadership</button>
+      </div>
+      <div class="rv"><div class="rlist" id="rlist" aria-live="polite"></div><p class="note" style="margin-top:12px">Shown by role. Our original map names each actor.</p></div>
+    </div>
+
+    <div class="spaces">
+      <div class="sec-head rv" style="margin-bottom:24px"><span class="k">Spaces</span><h3 style="font-size:clamp(26px,3vw,38px)">Two units, two floors.</h3><p class="lead" style="font-size:16.5px">We drew the production unit and the display unit to see where work, storage and selling happen. Select a plan to enlarge it.</p></div>
+      <div class="ptabs rv" role="group" aria-label="Floor plans"><button aria-pressed="true" data-p="fp-production">Production unit</button><button aria-pressed="false" data-p="fp-display">Display unit</button><button aria-pressed="false" data-p="d-org">Organisation map</button></div>
+      <div class="plan rv"><img src="img/fp-production.jpg" alt="Floor plans of the HFF production unit, ground and first floor, colour-coded by activity" id="planImg" data-zoom></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT LINES -->
+<section class="lines" id="lines">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="k">05 · Product lines</span>
+      <h2>Three crafts, <em class="it">three systems.</em></h2>
+      <p class="lead">For each product line we documented how it is made, what it becomes, how material flows, and who is involved.</p>
+    </div>
+    <div class="ltabs rv" role="tablist" id="ltabs">
+      <button class="ltab" role="tab" aria-selected="true" data-l="0"><img src="img/p-macrame.jpg" alt=""><span><small>Line 1</small><b>Macramé</b></span></button>
+      <button class="ltab" role="tab" aria-selected="false" data-l="1"><img src="img/p-nashta.jpg" alt=""><span><small>Line 2</small><b>Dry nashta</b></span></button>
+      <button class="ltab" role="tab" aria-selected="false" data-l="2"><img src="img/p-banana.jpg" alt=""><span><small>Line 3</small><b>Banana fibre</b></span></button>
+    </div>
+    <div id="lpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section class="market" id="market">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="k">06 · Market</span>
+      <h2>Offline, online, <em class="it">one backend.</em></h2>
+      <p class="lead">We mapped every touchpoint, from a digital order to last-mile delivery, across people, platforms and logistics.</p>
+    </div>
+    <div class="mk">
+      <div class="card rv">
+        <small>Integrated market model</small>
+        <h3>Many channels, one centre</h3>
+        <p>Online and offline sales feed one central backend for processing orders, packaging and dispatch.</p>
+        <div class="chan"><div><small>Online</small><ul><li>Website</li><li>Social commerce</li><li>Third-party apps</li><li>Multi-brand outlets</li></ul></div><div><small>Offline</small><ul><li>Shops</li><li>Ahmedabad airport</li><li>Hotels</li><li>Cooperatives</li></ul></div></div>
+        <img src="img/store.jpg" alt="HFF's website and a festive gifting display at a store" loading="lazy" style="margin-top:16px;border-radius:10px">
+      </div>
+      <div class="card rv">
+        <small>E-commerce order fulfilment</small>
+        <h3>From click to doorstep</h3>
+        <ol class="fulfil"><li>A customer orders on a platform</li><li>The order management system receives it</li><li>The merchandiser checks the order and stock</li><li>The production unit collects, labels and packs the product</li><li>An invoice is signed and a delivery partner is called</li><li>The delivery partner hands the parcel to the customer</li></ol>
+        <img src="img/d-ecom.jpg" alt="Diagram of the e-commerce fulfilment flow between customer, platforms, HFF and delivery partners" loading="lazy" data-zoom style="margin-top:16px;border-radius:10px;cursor:zoom-in">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAY IN THE LIFE -->
+<section class="dil" id="day">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="k">07 · A day in the life</span>
+      <h2>Sangeetaben's <em class="it" style="color:var(--s)">order run.</em></h2>
+      <p class="lead">One packing staff member, two floors, many trips. Press play to follow one order through the building.</p>
+    </div>
+    <div class="dwrap">
+      <div class="rv">
+        <div class="dsvg"><svg viewBox="0 0 720 420" id="dSvg" role="img" aria-label="Path of an order across the first and ground floors"></svg></div>
+        <div class="dctl"><button class="pri" id="dPlay">▶ Play the route</button><button id="dStep">Next step</button><button id="dReset">Reset</button></div>
+      </div>
+      <ol class="dlist rv" id="dList"></ol>
+    </div>
+    <p class="note rv" style="margin-top:18px;color:rgba(242,234,219,.6)">The route crosses floors several times for one order. This is the kind of information friction a system map makes visible.</p>
+  </div>
+</section>
+
+<!-- PARADIGM -->
+<section id="paradigm">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="k">08 · Paradigm shift</span>
+      <h2>How HFF has seen itself, <em class="it">year by year.</em></h2>
+      <p class="lead">Each change (cause) shifted how HFF saw itself (effect). Select a year to see the shift.</p>
+    </div>
+    <div class="para">
+      <div class="stack rv" id="stack"></div>
+      <div class="rv">
+        <div class="now"><small>2024–25 · Next upgrade</small><p>Clearly positioning HFF as a social enterprise: part NGO, part business.</p></div>
+        <div class="sust" id="sust"><h4>A parallel shift towards sustainability</h4><ol><li>Started by reusing donated and scrap materials</li><li>Began choosing natural, eco-friendly supplies</li><li>Introduced banana fibre, organic cotton and plastic-free packaging</li><li>Upcycled waste into new products like earrings and bookmarks</li><li>Is adopting zero-waste, circular production</li></ol><div class="sbar"><i></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEM + LOOPS -->
+<section class="sys" id="system">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="k">09 · System map &amp; causal loop</span>
+      <h2>See the whole, <em class="it">then the loops.</em></h2>
+      <p class="lead">The system map shows how information, materials and processes connect the market, the women, storage, products and the community. The causal loop shows what drives growth and what holds it back.</p>
+    </div>
+    <div class="sysmap">
+      <div class="rv">
+        <h3>System map of HFF</h3>
+        <p class="lead" style="font-size:16px;margin-top:10px">Each flow drives and supports the others, showing the organisation's internal structure, roles and interactions.</p>
+        <div style="display:flex;gap:14px;margin-top:16px;font-size:13px;flex-wrap:wrap"><span><b style="color:#D04A3A">—</b> Process flow</span><span><b style="color:#3B7BC4">—</b> Information flow</span><span><b style="color:#3F9A55">—</b> Material flow</span></div>
+      </div>
+      <figure class="rv"><img src="img/d-system.jpg" alt="System map of HFF with market, women, storage, products and community connected by flows" data-zoom loading="lazy"><figcaption class="note" style="margin-top:6px">Select to enlarge.</figcaption></figure>
+    </div>
+    <div class="loops">
+      <div class="rv">
+        <div class="lg"><h4>Reinforcing · growth</h4><div class="lbtns" id="rBtns"></div></div>
+        <div class="lg"><h4>Balancing · pressure</h4><div class="lbtns" id="bBtns"></div></div>
+        <button class="note" data-zoomsrc="img/d-causal.jpg" style="margin-top:16px;text-decoration:underline">See the full causal loop diagram</button>
+      </div>
+      <div class="chain rv" id="chain" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERVENTION -->
+<section class="iv" id="intervention">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="k">10 · Intervention</span>
+      <h2>Leverage point #6: <em class="it">the structure of information flows.</em></h2>
+      <p class="lead">Using Donella Meadows' leverage points, we chose a structure-level change: ongoing collaboration between design students and artisans.</p>
+    </div>
+    <div class="lever">
+      <div class="rv">
+        <blockquote>New channels for <em>creativity, learning and mutual respect</em>, and a cycle of growth, confidence and shared innovation.</blockquote>
+        <p class="lead" style="margin-top:16px;font-size:16.5px">Artisans gain new skills and more ownership and pride in their work. Designs become more distinctive, which attracts customers who value the story behind them. As sales grow, more money goes back into the partnerships.</p>
+        <div class="berg">
+          <svg viewBox="0 0 150 170" aria-hidden="true"><path d="M75 8 L110 58 L40 58 Z" fill="#E2A43B"/><line x1="0" y1="64" x2="150" y2="64" stroke="#1D6A86" stroke-dasharray="5 4" stroke-width="2"/><path d="M30 70 H120 L108 102 H42 Z" fill="#E2A43B"/><path d="M44 108 H106 L96 136 H54 Z" fill="#D18F2A"/><path d="M56 142 H94 L75 168 Z" fill="#B8781E"/></svg>
+          <ul><li><b>Events</b>What we see happening</li><li><b>Patterns</b>Trends over time</li><li><b>Structure</b>How the parts connect. This is where we intervene.</li><li><b>Models</b>The beliefs that hold it all in place</li></ul>
+        </div>
+      </div>
+      <div class="rv">
+        <h3 style="margin-bottom:14px">System intervention steps</h3>
+        <div class="isteps" id="isteps"></div>
+        <div class="loopviz" id="loopviz" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:36px">
+      <span class="k">Team &amp; credits</span>
+      <h2 style="font-size:clamp(30px,3.6vw,46px)">Seven designers, <em class="it">one system.</em></h2>
+    </div>
+    <div class="team">
+      <div class="me rv">
+        <span class="badge">My contribution</span>
+        <h3>Sahil Pawar</h3>
+        <ul><li>Research</li><li>System mapping</li><li>Compilation</li><li>Presentation</li></ul>
+        <ul class="crew" aria-label="Team members"><li>Ashish Mishra</li><li>Diya Halbith</li><li>Vaibav Bongare</li><li><b>Sahil Pawar</b></li><li>Prachi Sandal</li><li>Rohan Dhadwad</li><li>Yogini Jannu</li></ul>
+      </div>
+      <div class="credits rv">
+        <p><b>With thanks</b> to the women and staff of Happy Faces Foundation, Ahmedabad, for opening their workshop to us.</p>
+        <p><b>Frameworks:</b> the 4 P's (People, Places, Process, Practice), causal loop diagrams, and Donella Meadows' leverage points and iceberg model.</p>
+        <p><b>Images:</b> product and making photos from our study and HFF. Diagrams and floor plans by the team.</p>
+        <p><b>Not affiliated:</b> a student study. The intervention is a proposal, not an HFF programme.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="rope" aria-hidden="true"></div>
+  <div class="wrap" style="padding-top:70px">
+    <div class="big">Everyone is <em>special.</em></div>
+    <div class="row"><span>Every Knot Counts · A systems approach to Happy Faces Foundation</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged image"><button aria-label="Close">×</button><div><img src="" alt=""><p></p></div></div>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const NS='http://www.w3.org/2000/svg';
+const nav=$('#nav'),prog=$('#prog'),tt=$('#totop');
+addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('s',y>40);prog.style.width=(y/(document.documentElement.scrollHeight-innerHeight)*100)+'%';tt.classList.toggle('v',y>900)},{passive:true});
+tt.onclick=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});
+$('#menuB').onclick=e=>{const o=$('#navList').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+$$('#navList a').forEach(a=>a.addEventListener('click',()=>{$('#navList').classList.remove('open');$('#menuB').setAttribute('aria-expanded','false')}));
+const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#navList a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('#navList a').forEach(a=>{const s=$(a.getAttribute('href'));if(s)navIO.observe(s)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');$$('.sbar i',e.target).forEach(i=>i.style.width='100%');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* lightbox */
+{const lb=$('#lb');let last;const open=(src,alt)=>{$('img',lb).src=src;$('img',lb).alt=alt||'';$('p',lb).textContent=alt||'';if(document.documentElement.classList.contains('embedded')){const P=window.parent,ft=window.frameElement.getBoundingClientRect().top;lb.style.top=Math.max(0,-ft)+'px';lb.style.height=P.innerHeight+'px'}lb.classList.add('on');$('button',lb).focus({preventScroll:true})};
+ const close=()=>{lb.classList.remove('on');last&&last.focus()};
+ document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z){last=z;open(z.src,z.alt)};const s=e.target.closest('[data-zoomsrc]');if(s){last=s;open(s.dataset.zoomsrc,'Causal loop diagram of HFF')}});
+ $('button',lb).onclick=close;lb.onclick=e=>{if(e.target===lb)close()};addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close()})}
+
+/* history */
+{const H=[['2018','Foundation established','Reeta Bhagat started HFF to give underprivileged women sustainable livelihoods. It began by training just five women in macramé and banana-fibre weaving at a small workshop in Ahmedabad.'],
+ ['2019','Training expands','Training grew to include cooking, so women could make homemade snacks and sweets. This opened more ways to earn.'],
+ ['2020','COVID-19 response','During the pandemic, artisans used sewing machines to make affordable, reusable cotton masks. This met a public need and kept income coming during lockdowns.'],
+ ['2021','Geographical expansion','New centres in Karnali and Maninageshwar continued the mission of training women in sustainable crafts.'],
+ ['2022','Banana Paper Project','Discarded banana pseudostems became natural banana-fibre paper: an eco-friendly product and a new source of income.'],
+ ['2023','Amrutam organic nutrient','Working with local farmers, HFF launched Amrutam, an organic liquid fertiliser made from banana pseudostems, creating new jobs.'],
+ ['2024','Impact milestone','HFF reported training over 300 artisans and reaching more than 500 households. Its handcrafted products began supplying hotels and events.']];
+ const Y=$('#years');Y.insertAdjacentHTML('beforeend',H.map((h,i)=>`<button class="yb" data-i="${i}" aria-pressed="false">${h[0]}</button>`).join(''));
+ const set=i=>{$$('.yb').forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);b.classList.toggle('done',k<i)});$('#yfill').style.width=(i/(H.length-1)*100)+'%';$('#ypanel').innerHTML=`<div class="yr">${H[i][0]}</div><div><h4>${H[i][1]}</h4><p>${H[i][2]}</p></div>`};
+ $$('.yb').forEach(b=>b.onclick=()=>set(+b.dataset.i));set(0)}
+
+/* abstract ecosystem */
+{const E=[['Outer environment','Market','Where finished products go, and where demand and feedback come from.',['Product','Demand','Feedback']],
+ ['Outer environment','Environment','The natural world that supplies the raw material.',['Raw material','Cotton cords','Banana stems']],
+ ['Outer environment','Practices','Craft techniques and the institutes that teach and refine them.',['Institutes','Techniques','Training']],
+ ['Outer environment','Information','The knowledge, networks and stories that move through the system.',['Designers','Networks','Storytelling']],
+ ['Inner environment','Organisation','The core: turning raw material into products with designers and institutes. Inner and outer parts depend on each other.',['Raw material','Designers','Institutes','Product']]];
+ const set=i=>{$$('#petals button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.e===i));const e=E[i];$('#ecoOut').innerHTML=`<small>${e[0]}</small><h3>${e[1]}</h3><p>${e[2]}</p><div class="chips">${e[3].map((c,j)=>`<span class="chip" style="animation-delay:${j*40}ms">${c}</span>`).join('')}</div>`};
+ $$('#petals button').forEach(b=>b.onclick=()=>set(+b.dataset.e));set(4)}
+
+/* actor rings */
+{const R=[['Founder','Administrative head'],['Floor manager','Supervisors & quality check','Merchandiser','Designers','Accounts & purchase','Coordinator'],['Macramé makers','Banana-fibre weavers','Dry nashta makers','Tailors','Packaging & labelling staff'],['Drivers & transport coordinator','Courier & delivery partners','Raw-material suppliers','Buyers & retail partners']];
+ const set=i=>{$$('#rbox button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===i));$('#rlist').innerHTML=`<span class="k" style="margin-bottom:2px">${['Leadership','Coordination','Makers','Outside partners'][i]}</span>`+R[i].map((r,j)=>`<div style="animation-delay:${j*50}ms"><i></i>${r}</div>`).join('')};
+ $$('#rbox button').forEach(b=>b.onclick=()=>set(+b.dataset.r));set(0)}
+/* plans */
+$$('.ptabs button').forEach(b=>b.onclick=()=>{$$('.ptabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));const i=$('#planImg');i.src='img/'+b.dataset.p+'.jpg';i.alt={'fp-production':'Floor plans of the production unit','fp-display':'Floor plan of the display unit','d-org':'Organisation map of HFF'}[b.dataset.p]});
+
+/* product lines */
+{const L=[
+ {n:'Macramé',img:'keychain.jpg',alt:'Two macramé keychains with copper bells',h:'Macramé',p:'Keychains, wall décor and more, hand-knotted from eco-friendly cotton cords. Each piece blends traditional craft with empowerment and sustainability, a sign of skill and patience in every knot.',
+  steps:[['mk-prep','Preparation of materials','Measure and cut cords, attach to the keyring'],['mk-knot','Macramé knotting',"Use basic knots: lark's head, square, spiral"],['mk-finish','Finishing touches','Trim edges, fray threads, shape the design'],['mk-qc','Quality check','Inspect knots, symmetry and strength'],['mk-tag','Tagging and packaging','Add brand tag and eco-pack, log inventory']],
+  gal:[['ml-keychain','Key chains'],['ml-macrame-bag','Macramé bags'],['ml-toran','Torans'],['ml-chime','Wind-chime bells'],['ml-cushion','Cushion covers'],['ml-candle','Candle jars'],['ml-banana-bag','Banana-fibre bag'],['ml-banana-pouch','Banana-fibre pouch']],
+  maps:[['d-flow-macrame','Material flow of macramé tools'],['d-macrame','Macramé actors & display unit']]},
+ {n:'Dry nashta',img:'nashta.jpg',alt:'A pouch of methi puri with snacks and tea on a tray',h:'Dry nashta',p:'Handmade, ready-to-eat traditional Indian snacks made by women from underserved communities in Ahmedabad. These long-shelf-life snacks, like sev mamra, methi sticks, methi puri and masala sev, combine real taste with a social cause.',
+  steps:[['nk-mix','Mixing the ingredients','Flour, spices and methi form the base'],['nk-knead','Kneading the dough','A slightly stiff dough, then rest'],['nk-divide','Dividing the dough','Shaped into equal balls'],['nk-roll','Rolling and pricking','Flattened and pricked for even frying'],['nk-fry','Deep frying','Until golden and crisp'],['nk-drain','Draining excess oil','On paper towels to absorb oil'],['nk-cool','Cooling and storing','Cooled before storing, to stay fresh']],
+  gal:[['nl-methi-puri','Methi puri'],['nl-methi-sticks','Dry methi sticks'],['nl-sev-mamra','Sev mamra'],['nl-chewda','Sekelo chewda'],['nl-sev','Sev']],
+  maps:[['d-flow-nashta','Material flow of methi puri tools'],['d-nashta','Dry nashta actors & display unit']]},
+ {n:'Banana fibre',img:'banana.jpg',alt:'A banana-fibre tote bag on a wooden stool outdoors',h:'Banana fibre',p:'What is left of the banana stem after the liquid is pressed out is fibre. Dried completely, it becomes handmade banana paper, which HFF turns into fun, natural and sustainable goods.',
+  steps:[['bk-collect','Collection & drying','Banana fibre is collected and dried'],['bk-cut','Cutting & shredding','Fibre is cut into small pieces'],['bk-boil','Boiling the fibre','Softens the fibre'],['bk-pulp','Pulping','Turned into a slurry'],['bk-sheet','Sheet formation','Pulp spread in the frame'],['bk-lift','Lifting the frame','A wet paper sheet forms'],['bk-press','Pressing','Water pressed out'],['bk-dry','Drying the sheets','Hung until fully dry'],['bk-finish','Finishing & flattening','Smoothed into finished paper'],['bk-print','Screen printing','Branding or patterns added']],
+  gal:[['bp-tote','Tote bags'],['bp-runner','Table runners'],['bp-wallet','Wallets'],['bp-cushion','Cushions']],
+  maps:[['d-flow-banana','Material flow of banana paper tools'],['d-banana','Banana fibre system & unit']]}];
+ const P=$('#lpanel');let li=0,si=0;
+ const step=k=>{const s=L[li].steps;si=Math.max(0,Math.min(s.length-1,k));$$('.sb',P).forEach((b,j)=>b.setAttribute('aria-pressed',j===si));const t=s[si];$('.sout',P).innerHTML=`<b>${si+1}</b><p><strong>${t[1]}</strong>${t[2]}</p><div class="nav2"><button aria-label="Previous step" ${si===0?'disabled':''} data-d="-1">←</button><button aria-label="Next step" ${si===s.length-1?'disabled':''} data-d="1">→</button></div>`;$$('.nav2 button',P).forEach(b=>b.onclick=()=>step(si+ +b.dataset.d));const sb=$$('.sb',P)[si];if(sb){const tr=sb.parentElement,d=sb.getBoundingClientRect().left-tr.getBoundingClientRect().left,w=sb.offsetWidth;if(d<0||d+w>tr.clientWidth)tr.scrollBy({left:d<0?d:d+w-tr.clientWidth,behavior:RM?'auto':'smooth'})}};
+ const set=i=>{li=i;$$('.ltab').forEach((b,k)=>b.setAttribute('aria-selected',k===i));const l=L[i];
+  P.innerHTML=`<div class="lhero"><img src="img/${l.img}" alt="${l.alt}"><div><span class="k">Product line ${i+1}</span><h3>${l.h}</h3><p>${l.p}</p></div></div>
+  <div class="steps"><h4>The making · ${l.steps.length} steps</h4><div class="strack">${l.steps.map((s,k)=>`<button class="sb" aria-pressed="false" data-k="${k}"><img src="img/${s[0]}.jpg" alt="" loading="lazy"><span><i>${k+1}</i>${s[1]}</span></button>`).join('')}</div><div class="sout" aria-live="polite"></div></div>
+  <div class="gal"><h4>Product line</h4><div class="ggrid">${l.gal.map(g=>`<div class="gi"><img src="img/${g[0]}.jpg" alt="${g[1]}" loading="lazy"><span>${g[1]}</span></div>`).join('')}</div></div>
+  <div class="maps">${l.maps.map(m=>`<figure><img src="img/${m[0]}.jpg" alt="${m[1]}" data-zoom loading="lazy"><figcaption><b>${m[1]}</b><span>Select to enlarge</span></figcaption></figure>`).join('')}</div>`;
+  $$('.sb',P).forEach(b=>b.onclick=()=>step(+b.dataset.k));si=0;step(0)};
+ $$('.ltab').forEach(b=>b.onclick=()=>{set(+b.dataset.l)});set(0)}
+
+/* day in the life */
+{const svg=$('#dSvg');
+ const N={sys:[150,70,'System','r'],printer:[330,70,'Printer','r'],mgr:[520,70,'Manager','e'],work:[150,330,'Work desk','r'],store:[330,330,'Store room','r'],pack:[520,330,'Packaging room','r'],deliv:[660,330,'Delivery boy','e'],keeper:[330,250,'Store keeper','e']};
+ let h=`<rect x="10" y="20" width="700" height="170" rx="10" fill="none" stroke="rgba(255,255,255,.25)" stroke-dasharray="6 6"/><rect x="10" y="210" width="700" height="190" rx="10" fill="none" stroke="rgba(255,255,255,.25)" stroke-dasharray="6 6"/><text x="22" y="178" fill="#DFC99A">FIRST FLOOR</text><text x="22" y="388" fill="#DFC99A">GROUND FLOOR</text><path d="M40 200 h14 v-10 h14 v-10 h14" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2"/>`;
+ for(const k in N){const[x,y,t,s]=N[k];h+=`<g class="dnode" data-n="${k}">${s==='r'?`<rect x="${x-62}" y="${y-18}" width="124" height="36" rx="6" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.5)"/>`:`<ellipse cx="${x}" cy="${y}" rx="62" ry="18" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.5)" stroke-dasharray="4 3"/>`}<text x="${x}" y="${y+4}" text-anchor="middle" fill="#F2EADB">${t}</text></g>`}
+ h+=`<path id="dTrail" d="" fill="none" stroke="#DFC99A" stroke-width="2.5" stroke-dasharray="6 5"/><circle id="dDot" r="9" fill="#1D6A86" stroke="#fff" stroke-width="2.5" cx="150" cy="302"/>`;svg.innerHTML=h;
+ const S=[['work','Starts at her work desk on the ground floor.'],['sys','Climbs upstairs to check the system for orders. If there are none, she goes back to work.'],['printer','If there is an order, the invoice and label are printed.'],['store','Goes back down to the store room to collect the product.'],['keeper','The store keeper hands over the product.'],['pack','Carries it to the packaging room for barcode, labelling and packing.'],['mgr','Takes the invoice upstairs to be signed.'],['pack','Comes back down. Packing is finished and the delivery boy is called.'],['deliv','Waits for the delivery boy and hands over the product.'],['work','Goes back to her desk, until the next order.']];
+ $('#dList').innerHTML=S.map(s=>`<li>${s[1]}</li>`).join('');
+ let i=-1,timer=null,pts=[];const dot=$('#dDot'),trail=$('#dTrail');
+ const go=k=>{i=k;const[x,y0]=N[S[k][0]];const y=y0-28;pts.push([x,y]);
+  if(RM){dot.setAttribute('cx',x);dot.setAttribute('cy',y)}else{const cx=+dot.getAttribute('cx'),cy=+dot.getAttribute('cy'),t0=performance.now();(function a(n){const p=Math.min(1,(n-t0)/600),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;dot.setAttribute('cx',cx+(x-cx)*e);dot.setAttribute('cy',cy+(y-cy)*e);if(p<1)requestAnimationFrame(a)})(t0)}
+  trail.setAttribute('d',pts.map((p,j)=>(j?'L':'M')+p[0]+' '+p[1]).join(' '));
+  $$('.dnode',svg).forEach(g=>g.classList.toggle('on',g.dataset.n===S[k][0]));$$('#dList li').forEach((l,j)=>{l.classList.toggle('on',j===k);l.classList.toggle('done',j<k)})};
+ const reset=()=>{clearInterval(timer);timer=null;i=-1;pts=[];trail.setAttribute('d','');dot.setAttribute('cx',150);dot.setAttribute('cy',302);$$('.dnode',svg).forEach(g=>g.classList.remove('on'));$$('#dList li').forEach(l=>l.className='');$('#dPlay').textContent='▶ Play the route'};
+ $('#dStep').onclick=()=>{clearInterval(timer);timer=null;$('#dPlay').textContent='▶ Play the route';if(i>=S.length-1)reset();go(i+1)};
+ $('#dReset').onclick=reset;
+ $('#dPlay').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('#dPlay').textContent='▶ Play the route';return}if(i>=S.length-1)reset();$('#dPlay').textContent='❚❚ Pause';go(i+1);timer=setInterval(()=>{if(i>=S.length-1){clearInterval(timer);timer=null;$('#dPlay').textContent='↻ Replay';return}go(i+1)},1400)}}
+
+/* paradigm */
+{const P=[['2018','Reeta Bhen starts the organisation with the help of women','A startup that uses and strengthens human skills'],['2019','Training programmes introduced','Skill specialisation, and an identity for women'],['2020','108 Knots is born as the market-facing brand','Promoting craft as a livelihood'],['2021','COVID-19 pivot to e-commerce and online storytelling','A semi-structured enterprise model'],['2022','Sustainable product lines','"Platforming women as producers"'],['2023','Eco-stationery becomes a core revenue stream','A dignity-based commerce platform']];
+ $('#stack').innerHTML=P.slice().reverse().map((p,i)=>`<button class="stk" aria-expanded="${i===0}"><b>${p[0]}</b><div><small>Cause</small><p>${p[1]}</p><span class="eff">→ ${p[2]}</span></div></button>`).join('');
+ $$('.stk').forEach(b=>b.onclick=()=>$$('.stk').forEach(x=>x.setAttribute('aria-expanded',x===b)))}
+
+/* causal loops */
+{const L={
+ R1:{t:'Income-driven motivation & production',k:'r',n:['No. of orders','Production','Sales','Revenue','Household income','Motivation'],d:'More orders mean more production and sales. The income reaches households, which motivates the women to produce more.'},
+ R2:{t:'Household income to community inspiration',k:'r',n:['Household income','Interest of other women','New artisans','Value of the organisation','People start noticing','Emotional connect','Interest in products','Revenue','Salary'],d:'Visible earnings inspire other women in the community to join. The organisation grows in value and attracts more buyers.'},
+ R3:{t:'Feedback-driven product improvement',k:'r',n:['Sales data','Market insights','Better product research','Product quality','Customer satisfaction','Reviews & reach','Sales'],d:'Sales data becomes market insight, which improves products, wins happier customers and brings more sales.'},
+ R4:{t:'Tool access & craftsmanship confidence',k:'r',n:['Revenue','Better tools','Ease of working','Confidence in women','Motivation & ownership','Investment in making','Product quality','Customer satisfaction'],d:'Revenue buys better tools. Easier work builds confidence and ownership, which shows in product quality.'},
+ R5:{t:'Skill investment to market success',k:'r',n:['New artisans','Investment in training','Training sessions','Skill','Production efficiency','Production quality','Market success'],d:'Training new artisans raises skill and efficiency, which leads to success in the market.'},
+ R6:{t:'Trust, word of mouth & repeat orders',k:'r',n:['No. of orders','Production work','Salary','Credibility of artisans','Motivation','Product quality','Customer satisfaction','Word of mouth'],d:'Steady work builds credibility and quality. Satisfied customers spread the word, which brings more orders.'},
+ R7:{t:'Design innovation & brand differentiation',k:'r',n:['Sales & demand','Budget for design','New ideas & aesthetics','Product innovation','Artisan skill','Sense of ownership','Design confidence','Product uniqueness','Brand differentiation','Market visibility','Customer curiosity'],d:'Money set aside for design brings new ideas. Artisans grow in skill and confidence, products become distinctive, and curiosity drives demand. This is the loop our intervention strengthens.'},
+ B1:{t:'Work-life balance & output quality',k:'b',n:['No. of orders','Working hours ↑','Time with family ↓','Emotional fatigue ↑','Attention to detail ↓','Quality of output ↓'],d:'Too many orders stretch working hours. Fatigue reduces attention to detail and quality, which slows orders.'},
+ B2:{t:'Production pressure & quality control',k:'b',n:['No. of orders','Pressure ↑','Quality ↓','Customer dissatisfaction ↑','Negative reviews ↑','Trust ↓'],d:'Pressure to deliver can lower quality. Negative reviews erode trust and orders drop.'}};
+ $('#rBtns').innerHTML=Object.entries(L).filter(([,v])=>v.k==='r').map(([k,v])=>`<button class="lbtn r" data-l="${k}" aria-pressed="false"><b>${k}</b><span>${v.t}</span></button>`).join('');
+ $('#bBtns').innerHTML=Object.entries(L).filter(([,v])=>v.k==='b').map(([k,v])=>`<button class="lbtn b" data-l="${k}" aria-pressed="false"><b>${k}</b><span>${v.t}</span></button>`).join('');
+ const set=key=>{$$('.lbtn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===key));const l=L[key],n=l.n.length,col=l.k==='r'?'#7FC18E':'#E58A7E';
+  const pts=l.n.map((x,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[50+38*Math.cos(a),50+38*Math.sin(a)]});
+  let p='';for(let i=0;i<n;i++){const a1=-Math.PI/2+i*2*Math.PI/n+.22,a2=-Math.PI/2+(i+1)*2*Math.PI/n-.22;p+=`<path d="M${50+38*Math.cos(a1)} ${50+38*Math.sin(a1)} A38 38 0 0 1 ${50+38*Math.cos(a2)} ${50+38*Math.sin(a2)}" fill="none" stroke="${col}" stroke-width=".7" class="flowdash" marker-end="url(#a${key})"/>`}
+  $('#chain').innerHTML=`<div class="ttl"><h3>${key} · ${l.t}</h3><span class="pill" style="background:${l.k==='r'?'var(--green)':'var(--red)'}">${l.k==='r'?'Reinforcing':'Balancing'}</span></div><div class="cycle"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><marker id="a${key}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker></defs>${p}<text x="50" y="52" text-anchor="middle" font-family="Fraunces" font-size="8" fill="${col}">${key}</text></svg>${l.n.map((x,i)=>`<div class="node" style="left:${pts[i][0]}%;top:${pts[i][1]}%;animation-delay:${i*60}ms">${x}</div>`).join('')}</div><p class="read">${l.d}</p>`};
+ $$('.lbtn').forEach(b=>b.onclick=()=>set(b.dataset.l));set('R7')}
+
+/* intervention steps */
+{const S=[['Formalise partnerships with design schools','Semester-long or live projects with artisans','Partnership'],['Create a joint co-creation platform','A shared space for artisans and students, online or in person','Co-creation'],['Put a share of revenue into a Design Collaboration Fund','A dedicated budget loop keeps it going','Fund'],['Showcase co-created products','Exhibitions, social media and artisan stories','Showcase'],['Capture feedback from customers and artisans','Improve the process and keep the loop strong','Feedback']];
+ $('#isteps').innerHTML=S.map((s,i)=>`<button class="is" aria-pressed="${i===0}" data-i="${i}"><i>${i+1}</i><span style="margin:0"><b>${s[0]}</b><span>${s[1]}</span></span></button>`).join('');
+ const viz=i=>{$('#loopviz').innerHTML=S.map((s,k)=>`<span class="${k===i?'on':''}">${s[2]}</span>`).join('<i>→</i>')+'<i>↺</i>'};
+ $$('.is').forEach(b=>b.onclick=()=>{$$('.is').forEach(x=>x.setAttribute('aria-pressed',x===b));viz(+b.dataset.i)});viz(0)}
+</script>
+</body>
+</html>
