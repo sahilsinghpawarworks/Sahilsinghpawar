@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apollo Care+ — Sahil Pawar</title>
+<meta name="description" content="Apollo Care+: a UX case study by Sahil Pawar. A unified hospital companion app with appointments, AR indoor wayfinding, live queues, health records, caregiver mode and tactile wayfinding for blind visitors.">
+<meta name="claude:search" content="Apollo Care+ hospital app UX case study Sahil Pawar NIFT accessibility wayfinding tactile AR navigation healthcare persona journey map design system">
+<style>
+@font-face{font-family:Roboto;src:url(fonts/roboto-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Roboto;src:url(fonts/roboto-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Roboto;src:url(fonts/roboto-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-300-normal.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Roboto Condensed';src:url(fonts/roboto-condensed-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Montserrat;src:url(fonts/montserrat-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{
+  --teal:#16697a;--teal-d:#0f4f5c;--sea:#489fb5;--sea-l:#82c0cc;--mint:#ccf8f8;
+  --sand:#ede7e3;--paper:#f7f4f1;--white:#fff;--ink:#131927;--navy:#0d1b2a;--mute:#5b6472;--line:#ddd6d0;
+  --yellow:#efcb3f;--orange:#ec8046;--green:#43b75d;
+  --h:Roboto,system-ui,sans-serif;--b:Inter,system-ui,sans-serif;
+  --r:18px;--max:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--b);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4{font-family:var(--h);font-weight:600;line-height:1.12;letter-spacing:-.01em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+section{padding:110px 0}
+.eyebrow{font:600 13px/1 var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.eyebrow b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;letter-spacing:0}
+h2{font-size:clamp(32px,4.4vw,52px);max-width:16ch}
+.lede{font-size:19px;color:var(--mute);max-width:62ch;margin-top:20px}
+.note{font-size:13.5px;color:var(--mute);border-left:3px solid var(--sea-l);padding:4px 0 4px 12px;margin-top:22px;max-width:70ch}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 28px;transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(247,244,241,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav .brand{font:700 16px var(--h);color:#fff;display:flex;gap:8px;align-items:center;text-decoration:none;transition:color .3s}
+.nav.solid .brand{color:var(--teal)}
+.brand i{width:22px;height:22px;border-radius:6px;background:var(--yellow);display:grid;place-items:center;font-style:normal;color:var(--navy);font-size:15px}
+.nav ul{list-style:none;display:flex;gap:4px;position:absolute;left:50%;transform:translateX(-50%)}
+.nav a.l{font-size:13.5px;color:rgba(255,255,255,.85);text-decoration:none;padding:6px 11px;border-radius:99px;transition:.25s}
+.nav.solid a.l{color:var(--mute)}
+.nav a.l.on{background:var(--teal);color:#fff}
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--yellow);z-index:60;width:0}
+
+/* hero */
+.hero{position:relative;min-height:max(calc(var(--vh,1vh)*100),640px);color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:#2b2b2b}
+.hbg{position:absolute;inset:0}
+.hbg img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(1.08);transition:transform 1.8s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.hero.ready .hbg img{transform:scale(1)}
+.hbg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.08) 32%,rgba(0,0,0,0) 55%,rgba(0,0,0,.6) 100%)}
+.hmeta{position:relative;padding-top:96px;width:100%}
+.hrow4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.hrow4 dt,.hclient dt{font:300 clamp(15px,1.45vw,21px)/1 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.88);margin-bottom:14px}
+.hrow4 dd{font:500 clamp(17px,1.7vw,24px)/1.32 'Roboto Condensed',Roboto,sans-serif}
+.hrow4>div{opacity:0;transform:translateY(14px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+.hero.ready .hrow4>div{opacity:1;transform:none}
+.hero.ready .hrow4>div:nth-child(2){transition-delay:.12s}.hero.ready .hrow4>div:nth-child(3){transition-delay:.24s}.hero.ready .hrow4>div:nth-child(4){transition-delay:.36s}
+.hfoot{position:relative;display:flex;justify-content:space-between;align-items:end;gap:30px;padding-bottom:56px;width:100%}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;background:rgba(0,0,0,.28);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);padding:6px 12px;border-radius:99px;margin-bottom:14px}
+.tag .dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 0 rgba(239,203,63,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(239,203,63,0)}100%{box-shadow:0 0 0 0 rgba(239,203,63,0)}}
+.hero h1{font-size:clamp(40px,5.4vw,76px);font-weight:700;letter-spacing:-.025em;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.hero h1 span{color:var(--yellow)}
+.hero .sub{font-size:18px;color:rgba(255,255,255,.86);margin-top:8px;max-width:34ch}
+.hclient{display:flex;gap:30px;text-align:left}
+.hclient dt{font-size:12px;margin-bottom:6px}
+.hclient dd{font:500 18px 'Roboto Condensed',Roboto,sans-serif}
+.scue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:24px;height:38px;border:2px solid rgba(255,255,255,.6);border-radius:14px}
+.scue span{position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sc 1.8s infinite}
+@keyframes sc{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+.phone{width:300px;height:620px;border-radius:44px;background:#0b0f16;padding:11px;box-shadow:0 40px 80px -20px rgba(0,0,0,.55),inset 0 0 0 2px #2b3442;position:relative;margin:0 auto}
+.phone .scr{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff;position:relative}
+.phone .scr img{width:100%}
+.phone .notch{position:absolute;top:19px;left:50%;transform:translateX(-50%);width:84px;height:22px;background:#0b0f16;border-radius:20px;z-index:3}
+
+/* overview */
+.ov{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.arrive{display:grid;gap:14px;margin-top:8px}
+.arrive .w{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.arrive .w span{font:600 30px var(--h);color:var(--teal)}
+.arrive .w em{font-style:normal;color:var(--mute);font-size:15px;margin-left:auto;text-align:right;max-width:22ch;line-height:1.4}
+.arrive .n{font:600 12px var(--b);color:var(--sea);width:30px}
+.big-q{font:500 26px/1.35 var(--h);color:var(--ink);margin-top:28px}
+.big-q mark{background:linear-gradient(transparent 62%,rgba(239,203,63,.55) 62%);color:inherit}
+
+/* problem */
+.prob{background:var(--navy);color:#fff}
+.prob .eyebrow{color:var(--sea-l)}.prob .eyebrow b{background:var(--yellow);color:var(--navy)}
+.prob .lede{color:rgba(255,255,255,.72)}
+.prob-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;margin-top:50px;align-items:center}
+.stage{position:relative;height:440px;border-radius:24px;background:radial-gradient(circle at 50% 50%,rgba(72,159,181,.18),transparent 65%);border:1px solid rgba(255,255,255,.1);overflow:hidden}
+.hub{position:absolute;left:50%;top:50%;width:96px;height:180px;margin:-90px 0 0 -48px;border-radius:20px;background:#0b0f16;border:2px solid #2b3442;opacity:0;transform:scale(.6);transition:.7s cubic-bezier(.2,.8,.2,1);display:grid;place-items:center;text-align:center;font:600 12px/1.2 var(--h);color:#fff}
+.hub:before{content:"";position:absolute;inset:6px;border-radius:14px;background:linear-gradient(160deg,var(--teal),var(--navy))}
+.hub span{position:relative}
+.unified .hub{opacity:1;transform:none}
+.chip{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) translate(var(--fx),var(--fy)) rotate(var(--fr));background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.35);color:#fff;padding:10px 14px;border-radius:12px;font-size:13.5px;white-space:nowrap;display:flex;gap:8px;align-items:center;transition:transform .9s cubic-bezier(.2,.8,.2,1),background .5s,border .5s}
+.chip i{font-style:normal}
+.unified .chip{transform:translate(-50%,-50%) translate(var(--ux),var(--uy)) rotate(0);background:var(--teal);border:1px solid var(--sea-l)}
+.lines{position:absolute;inset:0;opacity:0;transition:.6s .3s}
+.unified .lines{opacity:1}
+.toggle{display:inline-flex;background:rgba(255,255,255,.08);border-radius:99px;padding:4px;margin-top:20px}
+.toggle button{padding:9px 18px;border-radius:99px;font-size:14px;color:rgba(255,255,255,.75);transition:.3s}
+.toggle button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.costs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.cost{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px}
+.cost b{display:block;font:600 19px var(--h);margin-top:6px}
+.cost small{color:var(--orange);font-weight:600;letter-spacing:.06em;font-size:12px}
+.prob-txt p{color:rgba(255,255,255,.78)}
+
+/* hmw + solution */
+.hmw{background:var(--sand);text-align:center;padding:120px 0}
+.hmw .eyebrow{justify-content:center}
+.hmw blockquote{font:500 clamp(26px,3.4vw,42px)/1.25 var(--h);max-width:24ch;margin:0 auto;letter-spacing:-.015em}
+.hmw blockquote em{font-style:normal;color:var(--teal)}
+.sol-intro{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:start}
+.sol-intro p+p{margin-top:14px}
+.sol-intro p{color:var(--mute)}
+
+/* process */
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:50px;position:relative}
+.phase{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;position:relative;overflow:hidden;transition:.35s}
+.phase:hover{transform:translateY(-4px);box-shadow:0 20px 40px -24px rgba(22,105,122,.5)}
+.phase .num{font:700 44px var(--h);color:var(--sand);position:absolute;right:16px;top:8px}
+.phase h3{font-size:24px;margin:4px 0 10px;color:var(--teal)}
+.phase .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--sea)}
+.phase ul{list-style:none;font-size:14.5px;color:var(--mute)}
+.phase li{padding:5px 0;border-top:1px dashed var(--line)}
+.hours{margin-top:56px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px}
+.hours h3{font-size:22px}
+.hours .total{font:700 48px var(--h);color:var(--teal);line-height:1}
+.hrow{display:grid;grid-template-columns:190px 1fr;gap:18px;align-items:center;margin-top:18px}
+.hrow .lab{font-size:14px}
+.hrow .lab b{display:block;font:600 16px var(--h)}
+.bar{height:46px;background:var(--paper);border-radius:12px;position:relative;overflow:hidden}
+.bar .fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:12px;background:var(--c);transition:width 1.4s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:flex-end;padding-right:14px;color:#fff;font:600 15px var(--h)}
+.hrow .acts{grid-column:2;font-size:13px;color:var(--mute);margin-top:-10px}
+.hours-top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+
+/* research */
+.methods{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.methods span{background:#fff;border:1px solid var(--line);padding:10px 16px;border-radius:99px;font-size:15px}
+.methods span:before{content:"✓";color:var(--teal);margin-right:8px;font-weight:700}
+.site{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;margin-top:44px}
+.site figure{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);position:relative;cursor:zoom-in}
+.site figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.site figure:hover img{transform:scale(1.04)}
+.site figcaption{position:absolute;left:10px;bottom:10px;background:rgba(13,27,42,.82);color:#fff;font-size:12.5px;padding:5px 10px;border-radius:99px}
+.s1{grid-column:span 4;height:330px}.s2{grid-column:span 8;height:330px}.s2 img{object-fit:contain;background:#fff}.s3{grid-column:span 4;height:220px}.s4{grid-column:span 4;height:220px}.s5{grid-column:span 4;height:220px}.s6{grid-column:span 12;height:0;display:none}
+.obs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.obs div{background:var(--sand);border-radius:14px;padding:18px;font-size:15px}
+.obs b{display:block;font:600 17px var(--h);margin-bottom:4px;color:var(--teal-d)}
+
+/* empathy */
+.emp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:46px;position:relative}
+.emp:after{content:"First-time\A visitor";white-space:pre;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;text-align:center;font:600 15px/1.2 var(--h);box-shadow:0 0 0 10px var(--paper)}
+.quad{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px 30px;min-height:250px}
+.quad h3{font-size:21px;display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.quad h3 small{font:500 12px var(--b);letter-spacing:.1em;text-transform:uppercase;color:var(--sea);margin-left:auto}
+.quad ul{list-style:none}
+.quad li{padding:6px 0;font-size:15.5px;border-top:1px solid var(--paper)}
+.quad.says li,.quad.thinks li{font-style:italic;color:#2c3444}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{padding:8px 14px;border-radius:99px;background:#fdf0e8;color:#a24b1d;font-size:14.5px;font-weight:500}
+.quad:nth-child(2),.quad:nth-child(4){padding-left:80px}
+.quad:nth-child(1),.quad:nth-child(3){padding-right:80px}
+
+/* personas */
+.ptabs{display:flex;gap:12px;margin-top:44px;flex-wrap:wrap}
+.ptab{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:99px;background:#fff;border:1px solid var(--line);transition:.3s;text-align:left}
+.ptab img{width:44px;height:44px;border-radius:50%}
+.ptab b{display:block;font:600 16px var(--h)}
+.ptab small{color:var(--mute);font-size:12.5px}
+.ptab[aria-selected=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.ptab[aria-selected=true] small{color:var(--mint)}
+.pcard{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:26px;display:grid;grid-template-columns:300px 1fr;overflow:hidden}
+.pcard .side{background:var(--teal);color:#fff;padding:34px 30px}
+.pcard .side img{width:150px;height:150px;border-radius:50%;border:5px solid rgba(255,255,255,.2);margin-bottom:20px}
+.pcard .side h3{font-size:30px}
+.pcard .side dl{margin-top:16px;font-size:14.5px}
+.pcard .side dl div{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid rgba(255,255,255,.18)}
+.pcard .side dt{color:var(--mint)}
+.tc{margin-top:20px;font-size:13px;color:var(--mint)}
+.tc .bars{display:flex;gap:5px;margin-top:8px}
+.tc .bars i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.2)}
+.tc .bars i.on{background:var(--yellow)}
+.pcard .main{padding:34px}
+.pcard .about{font-size:18px;line-height:1.55;max-width:60ch}
+.gfn{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.gfn div{border-radius:16px;padding:18px;background:var(--paper)}
+.gfn h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;font-family:var(--b);font-weight:600}
+.gfn ul{list-style:none;font-size:14.5px}
+.gfn li{padding:4px 0}
+.gfn .g h4{color:var(--teal)}.gfn .f h4{color:#c0582a}.gfn .n h4{color:#8a6d00}
+.gfn .g li:before{content:"→ ";color:var(--teal)}.gfn .f li:before{content:"✕ ";color:#c0582a}.gfn .n li:before{content:"+ ";color:#8a6d00;font-weight:700}
+.fadeswap{animation:fs .5s ease}
+@keyframes fs{from{opacity:0;transform:translateY(10px)}}
+
+/* journey */
+.jr{background:#fff}
+.curve{margin-top:46px;background:var(--paper);border-radius:24px;padding:26px 26px 14px;position:relative}
+.curve svg{width:100%;height:auto;overflow:visible}
+.curve .lbl{font:500 11.5px var(--b);fill:var(--mute)}
+.curve .emo{font-size:22px;cursor:default}
+.curve .pt{transition:r .2s}
+.curve h3{font-size:19px}
+.curve .legend{font-size:13px;color:var(--mute);display:flex;gap:16px;margin-top:4px}
+.route{display:flex;align-items:center;gap:10px;margin-top:40px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.route b{color:var(--ink)}
+.route .dash{flex:0 0 60px;height:2px;background:repeating-linear-gradient(90deg,var(--teal) 0 6px,transparent 6px 11px)}
+.steps{display:flex;gap:6px;margin-top:18px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.steps button{flex:1 0 auto;min-width:86px;padding:12px 10px;border-radius:12px;background:var(--paper);font-size:12.5px;text-align:left;line-height:1.25;border:1px solid transparent;transition:.25s}
+.steps button b{display:block;font:600 11px var(--b);letter-spacing:.08em;color:var(--sea);margin-bottom:3px}
+.steps button[aria-selected=true]{background:var(--teal);color:#fff}
+.steps button[aria-selected=true] b{color:var(--yellow)}
+.steps button.app{border-color:var(--sea-l)}
+.jpanel{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:16px}
+.jpanel>div{border-radius:18px;padding:22px;background:var(--paper);min-height:220px}
+.jpanel h4{font:600 12.5px var(--b);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;color:var(--mute)}
+.jpanel ol{list-style:none;counter-reset:t}
+.jpanel ol li{counter-increment:t;padding:6px 0 6px 30px;position:relative;font-size:15px}
+.jpanel ol li:before{content:counter(t);position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:50%;background:var(--teal);color:#fff;font-size:11px;display:grid;place-items:center}
+.jpanel .q{font:500 21px/1.35 var(--h);margin-bottom:12px}
+.jpanel .emoT{display:inline-block;background:#fff;border-radius:99px;padding:5px 12px;font-size:14px;margin-bottom:12px}
+.jpanel .pp span{display:inline-block;margin:0 6px 6px 0;background:#fdf0e8;color:#a24b1d;padding:5px 11px;border-radius:99px;font-size:13.5px}
+.jpanel .opp{background:var(--teal);color:#fff}
+.jpanel .opp h4{color:var(--mint)}
+.jpanel .opp li{list-style:none;padding:9px 0;border-top:1px solid rgba(255,255,255,.18);font-size:15.5px}
+.jpanel .opp li:before{content:"✦ ";color:var(--yellow)}
+.jpanel .none{color:var(--mute);font-size:14px;font-style:italic}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:46px}
+.fc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:.35s;position:relative;overflow:hidden}
+.fc:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--c,var(--teal));transform:scaleX(0);transform-origin:left;transition:.4s}
+.fc:hover{transform:translateY(-4px);box-shadow:0 24px 40px -26px rgba(13,27,42,.45)}
+.fc:hover:after{transform:none}
+.fc .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--bg,var(--mint));margin-bottom:16px}
+.fc h3{font-size:19px;margin-bottom:8px}
+.fc p{font-size:14.5px;color:var(--mute);line-height:1.55}
+.fc.wide{background:var(--navy);color:#fff;border:0}
+.fc.wide p{color:rgba(255,255,255,.72)}
+.fc.wide a{color:var(--yellow);font-size:14px;font-weight:600;display:inline-block;margin-top:12px}
+.princ{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:56px;border-top:2px solid var(--ink)}
+.princ div{padding:20px 18px 0 0}
+.princ b{font:600 12px var(--b);color:var(--sea);letter-spacing:.1em}
+.princ h4{font-size:22px;margin:8px 0}
+.princ p{font-size:14px;color:var(--mute);line-height:1.5}
+
+/* IA */
+.ia{background:var(--navy);color:#fff}
+.ia .eyebrow{color:var(--sea-l)}.ia .eyebrow b{background:var(--yellow);color:var(--navy)}
+.ia .lede{color:rgba(255,255,255,.7)}
+.iatree{margin-top:46px}
+.iaroot{display:flex;justify-content:center}
+.iaroot span{background:var(--yellow);color:var(--navy);font:700 15px var(--h);padding:12px 26px;border-radius:12px;letter-spacing:.04em}
+.iastem{height:30px;width:2px;background:rgba(255,255,255,.3);margin:0 auto}
+.iatop{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;position:relative;padding-top:20px}
+.iatop:before{content:"";position:absolute;top:0;left:7.14%;right:7.14%;height:2px;background:rgba(255,255,255,.3)}
+.iatop button{position:relative;padding:14px 8px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);font:600 13.5px/1.2 var(--h);transition:.3s;color:#fff}
+.iatop button:before{content:"";position:absolute;top:-21px;left:50%;width:2px;height:20px;background:rgba(255,255,255,.3)}
+.iatop button small{display:block;font:500 11px var(--b);color:var(--sea-l);margin-top:4px}
+.iatop button[aria-selected=true]{background:var(--teal);border-color:var(--sea-l);transform:translateY(-3px)}
+.iabody{margin-top:22px;border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:28px;min-height:250px}
+.iabody h3{font-size:26px;margin-bottom:4px}
+.iabody .d{color:rgba(255,255,255,.65);font-size:15px;margin-bottom:22px}
+.iagroups{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.iag{background:rgba(255,255,255,.05);border-radius:14px;padding:16px}
+.iag h4{font:600 12.5px var(--b);letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);margin-bottom:8px}
+.iag ul{list-style:none;font-size:14.5px}
+.iag li{padding:4px 0 4px 14px;position:relative;color:rgba(255,255,255,.88)}
+.iag li:before{content:"";position:absolute;left:0;top:13px;width:6px;height:2px;background:var(--sea-l)}
+.iag.flow ol{list-style:none;counter-reset:f;font-size:14.5px}
+.iag.flow li{counter-increment:f;padding-left:26px}
+.iag.flow li:before{content:counter(f);width:18px;height:18px;border-radius:50%;background:var(--sea);top:6px;font-size:10.5px;display:grid;place-items:center;color:#fff}
+
+/* design system */
+.ds-tabs{display:flex;gap:6px;margin-top:40px;flex-wrap:wrap}
+.ds-tabs button{padding:10px 18px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:14.5px}
+.ds-tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ds-panel{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;overflow:hidden}
+.tt{width:100%;border-collapse:collapse}
+.tt th{font:600 12px var(--b);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tt td{padding:10px;border-bottom:1px solid var(--paper);font-size:14px;vertical-align:middle;color:var(--mute)}
+.tt td:first-child{color:var(--ink);white-space:nowrap}
+.tt .sample{color:var(--ink);line-height:1.15}
+.ramps{display:grid;gap:14px}
+.ramp h4{font:600 14px var(--h);margin-bottom:6px;display:flex;justify-content:space-between}
+.ramp h4 code{font:500 12.5px ui-monospace,monospace;color:var(--mute)}
+.sw{display:grid;grid-template-columns:repeat(10,1fr);border-radius:12px;overflow:hidden}
+.sw button{height:58px;font-size:10.5px;display:flex;align-items:flex-end;padding:6px;transition:transform .2s;position:relative}
+.sw button:hover{transform:scaleY(1.12);z-index:2}
+.copied{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;transition:.35s;z-index:90}
+.copied.on{transform:translateX(-50%)}
+.btngrid{display:grid;grid-template-columns:110px repeat(5,1fr);gap:12px 10px;align-items:center}
+.btngrid .h{font:600 12px var(--b);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.dsb{background:var(--teal);color:#fff;font-family:var(--h);font-weight:600;border-radius:10px;transition:background .15s,box-shadow .15s,transform .1s;justify-self:start}
+.dsb.giant{font-size:18px;padding:16px 30px}.dsb.large{font-size:16px;padding:13px 26px}.dsb.medium{font-size:14px;padding:10px 20px}.dsb.small{font-size:12px;padding:8px 16px}.dsb.tiny{font-size:10px;padding:6px 12px}
+.dsb:hover,.dsb.hov{background:#125866}
+.dsb.foc{box-shadow:0 0 0 4px var(--sea-l)}
+.dsb:active,.dsb.prs{background:#0d4752;transform:scale(.97)}
+.dsb[disabled]{background:#c9d4d7;color:#fff;cursor:not-allowed}
+.alerts{display:grid;gap:10px;max-width:560px}
+.al{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:12px;border-left:4px solid var(--c);background:var(--bg)}
+.al .i{width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.al b{display:block;font:600 15px var(--h)}
+.al span{font-size:14px;color:var(--mute)}
+.comps{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.comps span{background:var(--paper);border-radius:8px;padding:7px 12px;font-size:14px}
+.dsrow{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.mini h4{font:600 13px var(--b);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:4px 0 12px}
+.prog-demo{display:grid;gap:10px}
+.pbar{height:8px;border-radius:99px;background:var(--paper);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--teal);border-radius:99px;width:var(--p)}
+.crumbs{display:flex;gap:8px;font-size:14px;align-items:center;color:var(--mute)}
+.crumbs b{color:var(--teal)}
+.navbar-demo{display:flex;justify-content:space-around;align-items:end;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 8px;max-width:340px;position:relative;margin-top:6px}
+.navbar-demo div{font-size:11px;text-align:center;color:var(--mute)}
+.navbar-demo div i{display:block;font-style:normal;font-size:18px}
+.navbar-demo .fab{width:52px;height:52px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:20px;margin-top:-34px;box-shadow:0 0 0 6px #fff}
+.navbar-demo .on{color:var(--teal);font-weight:600}
+.pag{display:flex;gap:6px}
+.pag span{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-size:14px;border:1px solid var(--line)}
+.pag .on{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+/* screens */
+.scrs{background:linear-gradient(180deg,var(--paper),#e6f0f2)}
+.proto{display:grid;grid-template-columns:1fr 340px;gap:60px;margin-top:46px;align-items:start}
+.flows{display:grid;gap:10px}
+.flow{text-align:left;padding:18px 20px;border-radius:16px;background:#fff;border:1px solid var(--line);transition:.3s;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center}
+.flow .ic{width:40px;height:40px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:18px}
+.flow b{font:600 17px var(--h);display:block}
+.flow small{font-size:13.5px;color:var(--mute)}
+.flow .cnt{font-size:12px;color:var(--mute)}
+.flow[aria-selected=true]{background:var(--teal);color:#fff;border-color:var(--teal);transform:translateX(8px)}
+.flow[aria-selected=true] small,.flow[aria-selected=true] .cnt{color:var(--mint)}
+.flow[aria-selected=true] .ic{background:rgba(255,255,255,.16)}
+.pstage{position:sticky;top:90px}
+.pstage .phone{width:320px;height:660px}
+.pstage .scr{overflow-y:auto;scrollbar-width:thin}
+.pstage .scr img{transition:opacity .35s}
+.pctl{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
+.pctl button{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:18px}
+.pctl button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:99px;background:#c8d3d6;transition:.3s}
+.dots i.on{width:22px;background:var(--teal)}
+.pcap{text-align:center;font:600 15px var(--h);margin-top:10px}
+.pcap small{display:block;font:400 13px var(--b);color:var(--mute)}
+.mocks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:70px}
+.mocks img{border-radius:16px;cursor:zoom-in;transition:.4s;background:#fff}
+.mocks img:hover{transform:translateY(-4px)}
+
+/* signage */
+.pairtabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:34px}
+.pairtabs button{padding:9px 16px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:14px;transition:.25s}
+.pairtabs button[aria-selected=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pair{display:grid;grid-template-columns:1fr 56px 1.25fr;gap:14px;align-items:center;margin-top:16px}
+.pair figure{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;position:relative;cursor:zoom-in}
+.pair .new{background:#e9e3dd;border-color:#e0d8d0}
+.pair .lbl{position:absolute;top:12px;left:12px;z-index:2;font:600 11px var(--b);letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:#fdf0e8;color:#a24b1d}
+.pair .new .lbl{background:var(--teal);color:#fff}
+.pair .ph{height:420px;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center}
+.pair .ph img{max-height:100%;max-width:100%;object-fit:contain;border-radius:10px;min-height:0}
+.pair .ph img.half{max-height:calc(50% - 5px)}
+.pair figcaption{font-size:14px;color:var(--mute);margin-top:10px;min-height:42px}
+.pair .new figcaption{color:#3a3f48}
+.pair .arw{width:56px;height:56px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font:700 22px var(--h);color:var(--navy)}
+.pair .swap{animation:fs .5s ease}
+.nvhead{margin-top:64px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.nvhead h3{font-size:26px}.nvhead p{color:var(--mute);font-size:14.5px}
+.nvgrid{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:120px;gap:12px;margin-top:16px}
+.nvgrid figure{border-radius:16px;overflow:hidden;background:#e9e3dd;position:relative;cursor:zoom-in;display:flex;align-items:center;justify-content:center;padding:10px}
+.nvgrid img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .5s}
+.nvgrid figure:hover img{transform:scale(1.04)}
+.nvgrid figcaption{position:absolute;left:10px;bottom:10px;background:rgba(13,27,42,.82);color:#fff;font-size:12px;padding:4px 10px;border-radius:99px;opacity:0;transform:translateY(6px);transition:.3s}
+.nvgrid figure:hover figcaption,.nvgrid figure:focus-within figcaption{opacity:1;transform:none}
+.nvgrid .g1{grid-column:span 2;grid-row:span 4;background:#fff}
+.nvgrid .g2{grid-column:span 1;grid-row:span 4}
+.nvgrid .g3{grid-column:span 1;grid-row:span 4}
+.nvgrid .g4{grid-column:span 2;grid-row:span 2}
+.nvgrid .g5{grid-column:span 2;grid-row:span 2}
+.nvgrid .g6{grid-column:span 2;grid-row:span 1}
+.nvgrid .g7{grid-column:span 2;grid-row:span 1}
+.nvgrid .g8{grid-column:span 2;grid-row:span 1}
+@media (max-width:900px){.nvgrid{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.nvgrid .g1{grid-column:span 2;grid-row:span 3}.nvgrid .g2,.nvgrid .g3{grid-column:span 1;grid-row:span 3}.nvgrid .g4,.nvgrid .g5{grid-column:span 2;grid-row:span 2}.nvgrid .g6,.nvgrid .g7,.nvgrid .g8{grid-column:span 2;grid-row:span 1}.pair .ph{height:300px}.nvgrid figcaption{opacity:1;transform:none}}
+
+/* tactile 3D */
+.tacv{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;margin-top:56px;align-items:center}
+.tk{display:inline-block;font:600 11px var(--b);letter-spacing:.14em;text-transform:uppercase;background:var(--yellow);color:var(--navy);padding:5px 10px;border-radius:99px}
+.tacinfo h3{font-size:30px;margin:14px 0 10px}
+.tacinfo p{color:rgba(255,255,255,.75);font-size:15.5px;min-height:96px}
+.tacthumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.tacthumbs button{border-radius:10px;overflow:hidden;border:2px solid transparent;aspect-ratio:4/3;padding:0;background:#fff;transition:.25s;opacity:.7}
+.tacthumbs button img{width:100%;height:100%;object-fit:cover}
+.tacthumbs button[aria-selected=true]{border-color:var(--yellow);opacity:1}
+.tacthumbs button:hover{opacity:1}
+.tacthumbs button{position:relative}
+.tacthumbs button:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--yellow)}
+.tacthumbs button.run:after{animation:tvbar var(--tvd,4s) linear forwards}
+@keyframes tvbar{to{width:100%}}
+.tachint{font-size:12.5px!important;color:rgba(255,255,255,.5)!important;min-height:0!important;margin-top:12px}
+.tacstage{perspective:1200px;cursor:zoom-in}
+.tacstage img{width:100%;border-radius:18px;box-shadow:0 40px 70px -30px rgba(0,0,0,.7);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease,opacity .3s;background:#fff}
+/* tactile */
+.tac{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.tac .eyebrow{color:var(--yellow)}.tac .eyebrow b{background:var(--yellow);color:var(--navy)}
+.tac .lede{color:rgba(255,255,255,.75)}
+.tac h2{max-width:18ch}
+.tac-top{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+.tac-top p{color:rgba(255,255,255,.78)}
+.tac-top p+p{margin-top:14px}
+.goal{background:var(--yellow);color:var(--navy);border-radius:20px;padding:26px}
+.goal small{font:600 12px var(--b);letter-spacing:.14em;text-transform:uppercase}
+.goal p{font:600 23px/1.3 var(--h);color:var(--navy)!important;margin-top:8px}
+.ux5{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:50px}
+.ux5 div{border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:18px}
+.ux5 .ic{font-size:24px}
+.ux5 h4{font-size:18px;margin:10px 0 6px;color:var(--yellow)}
+.ux5 p{font-size:14px;color:rgba(255,255,255,.72);line-height:1.5}
+.floor{display:grid;grid-template-columns:270px 1fr;gap:20px;margin-top:56px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:26px;padding:22px}
+.dests{display:grid;gap:8px;align-content:start}
+.dests h4{font:600 12px var(--b);letter-spacing:.12em;text-transform:uppercase;color:var(--sea-l);margin-bottom:4px}
+.dest{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;background:rgba(255,255,255,.05);text-align:left;transition:.25s;color:#fff;border:1px solid transparent}
+.dest svg{flex:none;border-radius:6px}
+.dest b{font:600 15px var(--h);display:block}
+.dest small{font-size:12px;color:rgba(255,255,255,.6)}
+.dest[aria-pressed=true]{background:rgba(255,255,255,.12);border-color:var(--dc)}
+.mode{display:flex;gap:6px;margin-top:10px}
+.mode button{flex:1;padding:9px;border-radius:10px;background:rgba(255,255,255,.06);font-size:13px;color:#fff}
+.mode button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.plan{position:relative;border-radius:16px;overflow:hidden;background:#1a2a3c}
+.plan svg{width:100%;height:auto;display:block}
+.plan .room{fill:#22364c;stroke:#3a5470;stroke-width:1.5}
+.plan .rl{font:600 12px var(--b);fill:#9fb3c8;text-anchor:middle}
+.plan .path{fill:none;stroke-width:12;stroke-linecap:round;stroke-linejoin:round;opacity:.95}
+.plan .main{stroke:var(--yellow)}
+.plan.touch .room{fill:#e9e5e0;stroke:#cfc8c0}
+.plan.touch{background:#d9d3cc}
+.plan.touch .rl{fill:#6b6259}
+.voice{margin:0 12px 12px;background:rgba(13,27,42,.9);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;font-size:14px;display:flex;gap:12px;align-items:center;color:#fff}
+.voice .wave{display:flex;gap:3px;align-items:center;height:20px}
+.voice .wave i{width:3px;background:var(--yellow);border-radius:2px;animation:wv 1s ease-in-out infinite}
+.voice .wave i:nth-child(2){animation-delay:-.2s}.voice .wave i:nth-child(3){animation-delay:-.4s}.voice .wave i:nth-child(4){animation-delay:-.6s}
+@keyframes wv{0%,100%{height:5px}50%{height:20px}}
+.refs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:50px}
+.refs figure{border-radius:12px;overflow:hidden;height:170px;position:relative;cursor:zoom-in}
+.refs img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.refs figcaption{position:absolute;inset:auto 0 0 0;padding:20px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.75));font-size:12px}
+.tac .note{color:rgba(255,255,255,.6);border-color:var(--sea)}
+.bridge{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;margin-top:56px}
+.bridge div.c{border-radius:18px;padding:22px;background:rgba(255,255,255,.06)}
+.bridge h4{font-size:19px;margin-bottom:6px}
+.bridge p{font-size:14.5px;color:rgba(255,255,255,.72)}
+.bridge .plus{font:700 34px var(--h);color:var(--yellow)}
+
+/* impact */
+.impact{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:46px}
+.imp{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;gap:14px}
+.imp .n{font:700 15px var(--h);color:#fff;background:var(--teal);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none}
+.imp p{font-size:15.5px}
+.badge{display:inline-block;font:600 12px var(--b);letter-spacing:.1em;text-transform:uppercase;background:var(--yellow);color:var(--navy);padding:6px 12px;border-radius:99px;margin-top:20px}
+
+/* footer */
+footer{background:var(--teal);color:#fff;padding:90px 0 50px}
+footer h2{font-size:clamp(40px,6vw,76px);max-width:none}
+footer .cr{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:50px;border-top:1px solid rgba(255,255,255,.25);padding-top:24px}
+footer dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);margin-bottom:6px}
+footer dd{font-size:15px}
+footer .disc{font-size:13px;color:rgba(255,255,255,.65);margin-top:40px;max-width:80ch}
+.top{display:inline-block;margin-top:24px;color:var(--yellow);font-weight:600;text-decoration:none}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(8,14,22,.92);z-index:100;display:none;place-items:center;padding:40px}
+.lb.on{display:grid}
+.lb img{max-width:92vw;max-height:calc(var(--vh,1vh)*82);border-radius:10px}
+.lb p{color:#fff;text-align:center;margin-top:12px;font-size:14px}
+.lb button{position:absolute;top:18px;right:22px;color:#fff;font-size:30px}
+
+@media (max-width:1080px){
+  .feat{grid-template-columns:repeat(2,1fr)}
+  .princ{grid-template-columns:repeat(3,1fr)}
+  .iatop{grid-template-columns:repeat(4,1fr)}.iatop:before,.iatop button:before{display:none}
+  .ux5{grid-template-columns:repeat(3,1fr)}
+  .nav ul{display:none}
+}
+@media (max-width:900px){
+  section{padding:80px 0}
+  .hrow4{grid-template-columns:1fr 1fr;row-gap:22px}.hfoot{flex-direction:column;align-items:start}.hbg img{object-position:52% 60%}
+  .pair{grid-template-columns:1fr!important}.pair .arw{transform:rotate(90deg);justify-self:center}.tacv{grid-template-columns:1fr!important}
+  .hero .wrap,.ov,.prob-grid,.sol-intro,.proto,.tac-top,.newsign,.floor{grid-template-columns:1fr}
+  .phases{grid-template-columns:1fr 1fr}
+  .pcard{grid-template-columns:1fr}
+  .gfn,.jpanel,.obs,.critique,.cur-grid,.impact{grid-template-columns:1fr}
+  .emp{grid-template-columns:1fr}.emp:after{display:none}
+  .quad:nth-child(n){padding:24px}
+  .pstage{position:static}
+  .mocks{grid-template-columns:1fr}
+  .refs{grid-template-columns:repeat(2,1fr)}
+  .bridge{grid-template-columns:1fr}.bridge .plus{text-align:center}
+  .dsrow{grid-template-columns:1fr}
+  footer .cr{grid-template-columns:1fr 1fr}
+  .site .s1,.site .s2,.site .s3,.site .s4,.site .s5{grid-column:span 12;height:240px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .meta{grid-template-columns:1fr 1fr}
+  .phases,.feat,.princ,.signs,.ux5{grid-template-columns:1fr}
+  .fc.wide{grid-column:auto}
+  .iatop{grid-template-columns:repeat(2,1fr)}
+  .hrow{grid-template-columns:1fr;gap:6px}.hrow .acts{grid-column:auto;margin-top:0}
+  .btngrid{grid-template-columns:80px repeat(5,auto);overflow-x:auto;font-size:12px}
+  .ds-panel{padding:18px}
+  .tt{font-size:12px}.tt th:nth-child(5),.tt td:nth-child(5){display:none}
+  .phone{width:270px;height:560px}
+  .pstage .phone{width:280px;height:580px}
+  @keyframes heroScroll{0%,12%{transform:translateY(0)}100%{transform:translateY(calc(-100% + 538px))}}
+  .hrow4 dd{font-size:16px}.hrow4 dt{font-size:13px;margin-bottom:8px}.hmeta{padding-top:80px;padding-bottom:24px;order:1}.hclient{gap:18px;flex-wrap:wrap}
+  .hero{min-height:0;background:#1c1c1c}.hbg{position:relative;order:2;height:118vw;inset:auto}.hbg img{object-position:50% 50%}.hbg:after{background:linear-gradient(180deg,#1c1c1c 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 80%,#1c1c1c 100%)}.hfoot{order:3;padding-top:10px;padding-bottom:40px}.scue{display:none}
+  .costs{grid-template-columns:1fr}
+  .stage{height:400px}
+  .chip{font-size:11.5px;padding:7px 9px;white-space:normal;width:112px;line-height:1.2}.chip i{display:none}
+  .hub{width:76px;height:140px;margin:-70px 0 0 -38px}
+  .tt th:nth-child(3),.tt td:nth-child(3){display:none}.tt .sample{white-space:nowrap}
+  .curve{padding:20px 0 10px 16px}.curve .cs{overflow-x:auto}.curve svg{min-width:760px}
+  .refs{grid-template-columns:1fr 1fr}
+  footer .cr{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+html.embedded .nav,html.embedded .prog{display:none!important}
+html.embedded .lb{position:absolute;inset:auto 0 auto 0;top:0}
+html.embedded .copied{position:absolute;bottom:auto}
+</style>
+<script>(function(){var emb=false;try{emb=window.parent!==window&&!!window.parent.document}catch(e){}
+if(!emb)return;var d=document.documentElement,P=window.parent;d.classList.add('embedded');
+function v(){d.style.setProperty('--vh',(P.innerHeight/100)+'px')}v();P.addEventListener('resize',v);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);
+ var t=id&&document.getElementById(id);if(!t)return;e.preventDefault();
+ var y=t.getBoundingClientRect().top+window.frameElement.getBoundingClientRect().top+P.scrollY-20;
+ P.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},true);})();</script>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<nav class="nav" id="nav">
+  <a href="#top" class="brand"><i>+</i>Apollo Care+</a>
+  <ul>
+    <li><a class="l" href="#problem">Problem</a></li>
+    <li><a class="l" href="#research">Research</a></li>
+    <li><a class="l" href="#journey">Journey</a></li>
+    <li><a class="l" href="#solution">Solution</a></li>
+    <li><a class="l" href="#ia">IA</a></li>
+    <li><a class="l" href="#system">System</a></li>
+    <li><a class="l" href="#screens">Screens</a></li>
+    <li><a class="l" href="#tactile">Tactile</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hbg" aria-hidden="true"><img src="img/hero.jpg" alt="" id="hbgimg"></div>
+  <div class="wrap hmeta">
+    <dl class="hrow4">
+      <div><dt>Project</dt><dd>Apollo Care +</dd></div>
+      <div><dt>Role</dt><dd>UX Research<br>UX/UI Design<br>Accessibility Research</dd></div>
+      <div><dt>Duration</dt><dd>12 Weeks</dd></div>
+      <div><dt>Tools</dt><dd>Figma<br>Illustrator<br>Photoshop<br>Miro</dd></div>
+    </dl>
+  </div>
+  <div class="wrap hfoot">
+    <div><span class="tag"><span class="dot"></span>UX case study · Healthcare · Accessibility</span><h1>Apollo Care<span>+</span></h1><p class="sub">One companion for the whole hospital visit, from the booking to the way home.</p></div>
+    <dl class="hclient"><div><dt>Client</dt><dd>Apollo Hospitals</dd></div><div><dt>Location</dt><dd>Ahmedabad</dd></div><div><dt>Industry</dt><dd>Healthcare</dd></div></dl>
+  </div>
+  <a href="#overview" class="scue" aria-label="Scroll to overview"><span></span></a>
+</header>
+
+<main>
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="wrap ov">
+    <div class="reveal">
+      <div class="eyebrow"><b>01</b>Overview</div>
+      <h2>A hospital is one of the most stressful places to find your way</h2>
+      <p class="big-q">Yet hospitals still rely on <mark>fragmented systems</mark> for appointments, navigation, reports and accessibility. This project redesigns the whole hospital visit as one mobile platform.</p>
+    </div>
+    <div class="reveal">
+      <p style="color:var(--mute);margin-bottom:14px">Patients arrive…</p>
+      <div class="arrive">
+        <div class="w"><span class="n">01</span><span>Anxious</span><em>about their health and the visit</em></div>
+        <div class="w"><span class="n">02</span><span>Unfamiliar</span><em>with a large, multi-block campus</em></div>
+        <div class="w"><span class="n">03</span><span>Time-sensitive</span><em>with an appointment slot to make</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="prob" id="problem">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>02</b>Problem statement</div>
+      <h2>Six services, six separate systems</h2>
+      <p class="lede">Modern hospitals offer many digital and physical services, but they work in isolation. Patients have to move between systems to book, find departments, track queues, view prescriptions and locate the pharmacy.</p>
+    </div>
+    <div class="prob-grid">
+      <div class="reveal">
+        <div class="stage" id="stage" aria-live="polite">
+          <svg class="lines" viewBox="0 0 600 440" preserveAspectRatio="none" aria-hidden="true">
+            <g stroke="rgba(130,192,204,.45)" stroke-width="1.5" stroke-dasharray="4 5" fill="none" id="spokes"></g>
+          </svg>
+          <div class="hub"><span>Apollo<br>Care+</span></div>
+          <div class="chip" data-f="-170,-150,-8" data-u="-190,-125"><i>📅</i>Appointment booking</div>
+          <div class="chip" data-f="150,-165,6" data-u="190,-125"><i>🏥</i>Department discovery</div>
+          <div class="chip" data-f="-205,10,4" data-u="-215,0"><i>🧭</i>Indoor navigation</div>
+          <div class="chip" data-f="185,40,-10" data-u="215,0"><i>📄</i>Medical records</div>
+          <div class="chip" data-f="-120,165,7" data-u="-190,125"><i>🚨</i>Emergency assistance</div>
+          <div class="chip" data-f="140,150,-4" data-u="190,125"><i>♿</i>Accessibility support</div>
+        </div>
+        <div class="toggle" role="group" aria-label="View">
+          <button aria-pressed="true" data-v="frag">Today: fragmented</button>
+          <button aria-pressed="false" data-v="uni">Apollo Care+: unified</button>
+        </div>
+      </div>
+      <div class="prob-txt reveal">
+        <p>This fragmented experience takes more mental effort, delays urgent tasks and lowers confidence during a visit that is already stressful.</p>
+        <div class="costs">
+          <div class="cost"><small>INCREASES</small><b>Cognitive load</b></div>
+          <div class="cost"><small>INCREASES</small><b>Waiting time</b></div>
+          <div class="cost"><small>INCREASES</small><b>Staff dependency</b></div>
+          <div class="cost"><small>INCREASES</small><b>Patient anxiety</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HMW -->
+<section class="hmw" id="hmw">
+  <div class="wrap reveal">
+    <div class="eyebrow"><b>03</b>Design challenge</div>
+    <p style="color:var(--mute);margin-bottom:14px">How might we…</p>
+    <blockquote>design an <em>integrated digital healthcare ecosystem</em> that helps patients navigate hospitals confidently, while improving accessibility and reducing dependency on hospital staff?</blockquote>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>04</b>Design process &amp; timeline</div>
+      <h2>Four phases over twelve weeks</h2>
+    </div>
+    <div class="phases">
+      <div class="phase reveal"><span class="num">01</span><span class="k">Phase</span><h3>Discover</h3><ul><li>Site visits</li><li>Competitor audit</li><li>User observation</li></ul></div>
+      <div class="phase reveal"><span class="num">02</span><span class="k">Phase</span><h3>Define</h3><ul><li>Problem framing</li><li>Persona creation</li><li>Journey mapping</li></ul></div>
+      <div class="phase reveal"><span class="num">03</span><span class="k">Phase</span><h3>Design</h3><ul><li>Ideation</li><li>IA and sitemap</li><li>Wireframing</li></ul></div>
+      <div class="phase reveal"><span class="num">04</span><span class="k">Phase</span><h3>Deliver</h3><ul><li>Final designs</li><li>Prototyping</li><li>Usability testing</li></ul></div>
+    </div>
+    <div class="hours reveal" id="hours">
+      <div class="hours-top">
+        <div><h3>Where the hours went</h3><p style="color:var(--mute);font-size:15px">Logged effort per workstream</p></div>
+        <div style="text-align:right"><span class="total" data-count="280">0</span><span style="font:600 20px var(--h);color:var(--teal)">+ hrs</span></div>
+      </div>
+      <div class="hrow"><div class="lab"><b>Discovery</b>40+ hrs</div><div class="bar"><div class="fill" style="--c:var(--sea)" data-w="40">40+</div></div><span class="acts">Stakeholder interview · Competitor analysis · UX audit · Sitemap · Presentation</span></div>
+      <div class="hrow"><div class="lab"><b>UX design</b>30+ hrs</div><div class="bar"><div class="fill" style="--c:var(--sea-l)" data-w="30">30+</div></div><span class="acts">Lo-fi and hi-fi wireframes · Stakeholder interview · Interactive prototype · Technical documentation</span></div>
+      <div class="hrow"><div class="lab"><b>UI design</b>130+ hrs</div><div class="bar"><div class="fill" style="--c:var(--teal)" data-w="130">130+</div></div><span class="acts">Design sessions · Moodboard · Visual concept · Concept animation · UI design</span></div>
+      <div class="hrow"><div class="lab"><b>Data compilation</b>80+ hrs</div><div class="bar"><div class="fill" style="--c:var(--navy)" data-w="80">80+</div></div><span class="acts">Responsive design · UI kit · Micro-animation · Developer handoff</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research" style="background:#fff">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>05</b>Primary research</div>
+      <h2>Watching the visit as it actually happens</h2>
+      <p class="lede">I started on site at the hospital, observing how visitors moved, where they stopped and whom they asked, and auditing the signage they relied on.</p>
+      <div class="methods"><span>Hospital observation</span><span>Contextual inquiry</span><span>Empathy map</span><span>User personas</span><span>User journey map</span><span>Service audit</span></div>
+    </div>
+    <div class="site reveal">
+      <figure class="s1" data-cap="Fire-exit floor plan on the wall"><img src="img/cur-floorplan.jpg" alt="Photo of a fire-exit floor plan posted on a hospital wall" loading="lazy"><figcaption>Wall floor plan</figcaption></figure>
+      <figure class="s2" data-cap="Directional signage to receptions, day care, OPD waiting and emergency exits"><img src="img/cur-directions.jpg" alt="Photos of blue directional signs pointing to hospital departments" loading="lazy"><figcaption>Directional signs</figcaption></figure>
+      <figure class="s3" data-cap="Floor directory by block"><img src="img/cur-directory.jpg" alt="Photo of a first-floor directory listing blocks N, E, W and S" loading="lazy"><figcaption>Floor directory</figcaption></figure>
+      <figure class="s4" data-cap="Pharmacy fascia"><img src="img/cur-pharmacy.jpg" alt="Photo of the pharmacy sign" loading="lazy"><figcaption>Pharmacy sign</figcaption></figure>
+      <figure class="s5" data-cap="Exit and restroom pictograms"><img src="img/cur-exit.jpg" alt="Photos of green exit and restroom signs" loading="lazy"><figcaption>Exit and restroom</figcaption></figure>
+    </div>
+    <div class="obs reveal">
+      <div><b>Text-heavy boards</b>Directories list dozens of wards and OPD numbers in small type.</div>
+      <div><b>No “you are here”</b>Plans and boards rarely tell a visitor where they are standing.</div>
+      <div><b>Help comes from people</b>Visitors ask security, return to reception or call relatives.</div>
+    </div>
+    <p class="note">These three observations summarise the site photos and the empathy map below.</p>
+  </div>
+</section>
+
+<!-- EMPATHY -->
+<section id="empathy">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>06</b>Empathy map</div>
+      <h2>What a first-time visitor says, thinks, feels and does</h2>
+    </div>
+    <div class="emp reveal">
+      <div class="quad says"><h3>👀 Says <small>Out loud</small></h3><ul><li>“I've never been here before.”</li><li>“Where is the Cardiology Department?”</li><li>“Will I reach on time?”</li><li>“Is there someone who can guide me?”</li><li>“I don't want to ask for directions repeatedly.”</li></ul></div>
+      <div class="quad thinks"><h3>💭 Thinks <small>Inside</small></h3><ul><li>“I hope I don't miss my appointment.”</li><li>“Hospitals are confusing.”</li><li>“I don't understand the floor numbers.”</li><li>“Google Maps doesn't help inside the building.”</li><li>“I don't know where to park.”</li></ul></div>
+      <div class="quad"><h3>❤️ Feels <small>Emotion</small></h3><div class="pills"><span>Anxious</span><span>Confused</span><span>Overwhelmed</span><span>Stressed</span><span>Time-sensitive</span></div></div>
+      <div class="quad"><h3>🎯 Does <small>Behaviour</small></h3><ul><li>Asks security for directions</li><li>Looks around for signage</li><li>Calls relatives</li><li>Opens Google Maps</li><li>Walks in the wrong direction</li><li>Returns to reception</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAS -->
+<section id="personas" style="background:#fff">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>07</b>User personas</div>
+      <h2>Three visitors, three very different visits</h2>
+    </div>
+    <div class="ptabs reveal" role="tablist" aria-label="Personas" id="ptabs"></div>
+    <div class="pcard reveal" id="pcard" role="tabpanel"></div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="jr" id="journey" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>08</b>User journey map</div>
+      <h2>Rahul's visit, stage by stage</h2>
+      <p class="lede">Scenario: Rahul (persona 1) travels from NIFT Gandhinagar to Apollo Hospital, Ahmedabad, for an orthopaedic consultation. The map shows today's pain points and, from stage 6 onwards, how the visit changes with Apollo Care+.</p>
+    </div>
+    <div class="curve reveal">
+      <h3>Emotional journey</h3>
+      <div class="legend"><span>Today: before AR guidance</span><span style="color:var(--teal);font-weight:600">With Apollo Care+</span></div>
+      <div class="cs"><svg viewBox="0 0 1000 260" id="emosvg" role="img" aria-label="Emotional journey: Nervous before the appointment, hopeful while travelling, confused on arrival, frustrated at registration, stressed while navigating, then confident with AR guidance, relieved after consultation, comfortable at the pharmacy and satisfied at exit."></svg></div>
+    </div>
+    <div class="route reveal"><b>NIFT Gandhinagar</b><span class="dash"></span><span>≈ 32 km by cab</span><span class="dash"></span><b>Apollo Hospital, Ahmedabad</b></div>
+    <div class="steps" role="tablist" aria-label="Journey stages" id="steps"></div>
+    <div class="jpanel" id="jpanel" role="tabpanel"></div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="wrap">
+    <div class="sol-intro reveal">
+      <div>
+        <div class="eyebrow"><b>09</b>Design solution</div>
+        <h2>A unified digital healthcare experience</h2>
+      </div>
+      <div>
+        <p>To fix the fragmented journey, I designed Apollo Care+, a single platform that connects every stage of a hospital visit.</p>
+        <p>Appointments, navigation, medical records and accessibility stop being separate services. They become one ecosystem that lowers cognitive load, improves navigation and lets patients manage their own healthcare journey.</p>
+        <p>The aim is less uncertainty inside the hospital and more efficiency for patients and staff, through intelligent navigation, accessible interfaces and services that fit the moment.</p>
+      </div>
+    </div>
+    <div class="feat">
+      <div class="fc reveal" style="--c:var(--teal)"><div class="ic">🧭</div><h3>Intelligent indoor wayfinding</h3><p>AR-assisted indoor navigation with real-time route guidance to departments, consultation rooms, labs, pharmacies and emergency.</p></div>
+      <div class="fc reveal" style="--c:var(--sea)"><div class="ic">📅</div><h3>End-to-end appointments</h3><p>Discover doctors, compare specialities, book, reschedule, get reminders and see consultation details in one workflow.</p></div>
+      <div class="fc reveal" style="--c:var(--yellow);--bg:#fff5d6"><div class="ic">⏱</div><h3>Live queue tracking</h3><p>Real-time queue updates reduce waiting anxiety. Patients can watch progress before they reach the room.</p></div>
+      <div class="fc reveal" style="--c:var(--sea-l)"><div class="ic">📁</div><h3>Integrated health records</h3><p>Reports, prescriptions, lab results, consultation summaries and uploads kept in one secure record.</p></div>
+      <div class="fc reveal" style="--c:#d23f1d;--bg:#ffe8e1"><div class="ic">🚨</div><h3>Emergency assistance</h3><p>Find emergency services, contact hospital staff and navigate to critical care without delay.</p></div>
+      <div class="fc reveal" style="--c:var(--orange);--bg:#fdeee4"><div class="ic">👪</div><h3>Caregiver mode</h3><p>Linked family profiles let someone manage appointments, prescriptions and records for an elderly parent or a child.</p></div>
+      <div class="fc reveal" style="--c:var(--green);--bg:#e3f6e7"><div class="ic">♿</div><h3>Accessibility-first</h3><p>Voice guidance, simplified navigation, high-contrast interfaces and large touch targets, built in from the start rather than added on.</p></div>
+      <div class="fc reveal wide"><div class="ic" style="background:rgba(255,255,255,.1)">⠿</div><h3>Inclusive wayfinding for visually impaired visitors</h3><p>Extending accessibility beyond the phone: tactile, raised floor paths that work together with voice-guided navigation.</p><a href="#tactile">Go to the tactile system ↓</a></div>
+    </div>
+    <div class="princ reveal">
+      <div><b>01</b><h4>Clarity</h4><p>Reduce cognitive load through simple navigation and structured information.</p></div>
+      <div><b>02</b><h4>Accessibility</h4><p>Every patient, whatever their ability, can navigate hospital services confidently.</p></div>
+      <div><b>03</b><h4>Efficiency</h4><p>Less waiting, fewer repeated enquiries, fewer navigation errors.</p></div>
+      <div><b>04</b><h4>Integration</h4><p>Connect fragmented hospital services into one experience.</p></div>
+      <div><b>05</b><h4>Confidence</h4><p>Patients feel informed, supported and in control throughout.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- IA -->
+<section class="ia" id="ia">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>10</b>Information architecture</div>
+      <h2>Seven doors into the app</h2>
+      <p class="lede">Home, Find Care, Find Doctor, Appointment, Navigation, Health Records and Profile. Select a branch to see what sits behind it.</p>
+    </div>
+    <div class="iatree reveal">
+      <div class="iaroot"><span>HOME PAGE</span></div>
+      <div class="iastem"></div>
+      <div class="iatop" role="tablist" id="iatop"></div>
+      <div class="iabody" id="iabody" role="tabpanel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN SYSTEM -->
+<section id="system">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>11</b>Design system</div>
+      <h2>A calm, clinical kit built for clarity</h2>
+      <p class="lede">Typography, colour, shadows, buttons, alerts, navigation bars, loaders, avatars, progress bars, breadcrumbs, cards, tabs, page controls and pagination, all specified in Figma before the screens were built.</p>
+    </div>
+    <div class="ds-tabs reveal" role="tablist" id="dstabs">
+      <button role="tab" aria-selected="true" data-p="type">Typography</button>
+      <button role="tab" aria-selected="false" data-p="color">Colour</button>
+      <button role="tab" aria-selected="false" data-p="btn">Buttons</button>
+      <button role="tab" aria-selected="false" data-p="comp">Alerts &amp; components</button>
+    </div>
+    <div class="ds-panel reveal">
+      <div data-panel="type">
+        <table class="tt">
+          <thead><tr><th>Style</th><th>Sample</th><th>Weight</th><th>Size</th><th>Line</th></tr></thead>
+          <tbody id="ttbody"></tbody>
+        </table>
+      </div>
+      <div data-panel="color" hidden>
+        <div class="ramps" id="ramps"></div>
+        <p class="note">Click a swatch to copy its hex. The base colours come from the Figma file; the tint and shade steps here are generated for the web.</p>
+      </div>
+      <div data-panel="btn" hidden>
+        <div class="btngrid" id="btngrid"></div>
+        <p class="note">Five sizes × five states (default, hover, focus, press, disabled). The top row is live: hover, tab to and press the buttons.</p>
+      </div>
+      <div data-panel="comp" hidden>
+        <div class="dsrow">
+          <div class="mini"><h4>Alerts</h4>
+            <div class="alerts">
+              <div class="al" style="--c:var(--teal);--bg:#eef6f7"><span class="i">i</span><div><b>Default</b><span>Get immediate alerts and a notification badge.</span></div></div>
+              <div class="al" style="--c:var(--green);--bg:#eaf7ed"><span class="i">✓</span><div><b>Success</b><span>Get immediate alerts and a notification badge.</span></div></div>
+              <div class="al" style="--c:var(--sea);--bg:#ecf5f8"><span class="i">i</span><div><b>Info</b><span>Get immediate alerts and a notification badge.</span></div></div>
+              <div class="al" style="--c:#c99a00;--bg:#fdf7df"><span class="i">!</span><div><b>Warning</b><span>Get immediate alerts and a notification badge.</span></div></div>
+              <div class="al" style="--c:#d23f1d;--bg:#fdece7"><span class="i">✕</span><div><b>Error</b><span>Get immediate alerts and a notification badge.</span></div></div>
+            </div>
+          </div>
+          <div class="mini">
+            <h4>Bottom navbar</h4>
+            <div class="navbar-demo"><div class="on"><i>⌂</i>Home</div><div><i>🗓</i>Appts</div><div class="fab">✚</div><div><i>📄</i>Records</div><div><i>👤</i>Profile</div></div>
+            <h4 style="margin-top:26px">Progress bar</h4>
+            <div class="prog-demo"><div class="pbar" style="--p:20%"><i></i></div><div class="pbar" style="--p:60%"><i></i></div><div class="pbar" style="--p:100%"><i></i></div></div>
+            <h4 style="margin-top:26px">Breadcrumbs &amp; pagination</h4>
+            <div class="crumbs">Home › Find Doctor › <b>Dr. Profile</b></div>
+            <div class="pag" style="margin-top:12px"><span>‹</span><span class="on">1</span><span>2</span><span>3</span><span>›</span></div>
+          </div>
+        </div>
+        <div class="comps"><span>Typography</span><span>Colours</span><span>Shadows</span><span>Button</span><span>Alert</span><span>Navigation bars</span><span>Loader</span><span>Avatar</span><span>Progress bar</span><span>Breadcrumbs</span><span>Card</span><span>Tab</span><span>Page control</span><span>Pagination</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENS -->
+<section class="scrs" id="screens">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>12</b>Final screens</div>
+      <h2>Click through the app</h2>
+      <p class="lede">Pick a flow, then step through it with the arrows or by tapping the phone. Long screens scroll inside the phone.</p>
+    </div>
+    <div class="proto">
+      <div class="flows reveal" role="tablist" id="flows"></div>
+      <div class="pstage reveal">
+        <div class="phone"><div class="notch"></div><div class="scr" id="pscr" tabindex="0"><img id="pimg" src="img/sc-splash2.jpg" alt=""></div></div>
+        <div class="pctl"><button id="prev" aria-label="Previous screen">←</button><div class="dots" id="dots"></div><button id="next" aria-label="Next screen">→</button></div>
+        <p class="pcap" id="pcap"></p>
+      </div>
+    </div>
+    <div class="mocks reveal">
+      <img src="img/mock-1.jpg" alt="Home screen in a device mockup" loading="lazy" data-cap="Home">
+      <img src="img/mock-2.jpg" alt="Profile screen in a device mockup" loading="lazy" data-cap="Profile">
+      <img src="img/mock-3.jpg" alt="My Appointments screen in a device mockup" loading="lazy" data-cap="My Appointments">
+    </div>
+  </div>
+</section>
+
+<!-- SIGNAGE -->
+<section id="signage">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>13</b>Infographics &amp; signage</div>
+      <h2>Redesigning the signs on the walls too</h2>
+      <p class="lede">The app can't do everything. I redesigned the hospital's physical infographics to match the design system, so the screen and the wall speak one visual language.</p>
+    </div>
+    <div class="pairtabs reveal" role="tablist" id="pairtabs"></div>
+    <div class="pair reveal" id="pair" role="tabpanel">
+      <figure class="old"><span class="lbl">Current</span><div class="ph"><img id="pOld" alt=""></div><figcaption id="pOldC"></figcaption></figure>
+      <div class="arw" aria-hidden="true">→</div>
+      <figure class="new"><span class="lbl">My redesign</span><div class="ph" id="pNewWrap"></div><figcaption id="pNewC"></figcaption></figure>
+    </div>
+    <div class="nvhead reveal"><h3>The full set of new visuals</h3><p>Click any piece to view it larger.</p></div>
+    <div class="nvgrid reveal">
+      <figure class="g1" data-cap="Colour-zoned floor plan"><img src="img/new-map.jpg" alt="Colour-zoned floor plan with each neighbourhood in its own colour" loading="lazy"><figcaption>Zoned floor plan</figcaption></figure>
+      <figure class="g2" data-cap="Floor directory: You are in Neighbourhood D, first floor"><img src="img/new-directory.jpg" alt="Floor directory sign showing neighbourhood D, floor 1, and blocks with arrows" loading="lazy"><figcaption>Floor directory</figcaption></figure>
+      <figure class="g3" data-cap="Department directional sign"><img src="img/new-deptsign.jpg" alt="Vertical department sign with icons and direction arrows" loading="lazy"><figcaption>Department sign</figcaption></figure>
+      <figure class="g4" data-cap="Amenity signs: temple, cafeteria, restroom"><img src="img/new-directional.jpg" alt="Directional signs for temple, cafeteria and restroom" loading="lazy"><figcaption>Amenity signs</figcaption></figure>
+      <figure class="g5" data-cap="Emergency board with 112"><img src="img/new-emergency.jpg" alt="Apollo Hospitals emergency board with 112 call illustration" loading="lazy"><figcaption>Emergency board</figcaption></figure>
+      <figure class="g6" data-cap="Overhead corridor signs"><img src="img/new-overhead.jpg" alt="Overhead corridor signs listing departments with arrows" loading="lazy"><figcaption>Overhead corridor signs</figcaption></figure>
+      <figure class="g7" data-cap="Doctor name plate"><img src="img/new-nameplate.jpg" alt="Doctor name plate for Dr. Sneha Gupta, room 01" loading="lazy"><figcaption>Doctor name plate</figcaption></figure>
+      <figure class="g8" data-cap="Pharmacy fascia"><img src="img/new-pharmacy.jpg" alt="Apollo Pharmacy fascia sign" loading="lazy"><figcaption>Pharmacy fascia</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- TACTILE -->
+<section class="tac" id="tactile">
+  <div class="wrap">
+    <div class="tac-top">
+      <div class="reveal">
+        <div class="eyebrow"><b>14</b>Designing beyond the screen</div>
+        <h2>Wayfinding that people can see, feel and understand</h2>
+        <p class="lede" style="margin-bottom:20px">Navigating a large hospital is hard, and harder still for people with visual impairments. As part of Apollo Care+, I explored a tactile wayfinding system that makes hospital navigation easier, safer and more independent.</p>
+        <p>The system uses raised lines, colours and distinct tactile patterns on the floor to guide people between areas. Each pattern stands for a direction or destination, so the route can be read through touch, while colour gives extra cues to people with partial vision.</p>
+        <p>A straight raised line follows the main pathway. Different patterns mark areas such as reception, consultation rooms, emergency, the pharmacy or waiting areas.</p>
+      </div>
+      <div class="reveal">
+        <div class="goal"><small>Design goal</small><p>Make hospital navigation more intuitive, accessible and independent for everyone.</p></div>
+        <p style="margin-top:20px">Combining tactile feedback with visual communication creates a more accessible hospital, with less need to rely on staff or companions for directions.</p>
+      </div>
+    </div>
+    <div class="ux5 reveal">
+      <div><span class="ic">✋</span><h4>Touch</h4><p>Raised patterns help visually impaired users follow routes.</p></div>
+      <div><span class="ic">🎨</span><h4>Colour</h4><p>High-contrast colours help people with partial vision find pathways.</p></div>
+      <div><span class="ic">⠿</span><h4>Patterns</h4><p>Different textures communicate different routes or destinations.</p></div>
+      <div><span class="ic">🔁</span><h4>Consistency</h4><p>One simple visual and tactile language across the whole hospital.</p></div>
+      <div><span class="ic">🚶</span><h4>Independence</h4><p>People can find their way with less help from others.</p></div>
+    </div>
+
+
+    <div class="tacv reveal">
+      <div class="tacinfo">
+        <span class="tk">My 3D designs</span>
+        <h3>Tactile pattern library</h3>
+        <p id="tacdesc">A family of raised floor tiles: dots, bars, dense studs and offset blocks, each a different texture underfoot and under the cane. Shown as top views, 3D tiles and plan outlines.</p>
+        <div class="tacthumbs" role="tablist" aria-label="3D tactile designs" id="tacthumbs"></div>
+        <p class="tachint">Changes every few seconds. Hover to pause and tilt the image.</p>
+      </div>
+      <div class="tacstage" id="tacstage" data-cap=""><img id="tacimg" src="img/tac-patterns.jpg" alt="Library of yellow tactile floor tile patterns in top view, 3D and outline"></div>
+    </div>
+    <div class="floor reveal">
+      <div class="dests">
+        <h4>Choose a destination</h4>
+        <div id="dests" style="display:grid;gap:8px"></div>
+        <div class="mode" role="group" aria-label="View mode">
+          <button aria-pressed="true" data-m="see">See (colour)</button>
+          <button aria-pressed="false" data-m="touch">Feel (texture)</button>
+        </div>
+      </div>
+      <div class="plan" id="plan">
+        <svg viewBox="0 0 800 500" id="plansvg" role="img" aria-label="Floor plan with a tactile path from the entrance to the selected destination"></svg>
+        <div class="voice" aria-live="polite"><span class="wave"><i></i><i></i><i></i><i></i></span><span id="vtext"></span></div>
+      </div>
+    </div>
+    <p class="note">This interactive floor plan illustrates the concept. The layout and the pattern assigned to each destination are illustrative and are not taken from the hospital's real floor plan.</p>
+
+    <div class="bridge reveal">
+      <div class="c"><h4>Physical: tactile floor paths</h4><p>Raised, textured paths, inspired by the tactile paving used in public transport, lead to key departments.</p></div>
+      <div class="plus">+</div>
+      <div class="c"><h4>Digital: voice-guided navigation</h4><p>The app's voice guidance confirms each turn and destination, so the two systems back each other up.</p></div>
+    </div>
+
+    <div class="refs reveal">
+      <figure data-cap="Precedent: tactile paving with QR wayfinding"><img src="img/ref-qr.jpg" alt="Illustration of a person with a white cane on tactile paving with a QR marker" loading="lazy"><figcaption>Tactile paving + QR</figcaption></figure>
+      <figure data-cap="Precedent: colour-coded wayfinding zones"><img src="img/ref-isometric.jpg" alt="Isometric illustration of colour-coded wayfinding zones" loading="lazy"><figcaption>Colour-coded zones</figcaption></figure>
+      <figure data-cap="Precedent: tactile paving on a footpath"><img src="img/ref-paving.jpg" alt="Photo of yellow tactile paving on a footpath" loading="lazy"><figcaption>Tactile paving</figcaption></figure>
+      <figure data-cap="Precedent: coloured floor lines in a hospital corridor"><img src="img/ref-floorlines.jpg" alt="Photo of coloured guide lines on a hospital corridor floor" loading="lazy"><figcaption>Floor guide lines</figcaption></figure>
+      <figure data-cap="Precedent: colour bands on floor and walls"><img src="img/ref-colourbands.jpg" alt="Render of a corridor with colour bands on floor and walls" loading="lazy"><figcaption>Colour bands</figcaption></figure>
+    </div>
+    <p class="note">Precedents studied during research. These five are reference images by others, not my designs.</p>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow"><b>15</b>Expected impact</div>
+      <h2>From a stressful process to a connected one</h2>
+      <p class="lede">By joining digital services with physical wayfinding, the platform is expected to:</p>
+      <span class="badge">Projected, not measured</span>
+    </div>
+    <div class="impact">
+      <div class="imp reveal"><span class="n">1</span><p>Reduce patient confusion in complex hospital environments.</p></div>
+      <div class="imp reveal"><span class="n">2</span><p>Decrease dependency on reception and security staff for directions.</p></div>
+      <div class="imp reveal"><span class="n">3</span><p>Improve appointment management and operational efficiency.</p></div>
+      <div class="imp reveal"><span class="n">4</span><p>Make hospitals more accessible for elderly, visually impaired and first-time visitors.</p></div>
+      <div class="imp reveal"><span class="n">5</span><p>Encourage adoption of digital healthcare services through a seamless experience.</p></div>
+      <div class="imp reveal"><span class="n">6</span><p>Create a scalable framework that can be used across multi-specialty hospitals.</p></div>
+    </div>
+    <p class="note">These outcomes are the design's intended effects. They have not been measured with real patients.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Thank you.</h2>
+    <dl class="cr">
+      <div><dt>Designer</dt><dd>Sahil Pawar (solo project)</dd></div>
+      <div><dt>Role</dt><dd>UX research, UX/UI design, accessibility research</dd></div>
+      <div><dt>Programme</dt><dd>M.Des, NIFT Gandhinagar</dd></div>
+      <div><dt>Duration</dt><dd>12 weeks</dd></div>
+    </dl>
+    <p class="disc">Apollo Care+ is a student design concept. It is not affiliated with, endorsed by or built for Apollo Hospitals, and the Apollo name and logo belong to their owner. Doctor names and profile photos in the screens are placeholders. Wayfinding reference images belong to their respective creators.</p>
+    <a href="#top" class="top">↑ Back to top</a>
+  </div>
+</footer>
+
+<div class="copied" id="copied">Copied</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><button aria-label="Close">×</button><div><img alt=""><p></p></div></div>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* hero */
+const hero=$('.hero');requestAnimationFrame(()=>setTimeout(()=>hero.classList.add('ready'),60));
+const hbg=$('#hbgimg');if(!RM)addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight*1.2)hbg.style.translate=`0 ${y*.25}px`},{passive:true});
+
+/* reveal + progress + nav */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+const nav=$('#nav'),prog=$('#prog'),links=$$('.nav a.l');
+const secs=links.map(a=>$(a.getAttribute('href')));
+addEventListener('scroll',()=>{
+  const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  nav.classList.toggle('solid',scrollY>innerHeight*.7);
+  let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i});
+  links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+},{passive:true});
+
+/* problem toggle */
+const stage=$('#stage'),chips=$$('.chip',stage);
+const setVars=()=>{const W0=stage.clientWidth,nar=W0<520,sc=nar?.8:1,cx=v=>nar?Math.sign(v)*Math.min(Math.abs(v),W0/2-62):v;chips.forEach(c=>{const f=c.dataset.f.split(','),u=c.dataset.u.split(',');c.style.setProperty('--fx',cx(f[0]*sc)+'px');c.style.setProperty('--fy',f[1]*sc+'px');c.style.setProperty('--fr',f[2]+'deg');c.style.setProperty('--ux',cx(u[0]*sc)+'px');c.style.setProperty('--uy',u[1]*sc+'px')});
+  const sp=$('#spokes');const W=stage.clientWidth,H=stage.clientHeight;sp.parentNode.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  sp.innerHTML=chips.map(c=>{const u=c.dataset.u.split(',');return `<line x1="${W/2}" y1="${H/2}" x2="${W/2+cx(u[0]*sc)}" y2="${H/2+u[1]*sc}"/>`}).join('')};
+setVars();addEventListener('resize',setVars);
+$$('.toggle button').forEach(b=>b.onclick=()=>{$$('.toggle button').forEach(x=>x.setAttribute('aria-pressed',x===b));stage.classList.toggle('unified',b.dataset.v==='uni')});
+let autoT=setTimeout(function auto(){},0);
+new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting&&!RM){setTimeout(()=>{if(!stage.dataset.touched){$('.toggle [data-v=uni]').click()}},1800);o.disconnect()}})},{threshold:.5}).observe(stage);
+$$('.toggle button').forEach(b=>b.addEventListener('pointerdown',()=>stage.dataset.touched=1));
+
+/* hours */
+new IntersectionObserver((es,o)=>{es.forEach(e=>{if(!e.isIntersecting)return;$$('.fill',e.target).forEach(f=>f.style.width=(f.dataset.w/130*100)+'%');
+  const t=$('.total',e.target),n=+t.dataset.count;if(RM){t.textContent=n}else{let s=null;const st=ts=>{s=s||ts;const p=Math.min((ts-s)/1400,1);t.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)}o.disconnect()})},{threshold:.35}).observe($('#hours'));
+
+/* personas */
+const P=[
+ {n:'Rahul Sharma',img:'av-rahul',age:29,job:'Software Engineer',loc:'Gandhinagar',tc:5,tag:'First-time visitor',
+  about:'Rahul is visiting Apollo Hospital for the first time after a referral from his local physician. He is comfortable with technology but has never been to a large multi-specialty hospital.',
+  g:['Reach the correct department quickly','Avoid missing his appointment','Complete the visit efficiently','Access reports digitally'],
+  f:['Complex hospital layouts','Multiple buildings','Long queues','Asking several staff members for directions'],
+  ne:['Indoor navigation','Live queue','Appointment reminders','Digital reports']},
+ {n:'Meena Patel',img:'av-meena',age:64,job:'Retired Teacher',loc:'Ahmedabad',tc:2,tag:'Frequent, low-tech',
+  about:'Meena often visits hospitals for diabetes and cardiac check-ups. She finds smartphone apps difficult and prefers simple interfaces with voice guidance.',
+  g:['Reach departments independently','Understand medical information','Avoid getting lost','Feel safe while navigating'],
+  f:['Small text','Complex interfaces','Reading maps','Remembering room numbers'],
+  ne:['Voice navigation','Large typography','Accessibility mode','Wheelchair-friendly routes']},
+ {n:'Priya Shah',img:'av-priya',age:34,job:'Marketing Manager',loc:'Ahmedabad',tc:4,tag:'Caregiver',
+  about:'Priya is accompanying her father through cancer treatment. She manages appointments, prescriptions, reports and payments while coordinating with several doctors.',
+  g:['Manage appointments','Store reports','Track consultations','Receive reminders','Coordinate care'],
+  f:['Managing paperwork','Multiple counters','Different hospital systems','Losing reports'],
+  ne:['Family profiles','Caregiver dashboard','Health records','Notifications','Shared medical history']}];
+const pt=$('#ptabs'),pc=$('#pcard');
+pt.innerHTML=P.map((p,i)=>`<button class="ptab" role="tab" aria-selected="${i==0}" data-i="${i}"><img src="img/${p.img}.jpg" alt=""><span><b>${p.n}</b><small>${p.tag}</small></span></button>`).join('');
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+function showP(i){const p=P[i];$$('.ptab',pt).forEach((b,j)=>b.setAttribute('aria-selected',i==j));
+ pc.innerHTML=`<div class="side fadeswap"><img src="img/${p.img}.jpg" alt="Memoji-style avatar for ${p.n}"><h3>${p.n}</h3><dl><div><dt>Age</dt><dd>${p.age}</dd></div><div><dt>Occupation</dt><dd>${p.job}</dd></div><div><dt>Location</dt><dd>${p.loc}</dd></div></dl><div class="tc">Technology comfort · ${p.tc}/5<div class="bars">${[1,2,3,4,5].map(k=>`<i class="${k<=p.tc?'on':''}"></i>`).join('')}</div></div></div>
+ <div class="main fadeswap"><p class="about">${p.about}</p><div class="gfn"><div class="g"><h4>Goals</h4><ul>${li(p.g)}</ul></div><div class="f"><h4>Frustrations</h4><ul>${li(p.f)}</ul></div><div class="n"><h4>Needs</h4><ul>${li(p.ne)}</ul></div></div></div>`}
+pt.onclick=e=>{const b=e.target.closest('.ptab');if(b)showP(+b.dataset.i)};
+pt.onkeydown=e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;const bs=$$('.ptab',pt),i=bs.indexOf(document.activeElement);const n=(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;bs[n].focus();showP(n)};
+showP(0);
+
+/* emotion curve */
+const EM=[['Before appointment','Nervous','😟',35],['Travel','Hopeful','🙂',60],['Arrival','Confused','😣',25],['Registration','Frustrated','😕',15],['Navigation','Stressed','😟',10],['AR guidance','Confident','😀',78],['Consultation','Relieved','😌',82],['Pharmacy','Comfortable','🙂',86],['Exit','Satisfied','😊',95]];
+(function(){const s=$('#emosvg'),x0=60,x1=950,yT=40,yB=200,xs=EM.map((_,i)=>x0+i*(x1-x0)/(EM.length-1)),ys=EM.map(e=>yB-(e[3]/100)*(yB-yT));
+ let d=`M${xs[0]},${ys[0]}`;for(let i=1;i<xs.length;i++){const cx=(xs[i-1]+xs[i])/2;d+=` C${cx},${ys[i-1]} ${cx},${ys[i]} ${xs[i]},${ys[i]}`}
+ const split=(xs[4]+xs[5])/2;
+ s.innerHTML=`<defs><clipPath id="cA"><rect x="0" y="0" width="${split}" height="260"/></clipPath><clipPath id="cB"><rect x="${split}" y="0" width="1000" height="260"/></clipPath></defs>
+ <line x1="${x0}" x2="${x1}" y1="${(yT+yB)/2}" y2="${(yT+yB)/2}" stroke="#d8d1ca" stroke-dasharray="4 6"/>
+ <rect x="${split}" y="20" width="${x1-split+20}" height="200" rx="14" fill="rgba(22,105,122,.06)"/>
+ <text x="${split+12}" y="38" style="font:600 11px Inter;fill:#16697a;letter-spacing:.1em">WITH APOLLO CARE+</text>
+ <path d="${d}" fill="none" stroke="#ec8046" stroke-width="4" clip-path="url(#cA)" id="cpA"/>
+ <path d="${d}" fill="none" stroke="#16697a" stroke-width="4" clip-path="url(#cB)" id="cpB"/>
+ ${EM.map((e,i)=>`<g><circle class="pt" cx="${xs[i]}" cy="${ys[i]}" r="7" fill="#fff" stroke="${i<5?'#ec8046':'#16697a'}" stroke-width="3"/><text class="emo" x="${xs[i]}" y="${ys[i]-16}" text-anchor="middle">${e[2]}</text><text class="lbl" x="${xs[i]}" y="232" text-anchor="middle">${e[0]}</text><text class="lbl" x="${xs[i]}" y="249" text-anchor="middle" style="font-weight:600;fill:${i<5?'#c0582a':'#16697a'}">${e[1]}</text><title>${e[0]}: ${e[1]}</title></g>`).join('')}`;
+ if(!RM){const pa=$('#cpA'),pb=$('#cpB'),L=pa.getTotalLength();[pa,pb].forEach(p=>{p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.style.transition='stroke-dashoffset 2.4s ease'});
+  new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){pa.style.strokeDashoffset=0;pb.style.strokeDashoffset=0;o.disconnect()}})},{threshold:.4}).observe(s)}
+})();
+
+/* journey stages */
+const J=[
+ {t:'Before leaving college',task:['Receives appointment confirmation','Checks appointment time','Opens Apollo Care+','Reviews preparation instructions'],q:'I hope I don\'t forget any documents.',e:'🙂 Slightly nervous',p:['Unsure what to carry','Doesn\'t know hospital layout'],o:['Checklist','Digital documents','Hospital overview']},
+ {t:'Planning the journey',task:['Opens Google Maps','Checks traffic','Books Uber/Ola','Shares trip with family'],q:'I should leave early.',p:['Traffic uncertainty','Parking uncertainty'],o:['Travel estimation','Parking availability','Hospital arrival guidance']},
+ {t:'Travelling',task:['Travels to the hospital','Receives appointment reminder','Gets a notification'],q:'Reach 20 minutes early.',e:'🙂 Neutral',p:[],o:['Traffic updates','Parking guidance','Hospital entrance information']},
+ {t:'Arrival',task:['Finds parking','Looks for the entrance','Searches for OPD','Looks for reception'],q:'Which building should I enter?',p:['Large campus','Multiple buildings','Crowded entrance'],o:['QR navigation','Building recognition','Entrance detection']},
+ {t:'Registration',task:['Scans appointment QR','Checks in','Gets a digital token'],q:'Do I still need to stand in line?',p:['Waiting','Multiple counters'],o:['Digital check-in','Self-service','Queue management']},
+ {t:'Finding Orthopaedics',app:1,task:['Chooses Orthopaedics','Starts AR navigation','Phone detects indoor location','AR arrow appears','Voice guidance begins','Walks confidently'],q:'This is much easier.',e:'😀 Confident',p:[],o:['Live navigation','Accessible routes','Elevator guidance']},
+ {t:'Waiting',app:1,task:['Checks queue: “2 patients remaining”','Visits the cafeteria','Returns on notification'],q:'Please proceed to Room 308.',p:['Waiting anxiety','Unknown delays'],o:['Live queue','Estimated waiting time','Push notifications']},
+ {t:'Consultation',app:1,task:['Doctor consultation','Prescription generated','Lab tests ordered'],p:[],o:['Digital notes','Voice recording','Prescription sync']},
+ {t:'Laboratory',app:1,task:['Navigates to the lab on an AR route','Blood test','Receives digital receipt'],p:[],o:['Route guidance','Queue tracking']},
+ {t:'Pharmacy',app:1,task:['Prescription appears automatically','Checks medicine availability','Walks to the pharmacy','Pays digitally'],p:[],o:['Medicine availability','Digital billing','Pickup-counter navigation']},
+ {t:'Exit',app:1,task:['Receives visit summary','Digital prescription','Lab reports','Follow-up reminder','Rates the experience'],e:'😊 Relieved, satisfied',p:[],o:['Digital health record','Next appointment','Insurance claims']}];
+const st=$('#steps'),jp=$('#jpanel');
+st.innerHTML=J.map((j,i)=>`<button role="tab" aria-selected="${i==0}" class="${j.app?'app':''}" data-i="${i}"><b>STAGE ${i+1}</b>${j.t}</button>`).join('');
+function showJ(i){const j=J[i];$$('button',st).forEach((b,k)=>b.setAttribute('aria-selected',k==i));
+ jp.innerHTML=`<div class="fadeswap"><h4>Task</h4><ol>${li(j.task)}</ol></div>
+ <div class="fadeswap"><h4>Feeling &amp; pain points</h4>${j.q?`<p class="q">“${j.q}”</p>`:''}${j.e?`<span class="emoT">${j.e}</span>`:''}<div class="pp">${j.p.length?j.p.map(x=>`<span>${x}</span>`).join(''):(j.q||j.e?'':'<p class="none">No pain points mapped at this stage.</p>')}</div></div>
+ <div class="opp fadeswap"><h4>${j.app?'Apollo Care+ provides':'Opportunity'}</h4><ul>${li(j.o)}</ul></div>`}
+st.onclick=e=>{const b=e.target.closest('button');if(b)showJ(+b.dataset.i)};
+st.onkeydown=e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;const bs=$$('button',st),i=bs.indexOf(document.activeElement);const n=Math.max(0,Math.min(bs.length-1,i+(e.key==='ArrowRight'?1:-1)));bs[n].focus();showJ(n)};
+showJ(0);
+
+/* IA */
+const IA=[
+ {n:'Home',s:'Dashboard',d:'Quick access to the most common tasks and what\'s coming up.',g:[['Top',['Search','Quick actions','Notifications']],['Quick actions',['Book appointment','Find doctor','View report','In-hospital navigation','Video consult','Contact support']],['Feeds',['Upcoming appointment','Recent records','Health reminders']]]},
+ {n:'Find Care',s:'Services',d:'Search the hospital by speciality, symptom, doctor, hospital or service.',g:[['Search',['Search input','Browse by speciality','Symptom','Doctor name','Hospital','Service']],['Results',['Filter: location, fee, availability, consultation mode, experience','Sort: relevance, earliest available, price, rating']],['Detail pages',['Doctor profile','Department page','Service page']]]},
+ {n:'Find Doctor',s:'Find & consult',d:'Discover and compare doctors, then book a consultation slot.',g:[['Browse',['Search doctors','Browse by speciality','Browse by hospital','Browse by city / area','Browse by symptoms']],['Filters',['Speciality','Experience','Hospital','Consultation mode','Fee range','Gender','Language','Availability']],['Doctor profile',['About doctor','Speciality & experience','Hospital / clinic','Reviews','Available slots','Book consultation','Confirmation page']]]},
+ {n:'Appointment',s:'Manage visits',d:'Everything about upcoming and past visits, plus the booking flow.',g:[['Upcoming',['Appointment details','Doctor details','Hospital details','Time / slot details','Preparation notes','Payment details','Reschedule','Cancel']],['Past',['Visit summary','Prescription','Rebook']],['Booking flow',['Select doctor','Select date','Select slot','Add patient','Review booking','Pay / confirm','Success state'],1]]},
+ {n:'Navigation',s:'& accessibility',d:'Indoor wayfinding and the accessibility layer.',g:[['Wayfinding',['Select hospital','Choose destination','AR navigation']],['Accessibility',['Auditory assistant','Accessibility settings','Emergency help']]]},
+ {n:'Health Records',s:'Documents',d:'One place for every report, scan and prescription.',g:[['All records',['Prescriptions','Lab reports','Images / scan reports','Consultation summaries','Upload documents']],['Record details',['Preview','Download','Share','Save']]]},
+ {n:'Profile',s:'Account',d:'Account, family and preferences, including caregiver mode.',g:[['Account',['My account','Family profiles','Insurance','Payments','Saved items']],['Settings',['Notification preferences','App settings']],['Help',['Help centre','Chat / call support']]]}];
+const it=$('#iatop'),ib=$('#iabody');
+it.innerHTML=IA.map((a,i)=>`<button role="tab" aria-selected="${i==0}" data-i="${i}">${a.n}<small>${a.s}</small></button>`).join('');
+function showIA(i){const a=IA[i];$$('button',it).forEach((b,k)=>b.setAttribute('aria-selected',k==i));
+ ib.innerHTML=`<div class="fadeswap"><h3>${a.n}</h3><p class="d">${a.d}</p><div class="iagroups">${a.g.map(g=>g[2]?`<div class="iag flow"><h4>${g[0]}</h4><ol>${li(g[1])}</ol></div>`:`<div class="iag"><h4>${g[0]}</h4><ul>${li(g[1])}</ul></div>`).join('')}</div></div>`}
+it.onclick=e=>{const b=e.target.closest('button');if(b)showIA(+b.dataset.i)};
+it.onkeydown=e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;const bs=$$('button',it),i=bs.indexOf(document.activeElement);const n=(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;bs[n].focus();showIA(n)};
+showIA(0);
+
+/* design system */
+$('#dstabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#dstabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$$('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==b.dataset.p)};
+const TT=[['H1 · Roboto','Roboto',600,48,58],['H2 · Roboto','Roboto',600,40,48],['H3 · Roboto','Roboto',600,32,38],['H4 · Roboto','Roboto',600,28,34],['H5 · Roboto','Roboto',600,24,28],['S1 · Inter','Inter',600,18,28],['S2 · Inter','Inter',600,16,24],['B1 · Montserrat','Montserrat',400,16,24],['B2 · Montserrat','Montserrat',500,16,24],['B3 · Montserrat','Montserrat',400,14,20],['B4 · Montserrat','Montserrat',500,14,20],['C1 · Caption','Montserrat',400,12,16],['C2 · Caption','Montserrat',500,12,16],['C3 · Caption','Montserrat',500,10,14]];
+$('#ttbody').innerHTML=TT.map(t=>`<tr><td>${t[0]}</td><td class="sample" style="font-family:${t[1]};font-weight:${t[2]};font-size:min(${t[3]}px,${t[3]/16}vw + 7px);line-height:${t[4]}px">Find your doctor</td><td>${t[2]==600?'Semi Bold':t[2]==500?'Medium':'Regular'}</td><td>${t[3]}</td><td>${t[4]}</td></tr>`).join('');
+const hex2=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),toH=a=>'#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const R=[['Primary','#16697a'],['Sea Blue','#489fb5'],['Light Sea Blue','#82c0cc'],['Yellow / Warning','#efcb3f'],['Accent orange','#ec8046'],['Ink','#131927']];
+$('#ramps').innerHTML=R.map(([n,h])=>{const c=hex2(h);const steps=[900,800,700,600,500,400,300,200,100,50];const cols=steps.map((s,i)=>{const t=(i-4)/5;return toH(t<0?mix(c,[0,0,0],-t*.9):mix(c,[255,255,255],t*.92))});
+ return `<div class="ramp"><h4>${n}<code>${h} · 500</code></h4><div class="sw">${cols.map((x,i)=>{const lum=hex2(x).reduce((a,v,k)=>a+v*[.299,.587,.114][k],0);return `<button style="background:${x};color:${lum>150?'#2a2c2c':'#fff'}" data-hex="${x}" aria-label="${n} ${steps[i]} ${x}">${steps[i]}</button>`}).join('')}</div></div>`}).join('');
+const cp=$('#copied');$('#ramps').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{navigator.clipboard.writeText(b.dataset.hex)}catch(_){};cp.textContent='Copied '+b.dataset.hex;if(document.documentElement.classList.contains('embedded')){const P=window.parent,ft=window.frameElement.getBoundingClientRect().top;cp.style.top=(Math.max(0,-ft)+P.innerHeight-70)+'px'}cp.classList.add('on');setTimeout(()=>cp.classList.remove('on'),1400)};
+const sizes=['giant','large','medium','small','tiny'],states=[['Default',''],['Hover','hov'],['Focus','foc'],['Press','prs'],['Disabled','dis']];
+$('#btngrid').innerHTML=`<span></span>${sizes.map(s=>`<span class="h">${s}</span>`).join('')}`+states.map(([n,c])=>`<span class="h">${n}</span>${sizes.map(s=>`<button class="dsb ${s} ${c}" ${c==='dis'?'disabled':''} ${c&&c!=='dis'?'tabindex="-1" aria-hidden="true"':''}>Button</button>`).join('')}`).join('');
+
+/* screens prototype */
+const F=[
+ {n:'Onboarding',ic:'👋',d:'Splash, sign in, sign up, verification, password reset',s:[['sc-splash1','Splash'],['sc-splash2','Splash: brand'],['sc-signin2','Sign in: entry'],['sc-signin','Sign in'],['sc-signup','Sign up'],['sc-verify2','Sign-up verification code'],['sc-forgot','Forgot password'],['sc-verify','Reset verification code'],['sc-newpass1','New password: empty'],['sc-newpass2','New password: filled']]},
+ {n:'Home',ic:'⌂',d:'Quick actions, upcoming visit, nearby doctors',s:[['sc-home','Home dashboard']]},
+ {n:'AR navigation',ic:'🧭',d:'Search a department, get a route, follow the AR arrow',s:[['sc-ar1','Indoor map: where do you want to go?'],['sc-ar2','Choose destination: Gynecology'],['sc-ar3','Route preview from “You’re here”'],['sc-ar4','AR guidance: walk straight 100 m, then right'],['sc-ar5','Arrived: you have reached your destination']]},
+ {n:'Find a doctor',ic:'🔍',d:'Search, filter and view a profile',s:[['sc-find','Find a doctor'],['sc-doctor','Doctor profile']]},
+ {n:'Book appointment',ic:'📅',d:'Four-step booking flow',s:[['sc-book1','Step 1: date, time and mode'],['sc-book2','Step 2: patient details'],['sc-book3','Step 3: booking summary and payment'],['sc-book4','Confirmed, with token number']]},
+ {n:'My appointments',ic:'🗓',d:'Upcoming and past visits',s:[['sc-myappt','My appointments']]},
+ {n:'Health records',ic:'📁',d:'Lab reports, prescriptions and summaries',s:[['sc-rec1','Health records: lab & imaging'],['sc-rec2','Health records: all']]},
+ {n:'Profile',ic:'👤',d:'Account, family members, coverage and support',s:[['sc-profile','Profile']]}];
+let fi=0,si=0;const fl=$('#flows'),img=$('#pimg'),scr=$('#pscr'),dots=$('#dots'),cap=$('#pcap'),pv=$('#prev'),nx=$('#next');
+fl.innerHTML=F.map((f,i)=>`<button class="flow" role="tab" aria-selected="${i==0}" data-i="${i}"><span class="ic">${f.ic}</span><span><b>${f.n}</b><small>${f.d}</small></span><span class="cnt">${f.s.length} screen${f.s.length>1?'s':''}</span></button>`).join('');
+function render(){const f=F[fi],s=f.s[si];img.style.opacity=0;setTimeout(()=>{img.src='img/'+s[0]+'.jpg';img.alt=f.n+': '+s[1];scr.scrollTop=0;img.style.opacity=1},RM?0:160);
+ dots.innerHTML=f.s.map((_,i)=>`<i class="${i==si?'on':''}"></i>`).join('');cap.innerHTML=`${s[1]}<small>${f.n} · ${si+1} of ${f.s.length}</small>`;pv.disabled=si==0&&fi==0;nx.disabled=si==f.s.length-1&&fi==F.length-1;
+ $$('.flow',fl).forEach((b,k)=>b.setAttribute('aria-selected',k==fi))}
+function go(d){const f=F[fi];si+=d;if(si>=f.s.length){if(fi<F.length-1){fi++;si=0}else si=f.s.length-1}if(si<0){if(fi>0){fi--;si=F[fi].s.length-1}else si=0}render()}
+fl.onclick=e=>{const b=e.target.closest('.flow');if(b){fi=+b.dataset.i;si=0;render()}};
+pv.onclick=()=>go(-1);nx.onclick=()=>go(1);img.onclick=()=>go(1);
+scr.onkeydown=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};
+F.flatMap(f=>f.s).forEach(s=>{const i=new Image();i.src='img/'+s[0]+'.jpg'});
+render();
+
+/* signage */
+const PR=[
+ {n:'Floor plan',o:['cur-floorplan','Fire-exit floor plan: dense line drawing with no colour zones and no clear “you are here”.'],nw:[['new-map','Colour-zoned floor plan']],c:'Each neighbourhood gets its own colour, so the plan can be read at a glance and matched to the signs in that zone.'},
+ {n:'Floor directory',o:['cur-directory','Text-heavy directory with long lists in small type.'],nw:[['new-directory','Floor directory']],c:'“You are in Neighbourhood D · First floor” comes first, then each block with an arrow pointing the way.'},
+ {n:'Directions',o:['cur-directions','Mixed sign styles pointing to receptions, day care, OPD waiting and exits.'],nw:[['new-deptsign','Department sign'],['new-overhead','Overhead corridor signs']],c:'One department sign family with icons and arrows, plus overhead corridor signs, in the app\'s teal and orange.'},
+ {n:'Amenities',o:['cur-exit','Exit and restroom pictograms in separate styles.'],nw:[['new-directional','Amenity signs']],c:'Temple, cafeteria and restroom signs share one shape, one icon style and one arrow system.'},
+ {n:'Pharmacy',o:['cur-pharmacy','Existing pharmacy fascia.'],nw:[['new-pharmacy','Pharmacy fascia']],c:'The pharmacy fascia, redrawn in the new type and colour system.'},
+ {n:'Emergency',o:['cur-banner','Emergency ambulance banner.'],nw:[['new-emergency','Emergency board']],c:'The emergency board leads with the 112 number and a clear call action.'}];
+const ptb=$('#pairtabs'),pOld=$('#pOld'),pOC=$('#pOldC'),pNW=$('#pNewWrap'),pNC=$('#pNewC'),pairEl=$('#pair');
+ptb.innerHTML=PR.map((x,i)=>`<button role="tab" aria-selected="${i==0}" data-i="${i}">${x.n}</button>`).join('');
+function showPair(i){const x=PR[i];$$('button',ptb).forEach((b,k)=>b.setAttribute('aria-selected',k==i));
+ pOld.src='img/'+x.o[0]+'.jpg';pOld.alt='Current '+x.n.toLowerCase()+' photographed on site';pOC.textContent=x.o[1];
+ pNW.innerHTML=x.nw.map(n=>`<img src="img/${n[0]}.jpg" alt="Redesigned ${n[1].toLowerCase()}" class="${x.nw.length>1?'half':''}">`).join('');pNC.textContent=x.c;
+ $$('figure',pairEl).forEach(f=>{f.classList.remove('swap');void f.offsetWidth;f.classList.add('swap')})}
+ptb.onclick=e=>{const b=e.target.closest('button');if(b)showPair(+b.dataset.i)};
+ptb.onkeydown=e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;const bs=$$('button',ptb),i=bs.indexOf(document.activeElement);const n=(i+(e.key==='ArrowRight'?1:-1)+bs.length)%bs.length;bs[n].focus();showPair(n)};
+showPair(0);
+
+/* tactile floor */
+const D=[
+ {k:'reception',n:'Reception',c:'#489fb5',pat:'dots',desc:'Dotted field',path:'M90,440 L90,330 L200,330',dot:[200,330],v:'Reception is directly ahead. The dotted field marks the counter.'},
+ {k:'consult',n:'Consultation rooms',c:'#82c0cc',pat:'chev',desc:'Chevrons',path:'M90,440 L90,250 L400,250 L400,140',dot:[400,140],v:'Turn right along the main line, then left. Chevrons lead to rooms 301 to 310.'},
+ {k:'emergency',n:'Emergency',c:'#e5533b',pat:'grid',desc:'Square grid',path:'M90,440 L90,250 L640,250 L640,400',dot:[640,400],v:'Follow the main line to the end, then turn right. The grid texture means emergency.'},
+ {k:'pharmacy',n:'Pharmacy',c:'#43b75d',pat:'wave',desc:'Waves',path:'M90,440 L90,250 L560,250 L560,120',dot:[560,120],v:'Continue on the main line and turn left at the wave pattern for the pharmacy.'},
+ {k:'waiting',n:'Waiting area',c:'#ec8046',pat:'diag',desc:'Diagonal ribs',path:'M90,440 L90,250 L260,250 L260,410',dot:[260,410],v:'Turn right, then take the diagonal ribs on your right to the waiting area.'}];
+const ps=$('#plansvg');
+const patDef=(id,t,c,bg)=>{const s={dots:`<circle cx="5" cy="5" r="2.6" fill="${c}"/>`,chev:`<path d="M1,8 L5,3 L9,8" stroke="${c}" stroke-width="2" fill="none"/>`,grid:`<rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="${c}" stroke-width="1.8"/>`,wave:`<path d="M0,5 Q2.5,1 5,5 T10,5" stroke="${c}" stroke-width="2" fill="none"/>`,diag:`<path d="M0,10 L10,0" stroke="${c}" stroke-width="2.4"/>`,line:`<rect x="0" y="0" width="10" height="3" fill="${c}"/><rect x="0" y="6" width="10" height="3" fill="${c}"/>`}[t];
+ return `<pattern id="${id}" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="${bg}"/>${s}</pattern>`};
+ps.innerHTML=`<defs>${D.map(d=>patDef('p-'+d.k,d.pat,'#6b6259','#f6f2ec')).join('')}${patDef('p-main','line','#6b6259','#f6f2ec')}</defs>
+<rect class="room" x="20" y="20" width="250" height="170" rx="10"/><text class="rl" x="145" y="110">OPD · Ortho</text>
+<rect class="room" x="300" y="20" width="200" height="170" rx="10"/><text class="rl" x="400" y="110">Consultation 301–310</text>
+<rect class="room" x="530" y="20" width="250" height="170" rx="10"/><text class="rl" x="655" y="110">Pharmacy</text>
+<rect class="room" x="120" y="290" width="110" height="80" rx="10"/><text class="rl" x="175" y="335">Reception</text>
+<rect class="room" x="290" y="300" width="260" height="180" rx="10"/><text class="rl" x="420" y="395">Waiting / Lab</text>
+<rect class="room" x="580" y="300" width="200" height="180" rx="10"/><text class="rl" x="680" y="355">Emergency</text>
+<text class="rl" x="90" y="488">ENTRANCE</text>
+<path class="path main" id="mainp" d="M90,470 L90,250 L700,250"/>
+<path class="path" id="destp" d=""/>
+<circle id="you" r="10" fill="#fff" stroke="#131927" stroke-width="3" cx="90" cy="460"/>
+<circle id="dst" r="14" fill="none" stroke-width="3"/>`;
+const dl=$('#dests');
+dl.innerHTML=D.map((d,i)=>`<button class="dest" aria-pressed="${i==1}" data-i="${i}" style="--dc:${d.c}"><svg width="34" height="34" aria-hidden="true"><defs>${patDef('m-'+d.k,d.pat,'#fff',d.c)}</defs><rect width="34" height="34" fill="url(#m-${d.k})"/></svg><span><b>${d.n}</b><small>${d.desc}</small></span></button>`).join('');
+let di=1,mode='see';const plan=$('#plan'),dp=$('#destp'),mp=$('#mainp'),dst=$('#dst'),you=$('#you'),vt=$('#vtext');
+function drawT(){const d=D[di];$$('.dest',dl).forEach((b,k)=>b.setAttribute('aria-pressed',k==di));
+ dp.setAttribute('d',d.path);dp.style.stroke=mode==='see'?d.c:`url(#p-${d.k})`;mp.style.stroke=mode==='see'?'var(--yellow)':'url(#p-main)';
+ dp.style.strokeWidth=mode==='see'?12:22;mp.style.strokeWidth=mode==='see'?12:22;
+ dst.setAttribute('cx',d.dot[0]);dst.setAttribute('cy',d.dot[1]);dst.setAttribute('stroke',mode==='see'?d.c:'#6b6259');
+ plan.classList.toggle('touch',mode==='touch');vt.textContent=(mode==='touch'?'Voice + texture: ':'Voice guidance: ')+d.v;
+ if(!RM){const L=dp.getTotalLength();dp.style.transition='none';dp.style.strokeDasharray=L;dp.style.strokeDashoffset=L;dp.getBoundingClientRect();dp.style.transition='stroke-dashoffset 1.6s ease';dp.style.strokeDashoffset=0;
+  const tok=Symbol();drawT.tok=tok;let s0=null;const stp=ts=>{if(drawT.tok!==tok)return;s0=s0||ts;let p=Math.min((ts-s0)/1600,1);p=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;const pt=dp.getPointAtLength(L*p);you.setAttribute('cx',pt.x);you.setAttribute('cy',pt.y);if(p<1)requestAnimationFrame(stp)};requestAnimationFrame(stp)}
+ else{you.setAttribute('cx',d.dot[0]);you.setAttribute('cy',d.dot[1])}}
+dl.onclick=e=>{const b=e.target.closest('.dest');if(b){di=+b.dataset.i;drawT()}};
+$$('.mode button').forEach(b=>b.onclick=()=>{$$('.mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));mode=b.dataset.m;drawT()});
+new IntersectionObserver((es,o)=>{es.forEach(e=>{if(e.isIntersecting){drawT();o.disconnect()}})},{threshold:.3}).observe(plan);
+if(RM)drawT();
+
+/* tactile 3D viewer */
+const TV=[['tac-patterns','Tactile pattern library','A family of raised floor tiles: dots, bars, dense studs and offset blocks, each a different texture underfoot and under the cane. Shown as top views, 3D tiles and plan outlines.'],
+ ['tac-3d-floor','Corridor floor render','The patterns laid into a corridor floor: guiding bars along the route and studded fields where a path stops, turns or splits.'],
+ ['tac-3d-corner','Path meets the wall','A floor path running into a corner, showing how the raised lines and borders meet at a wall junction.'],
+ ['tac-3d-wall','Floor path and wall panel','A tactile floor field leading to a raised wall panel, so the route can be read underfoot and by hand.']];
+const tt=$('#tacthumbs'),ti=$('#tacimg'),td=$('#tacdesc'),ts=$('#tacstage');
+tt.innerHTML=TV.map((v,i)=>`<button role="tab" aria-selected="${i==0}" data-i="${i}" aria-label="${v[1]}"><img src="img/${v[0]}.jpg" alt=""></button>`).join('');
+function showTV(i){const v=TV[i];$$('button',tt).forEach((b,k)=>b.setAttribute('aria-selected',k==i));ti.style.opacity=0;setTimeout(()=>{ti.src='img/'+v[0]+'.jpg';ti.alt=v[1]+' (3D render)';ti.style.opacity=1},RM?0:180);td.textContent=v[2];$('.tacinfo h3').textContent=v[1];ts.dataset.cap=v[1]}
+let tvi=0,tvHold=false,tvVis=false,tvT=null;
+const tvSched=()=>{clearTimeout(tvT);if(RM||tvHold||!tvVis)return;tt.style.setProperty('--tvd','4s');$$('button',tt).forEach(b=>b.classList.remove('run'));const cur=$$('button',tt)[tvi];void cur.offsetWidth;cur.classList.add('run');tvT=setTimeout(()=>{tvi=(tvi+1)%TV.length;showTV(tvi);tvSched()},4000)};
+tt.onclick=e=>{const b=e.target.closest('button');if(b){tvi=+b.dataset.i;showTV(tvi);tvSched()}};
+const tvWrap=$('.tacv');
+tvWrap.addEventListener('pointerenter',()=>{tvHold=true;clearTimeout(tvT);$$('button',tt).forEach(b=>b.classList.remove('run'))});
+tvWrap.addEventListener('pointerleave',()=>{tvHold=false;tvSched()});
+tvWrap.addEventListener('focusin',()=>{tvHold=true;clearTimeout(tvT)});
+tvWrap.addEventListener('focusout',()=>{tvHold=false;tvSched()});
+new IntersectionObserver(es=>es.forEach(e=>{tvVis=e.isIntersecting;if(tvVis)tvSched();else clearTimeout(tvT)}),{threshold:.35}).observe(tvWrap);
+if(!RM){ts.addEventListener('pointermove',e=>{const r=ts.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ti.style.setProperty('--ry',x*10+'deg');ti.style.setProperty('--rx',-y*8+'deg')});ts.addEventListener('pointerleave',()=>{ti.style.setProperty('--ry','0deg');ti.style.setProperty('--rx','0deg')})}
+ts.dataset.cap=TV[0][1];
+
+/* lightbox */
+const lb=$('#lb'),lbi=$('img',lb),lbp=$('p',lb);let lastF=null;
+document.addEventListener('click',e=>{const pi=e.target.closest('.pair img');const f=pi||e.target.closest('.site figure,.refs figure,.mocks img,.nvgrid figure,.tacstage');if(!f)return;if(f.classList&&f.classList.contains('pairfig'))return;if(!f)return;const im=f.tagName==='IMG'?f:$('img',f);if(!im)return;lastF=document.activeElement;lbi.src=im.src;lbi.alt=im.alt;lbp.textContent=f.dataset.cap||im.alt||'';if(document.documentElement.classList.contains('embedded')){const P=window.parent,ft=window.frameElement.getBoundingClientRect().top;lb.style.top=Math.max(0,-ft)+'px';lb.style.height=P.innerHeight+'px'}lb.classList.add('on');$('button',lb).focus({preventScroll:true})});
+const closeLb=()=>{lb.classList.remove('on');lastF&&lastF.focus&&lastF.focus()};
+lb.onclick=e=>{if(e.target===lb||e.target.tagName==='BUTTON')closeLb()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))closeLb()});
+})();
+</script>
+</body>
+</html>
