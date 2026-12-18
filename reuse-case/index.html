@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re.Use — Sahil Pawar</title>
+<meta name="description" content="Re.Use: a design thinking case study by Sahil Pawar. From India's education system to the cost of stationery for design students, and two concepts: a stationery exchange app and a co-working stationery bank.">
+<meta name="claude:search" content="Re.Use REUSE design thinking case study Sahil Pawar NIFT M.Des stationery reuse app co-working stationery bank education survey persona business model canvas 3D layout">
+<style>
+@font-face{font-family:Oswald;src:url(fonts/oswald-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Oswald;src:url(fonts/oswald-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Oswald;src:url(fonts/oswald-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'League Spartan';src:url(fonts/league-spartan-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'League Spartan';src:url(fonts/league-spartan-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'League Spartan';src:url(fonts/league-spartan-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'League Spartan';src:url(fonts/league-spartan-latin-700-normal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+:root{
+  --navy:#171636;--navy2:#1f3d7a;--blue:#8ac6ea;--blue-l:#d2e1ed;--blue-p:#e8f2fa;--moss:#ceda83;--moss-l:#eef3cf;--ochre:#fcc96d;--ochre-l:#fdedcc;--gray:#eceaea;--paper:#f7f6f4;--line:#e0ddd9;
+  --ink:#171636;--mute:#5d6273;--accent:#e0522b;
+  --d:Oswald,Impact,sans-serif;--s:'League Spartan',system-ui,sans-serif;--b:Inter,system-ui,sans-serif;--max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--b);color:var(--ink);background:#fff;font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4{font-family:var(--s);font-weight:600;line-height:1.1}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+section{padding:96px 0}
+.kick{font:500 13px var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.kick b{font:700 13px var(--d);letter-spacing:.04em;background:var(--navy);color:#fff;border-radius:6px;padding:3px 8px}
+h2{font:700 clamp(34px,4.6vw,58px)/1.02 var(--d);text-transform:uppercase;letter-spacing:.005em;max-width:18ch}
+h2 .g{color:#c9c6c4}
+.lede{font-size:18.5px;color:var(--mute);max-width:62ch;margin-top:18px}
+.note{font-size:13px;color:var(--mute);border-left:3px solid var(--blue);padding:3px 0 3px 12px;margin-top:18px;max-width:76ch}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;padding:12px 28px;transition:.3s}
+.nav.solid{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav .brand img{height:24px}
+.nav ul{list-style:none;display:flex;gap:2px;position:absolute;left:50%;transform:translateX(-50%)}
+.nav a.l{font-size:13.5px;color:var(--navy);text-decoration:none;padding:6px 12px;border-radius:99px;opacity:.75;transition:.25s}
+.nav a.l:hover{opacity:1}
+.nav a.l.on{background:var(--navy);color:#fff;opacity:1}
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--accent);z-index:60;width:0}
+
+/* hero */
+.hero{background:var(--blue-l);position:relative;overflow:hidden;padding-top:110px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;position:relative;z-index:2}
+.hero .logo{width:min(440px,80%);opacity:0;transform:translateY(20px) scale(.96);transition:1s cubic-bezier(.2,.7,.2,1)}
+.hero.ready .logo{opacity:1;transform:none}
+.hero h1{font:500 clamp(22px,2.4vw,30px)/1.25 var(--s);margin-top:22px;max-width:24ch}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 60%,var(--ochre) 60%)}
+.tagline{font:600 14px var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--navy2);margin-top:20px}
+.hmeta{display:grid;grid-template-columns:1fr 1fr;gap:0;background:rgba(255,255,255,.55);border-radius:18px;padding:6px 20px;backdrop-filter:blur(6px)}
+.hmeta div{padding:12px 0;border-bottom:1px solid rgba(23,22,54,.12)}
+.hmeta div:nth-last-child(-n+2){border-bottom:0}
+.hmeta dt{font:600 11.5px var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.hmeta dd{font:500 16px/1.35 var(--s);margin-top:3px}
+.sketch{position:relative;margin-top:20px;max-width:1600px;margin-left:auto;margin-right:auto;padding:0 10px 20px}
+.flat{width:100%;height:auto;display:block;overflow:visible}
+.flat .it{opacity:0;animation:drop2 .9s cubic-bezier(.2,1.3,.4,1) forwards;animation-delay:calc(var(--d) + 250ms);animation-play-state:paused}
+.hero.ready .flat .it{animation-play-state:running}
+@keyframes drop2{from{opacity:0;translate:0 -40px}to{opacity:1;translate:0 0}}
+.flat .lift{transition:transform .35s cubic-bezier(.3,1.5,.5,1);transform-box:fill-box;transform-origin:center}
+.flat .it:hover .lift{transform:translateY(-10px) rotate(-2deg)}
+.flat .spin{animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.marq{background:var(--navy);color:#fff;overflow:hidden;white-space:nowrap;font:600 20px var(--d);letter-spacing:.06em;text-transform:uppercase;padding:14px 0}
+.marq div{display:inline-block;animation:mq 36s linear infinite}
+.marq span{margin:0 22px}.marq i{font-style:normal;color:var(--ochre)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* 10+2+3 */
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.st3{border-radius:22px;padding:24px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;transition:.35s}
+.st3:hover{transform:translateY(-4px)}
+.st3 b{font:700 64px/1 var(--d)}
+.st3 span{font:500 17px/1.3 var(--s)}
+.boards{margin-top:44px;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.boards table{width:100%;border-collapse:collapse;font-size:15px}
+.boards th{background:var(--ochre);font:600 13px var(--b);letter-spacing:.06em;text-align:left;padding:12px 16px}
+.boards td{padding:12px 16px;border-top:1px solid var(--line);background:#fff}
+.boards tr:hover td{background:var(--blue-p)}
+.boards td:first-child{font-weight:600}
+.barcell{display:flex;align-items:center;gap:10px}
+.barcell i{height:8px;border-radius:99px;background:var(--blue);display:block}
+.facil{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.facil span{padding:8px 14px;border-radius:99px;background:var(--moss-l);font-size:14.5px}
+
+/* brainstorm */
+.relev{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;margin-top:30px}
+.relev .disc{width:250px;height:250px;border-radius:50%;background:var(--ochre);display:grid;place-items:center;text-align:center;font:700 30px/1 var(--d);text-transform:uppercase;position:relative}
+.relev .disc small{display:block;font:500 13px var(--b);text-transform:none;margin-top:8px}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.words span{padding:7px 14px;border-radius:99px;border:1.5px solid var(--navy);font:500 15px var(--s);opacity:0;transform:scale(.8);transition:.45s cubic-bezier(.3,1.5,.5,1)}
+.in .words span{opacity:1;transform:none}
+.tiers{display:flex;gap:6px;margin-top:18px;flex-wrap:wrap}
+.tiers span{font-size:13px;padding:6px 12px;border-radius:8px;background:var(--gray)}
+.tiers span:first-child{background:var(--navy);color:#fff}
+.photo{border-radius:20px;overflow:hidden;cursor:zoom-in}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.photo:hover img{transform:scale(1.03)}
+
+/* investigation */
+.inv{background:var(--paper)}
+.wallgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:260px 260px;gap:12px;margin-top:40px}
+.wallgrid .photo:first-child{grid-row:span 2}
+.mapbox{margin-top:16px;background:#fff;border-radius:24px;padding:24px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;border:1px solid var(--line)}
+.mapbox img{border-radius:12px}
+.mapbox h3{font-size:24px;margin-bottom:8px}
+.mapbox p{color:var(--mute);font-size:15px}
+.legend{list-style:none;margin-top:14px;font-size:13.5px}
+.legend li{display:flex;gap:10px;align-items:flex-start;padding:4px 0}
+.legend i{width:12px;height:12px;border-radius:50%;flex:none;margin-top:4px}
+
+/* card sorting */
+.sortbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:36px}
+.sortbtns button{text-align:left;padding:18px;border-radius:16px;background:var(--c);border:2px solid transparent;transition:.3s;position:relative}
+.sortbtns button b{display:block;font:600 20px var(--s)}
+.sortbtns button small{font-size:13px;opacity:.75}
+.sortbtns button[aria-selected=true]{border-color:var(--navy);transform:translateY(-4px);box-shadow:0 14px 24px -16px rgba(23,22,54,.6)}
+.sortbtns button .pick{position:absolute;top:12px;right:12px;font:600 10.5px var(--b);letter-spacing:.1em;background:var(--accent);color:#fff;padding:4px 8px;border-radius:99px}
+.cards{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;min-height:150px;align-content:flex-start}
+.cards span{width:150px;min-height:92px;padding:12px;border-radius:4px;background:var(--c);font:500 15px/1.25 var(--s);box-shadow:0 6px 12px -8px rgba(0,0,0,.4);transform:rotate(var(--r));animation:drop .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--dl)}
+@keyframes drop{from{opacity:0;transform:translateY(-20px) rotate(0)}}
+
+/* problem */
+.prob{background:var(--navy);color:#fff}
+.prob h2 .g{color:#4b4a6a}
+.prob .kick{color:var(--ochre)}.prob .kick b{background:var(--ochre);color:var(--navy)}
+.prob p.lede{color:rgba(255,255,255,.78)}
+.prob .ttl{font:italic 400 clamp(30px,3.4vw,44px) Georgia,serif;margin:6px 0 18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:46px}
+.stat{border-radius:20px;padding:24px;background:var(--c);color:var(--navy)}
+.stat b{display:block;font:700 clamp(36px,3.6vw,50px)/1 var(--d)}
+.stat span{display:block;font-size:14.5px;margin-top:10px;line-height:1.4}
+.stat .split{display:flex;gap:16px;margin-top:10px;font-size:13px}
+.stat .split em{font-style:normal;font:700 20px var(--d);display:block}
+.prob .note{color:rgba(255,255,255,.6);border-color:var(--ochre)}
+
+/* possible solutions */
+.ideas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+.idea{border-radius:24px;padding:24px;background:var(--gray);position:relative;transition:.35s;display:flex;flex-direction:column}
+.idea h3{font-size:21px;margin-bottom:10px}
+.idea p{font-size:14.5px;color:var(--mute)}
+.idea .tag{margin-top:auto;padding-top:16px;font:600 12px var(--b);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.idea.pick{background:var(--navy);color:#fff}
+.idea.pick p{color:rgba(255,255,255,.75)}
+.idea.pick .tag{color:var(--ochre)}
+.idea.pick:hover{transform:translateY(-6px)}
+.idea.pick a{color:var(--ochre);font-weight:600;font-size:14px;text-decoration:none;margin-top:8px;display:inline-block}
+
+/* chapter header */
+.chap{background:var(--c);padding:110px 0 70px;position:relative;overflow:hidden}
+.chap .num{font:700 clamp(120px,18vw,240px)/.8 var(--d);color:rgba(23,22,54,.08);position:absolute;right:20px;top:30px}
+.chap small{font:600 13px var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.chap h2{max-width:22ch;margin-top:10px}
+.chap .idea-l{display:flex;gap:18px;align-items:baseline;margin-top:22px;max-width:70ch}
+.chap .idea-l i{font:italic 32px Georgia,serif}
+.chap .idea-l p{font-size:18px}
+.obj{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.obj div{background:rgba(255,255,255,.6);border-radius:16px;padding:18px}
+.obj b{font:600 12px var(--b);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
+.obj p{font-size:15px}
+.dproc{display:flex;gap:0;margin-top:30px;flex-wrap:wrap}
+.dproc span{font:600 14px var(--d);letter-spacing:.08em;text-transform:uppercase;padding:10px 20px;background:#fff;border-radius:99px;margin-right:-8px;border:2px solid var(--c);box-shadow:0 0 0 2px var(--navy) inset}
+.dproc span:nth-child(even){background:var(--navy);color:#fff}
+
+/* personas */
+.ptabs{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.ptab{padding:10px 18px;border-radius:99px;border:1.5px solid var(--navy);font:600 15px var(--s);transition:.25s}
+.ptab small{font:400 13px var(--b);opacity:.7;margin-left:6px}
+.ptab[aria-selected=true]{background:var(--navy);color:#fff}
+.pcard{margin-top:16px;display:grid;grid-template-columns:280px 1fr;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.pcard .side{background:var(--blue-l);padding:28px}
+.pcard .av{width:110px;height:110px;border-radius:50%;background:var(--navy);display:grid;place-items:center;color:#fff;font:700 44px var(--d);margin-bottom:16px}
+.pcard h3{font-size:26px}
+.pcard .tl{font-size:15px;color:var(--mute);margin-top:4px}
+.pcard dl{margin-top:16px;font-size:14px}
+.pcard dl div{padding:7px 0;border-top:1px solid rgba(23,22,54,.12)}
+.pcard dt{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.pcard .main{padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pcard .box{border-radius:16px;padding:16px;background:var(--paper)}
+.pcard .box h4{font:600 12.5px var(--b);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.pcard .box ul{padding-left:18px;font-size:14.5px}
+.pcard .box li{margin:4px 0}
+.fadeswap{animation:fs .45s ease}
+@keyframes fs{from{opacity:0;transform:translateY(8px)}}
+
+/* empathy */
+.emp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.emp div{border-radius:22px;padding:24px;background:var(--c)}
+.emp h4{font:600 19px var(--s);margin-bottom:10px}
+.emp ul{padding-left:18px;font-size:15px}
+.emp li{margin:5px 0}
+.emp .q li{font-style:italic}
+
+/* charts */
+.charts{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:30px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.card h4{font:600 17px/1.3 var(--s);margin-bottom:4px}
+.card .sub{font-size:13px;color:var(--mute)}
+.gb{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;height:230px;align-items:end;margin-top:20px;border-bottom:1.5px solid var(--navy);padding:0 6px}
+.gb .g{display:flex;gap:5px;align-items:flex-end;height:100%;justify-content:center;position:relative}
+.gb .g i{width:34%;border-radius:6px 6px 0 0;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1);position:relative}
+.gb .g i:after{content:attr(data-v);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:600 11.5px var(--b);padding-bottom:4px;white-space:nowrap}
+.gb .g i.q{background:#7c8f73}.gb .g i.a{background:var(--moss)}
+.gx{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;text-align:center;font-size:12.5px;color:var(--mute);margin-top:6px}
+.lg{display:flex;gap:14px;font-size:13px;margin-top:10px}
+.lg span{display:flex;gap:6px;align-items:center}.lg i{width:12px;height:12px;border-radius:3px}
+.gbtn{display:flex;gap:6px;margin-top:12px}
+.gbtn button{font-size:13px;padding:6px 12px;border-radius:99px;border:1px solid var(--line)}
+.gbtn button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.gb.only-q .a,.gb.only-a .q{opacity:.12}
+.pies{display:grid;gap:16px}
+.pie{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+.pie svg{width:120px;height:120px;transform:rotate(-90deg)}
+.pie circle{fill:none;stroke-width:22;transition:stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1)}
+.pie ul{list-style:none;font-size:14px}
+.pie li{display:flex;gap:8px;align-items:center;padding:2px 0}
+.pie li i{width:12px;height:12px;border-radius:50%}
+.pie li b{font:700 17px var(--d);margin-left:auto}
+.bigstats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.bs{border-radius:20px;padding:22px;background:var(--c)}
+.bs b{font:700 44px/1 var(--d)}
+.bs span{display:block;font-size:14px;margin-top:10px;line-height:1.4}
+.spendimg{margin-top:16px}
+.spendimg img{border-radius:12px}
+
+.pencil{display:flex;align-items:stretch;height:58px;margin-top:18px;position:relative;padding-right:70px}
+.pencil span{width:0;background:var(--c);border-top:2px solid #2b2b3a;border-bottom:2px solid #2b2b3a;display:flex;align-items:flex-end;justify-content:center;font:600 12px var(--b);padding-bottom:4px;white-space:nowrap;transition:width 1.2s cubic-bezier(.2,.8,.2,1),filter .2s;position:relative;box-shadow:inset 0 6px 0 rgba(255,255,255,.25)}
+.pencil span:first-child{border-left:2px solid #2b2b3a;border-radius:6px 0 0 6px}
+.pencil span:hover{filter:brightness(1.08)}
+.pencil.go span{width:var(--w)}
+.pencil i{position:absolute;right:0;top:0;bottom:0;width:72px;background:linear-gradient(90deg,#f2dcc0,#f2dcc0);clip-path:polygon(0 0,62% 40%,100% 50%,62% 60%,0 100%)}
+.pencil i:after{content:"";position:absolute;right:0;top:40%;height:20%;width:38%;background:#2b2b3a;clip-path:polygon(0 0,100% 50%,0 100%)}
+@media (max-width:560px){.pencil span{font-size:0}.pencil span:hover{font-size:11px}}
+/* insights accordion */
+.ins{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.insc{border-radius:20px;background:var(--c);padding:22px;text-align:left;display:flex;flex-direction:column;transition:.3s}
+.insc h4{font:600 18px var(--s);display:flex;justify-content:space-between;gap:10px}
+.insc h4 i{font-style:normal;transition:transform .3s}
+.insc .bd{font-size:14.5px;max-height:0;overflow:hidden;transition:max-height .5s ease}
+.insc .bd p{margin-top:10px}
+.insc .bd b{font-weight:600}
+.insc[aria-expanded=true] .bd{max-height:500px}
+.insc[aria-expanded=true] h4 i{transform:rotate(45deg)}
+.insc .peek{font-size:13.5px;color:rgba(23,22,54,.7);margin-top:6px}
+.insc[aria-expanded=true] .peek{display:none}
+
+.ins4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.ins4{grid-template-columns:1fr 1fr}}@media (max-width:560px){.ins4{grid-template-columns:1fr}.sortbtns button .pick{position:static;display:inline-block;margin-bottom:6px}}
+/* brand */
+.brand-g{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:30px}
+.bl{background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px;display:grid;place-items:center;position:relative;overflow:hidden;min-height:280px}
+.bl img{width:min(380px,90%);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.bl:hover img{transform:scale(1.05) rotate(-2deg)}
+.bl p{position:absolute;left:20px;right:20px;bottom:16px;font-size:13.5px;color:var(--mute);text-align:center}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.sw button{border-radius:999px 999px 16px 16px;height:150px;background:var(--c);display:flex;flex-direction:column;justify-content:flex-end;padding:12px;font-size:12px;text-align:center;transition:.3s;color:var(--t,var(--navy))}
+.sw button:hover{transform:translateY(-6px)}
+.sw button b{font:600 13px var(--s);display:block}
+.typo{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.typo div{background:var(--paper);border-radius:16px;padding:18px}
+.typo b{display:block;font-size:44px;line-height:1}
+.typo small{font-size:12.5px;color:var(--mute)}
+.copied{opacity:0;position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;transition:.35s;z-index:90}
+.copied.on{transform:translateX(-50%);opacity:1}
+
+/* diagrams */
+.dtabs{display:flex;gap:6px;margin-top:30px;flex-wrap:wrap}
+.dtabs button{padding:10px 18px;border-radius:99px;border:1.5px solid var(--navy);font:600 14.5px var(--s)}
+.dtabs button[aria-selected=true]{background:var(--navy);color:#fff}
+.dview{margin-top:14px;background:var(--blue-p);border-radius:24px;padding:20px;cursor:zoom-in}
+.dview img{margin:0 auto;border-radius:10px;max-height:720px;width:auto}
+.dview p{text-align:center;font-size:13px;color:var(--mute);margin-top:10px}
+
+/* app proto */
+.appsec{background:var(--moss-l)}
+.proto{display:grid;grid-template-columns:1fr 330px;gap:56px;margin-top:36px;align-items:start}
+.flows{display:grid;gap:8px}
+.flow{text-align:left;padding:16px 18px;border-radius:16px;background:#fff;border:1.5px solid transparent;display:grid;grid-template-columns:42px 1fr auto;gap:14px;align-items:center;transition:.3s}
+.flow .ic{width:42px;height:42px;border-radius:12px;background:var(--c);display:grid;place-items:center;font:700 16px var(--d)}
+.flow b{font:600 17px var(--s);display:block}
+.flow small{font-size:13.5px;color:var(--mute)}
+.flow .cnt{font-size:12px;color:var(--mute)}
+.flow[aria-selected=true]{border-color:var(--navy);transform:translateX(8px)}
+.pstage{position:sticky;top:90px}
+.phone{width:300px;height:640px;border-radius:44px;background:#11111c;padding:11px;box-shadow:0 40px 70px -30px rgba(23,22,54,.6),inset 0 0 0 2px #333;position:relative;margin:0 auto}
+.phone .scr{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff;cursor:pointer}
+.phone .scr img{width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .3s}
+.phone .notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:80px;height:20px;background:#11111c;border-radius:20px;z-index:3}
+.pctl{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.pctl button{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:18px}
+.pctl button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:99px;background:#b9bfa0;transition:.3s}
+.dots i.on{width:22px;background:var(--navy)}
+.pcap{text-align:center;font:600 16px var(--s);margin-top:10px}
+.pcap small{display:block;font:400 13px var(--b);color:var(--mute)}
+.onb{display:flex;gap:14px;margin-top:60px;justify-content:center;flex-wrap:wrap}
+.onb figure{width:170px;border-radius:24px;overflow:hidden;box-shadow:0 20px 30px -20px rgba(23,22,54,.5);transition:transform .5s cubic-bezier(.3,1.4,.5,1);background:#fff}
+.onb figure:nth-child(odd){transform:translateY(16px)}
+.onb figure:hover{transform:translateY(-8px) rotate(-1.5deg)}
+
+/* solution 2 */
+.dash{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,auto);gap:12px;margin-top:30px}
+.dt{border-radius:20px;padding:22px;background:var(--c);color:var(--t,var(--navy));display:flex;flex-direction:column;justify-content:space-between}
+.dt b{font:700 46px/1 var(--d)}
+.dt>span{font-size:14.5px;line-height:1.4;margin-top:10px}
+.dt.w2{grid-column:span 2}
+.diff{display:flex;height:46px;border-radius:12px;overflow:hidden;margin-top:14px}
+.diff i{display:flex;align-items:center;padding:0 12px;font:600 13px var(--b);font-style:normal;white-space:nowrap;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.chal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.chal div{border-left:6px solid var(--c);padding:6px 0 6px 16px}
+.chal h4{font:600 20px var(--s);margin-bottom:6px}
+.chal li{font-size:14.5px;color:var(--mute);list-style:none;padding:2px 0}
+.sec{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.sec div{background:var(--paper);border-radius:16px;padding:18px}
+.sec b{font:700 34px/1 var(--d)}
+.sec p{font-size:14px;margin-top:8px}
+.sec small{display:block;font-size:12px;color:var(--mute);margin-top:6px}
+.eq{display:flex;align-items:center;justify-content:center;gap:18px;margin:40px 0 10px;flex-wrap:wrap;font:600 22px var(--s)}
+.eq img{height:70px}
+.eq .op{font:700 32px var(--d);color:var(--accent)}
+.eq span.ch{padding:10px 18px;border-radius:99px;background:var(--c)}
+.feats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.feats span{padding:12px 18px;border-radius:12px;background:var(--c);font:500 16px var(--s)}
+
+.bmc{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:auto auto auto;gap:8px;margin-top:30px}
+.bmc button{text-align:left;border-radius:16px;padding:16px;background:var(--c);transition:.3s;display:flex;flex-direction:column;gap:6px;min-height:120px}
+.bmc button:hover,.bmc button[aria-pressed=true]{box-shadow:0 0 0 2px var(--navy) inset}
+.bmc h4{font:600 16px var(--s)}
+.bmc ul{list-style:none;font-size:13.5px;line-height:1.4}
+.bmc li{padding:3px 0}
+.bmc li b{font-weight:600}
+.bmc .kp{grid-row:span 2}.bmc .vp{grid-row:span 2}.bmc .cs{grid-row:span 2}
+.bmc .cost{grid-column:span 3}.bmc .rev{grid-column:span 2}
+.matrix{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative}
+.quad>div{border-radius:16px;padding:16px;background:var(--c);min-height:150px}
+.quad h4{font:600 16px var(--s);margin-bottom:6px;display:flex;justify-content:space-between}
+.quad ul{list-style:none;font-size:13.5px}
+.quad li{padding:2px 0}
+.quad .hub{display:none}
+.mtitle{font:600 13px var(--b);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+
+/* journey */
+.jsteps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:30px}
+.jsteps button{padding:14px 10px;border-radius:12px;background:var(--ochre-l);font:600 16px var(--s);transition:.25s}
+.jsteps button[aria-selected=true]{background:var(--ochre)}
+.jcurve{background:var(--blue-p);border-radius:18px;margin-top:8px;padding:10px 10px 4px}
+.jcurve svg{width:100%;height:auto}
+.jcurve .jl{font:500 12.5px var(--b);fill:var(--navy)}
+.jpanel{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.jpanel div{border-radius:16px;padding:18px;background:var(--blue-l);min-height:140px}
+.jpanel h4{font:600 12px var(--b);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.jpanel p{font-size:15px}
+.jpanel .th p{font-style:italic}
+
+/* spatial */
+.spat{background:var(--paper)}
+.layout2d{background:#fff;border-radius:24px;padding:20px;margin-top:30px;cursor:zoom-in;border:1px solid var(--line);position:relative}
+.layout2d .dim{position:absolute;top:16px;right:20px;font:600 13px var(--b);background:var(--navy);color:#fff;padding:6px 12px;border-radius:99px}
+.three{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:16px;align-items:start}
+.tstage{border-radius:24px;overflow:hidden;position:relative;background:#ddd;aspect-ratio:16/10;cursor:zoom-in}
+.tstage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease,transform 6s linear;transform:scale(1.04)}
+.tstage img.on{opacity:1;transform:scale(1)}
+.tstage .lbl{position:absolute;left:16px;bottom:16px;background:rgba(23,22,54,.85);color:#fff;font-size:13px;padding:6px 12px;border-radius:99px;z-index:2}
+.tthumbs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tthumbs button{border-radius:12px;overflow:hidden;aspect-ratio:16/10;border:3px solid transparent;opacity:.7;transition:.25s;position:relative;padding:0}
+.tthumbs button img{width:100%;height:100%;object-fit:cover}
+.tthumbs button[aria-selected=true]{border-color:var(--accent);opacity:1}
+.tthumbs button:after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--accent)}
+.tthumbs button.run:after{animation:tb 4s linear forwards}
+@keyframes tb{to{width:100%}}
+
+/* conclusion + footer */
+.concl{text-align:center}
+.concl h2{margin:0 auto}
+.concl p{max-width:70ch;margin:20px auto 0;font-size:18px;color:var(--mute)}
+footer{background:var(--navy);color:#fff;padding:80px 0 46px}
+footer .fl{width:220px}
+footer .cr{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px;border-top:1px solid rgba(255,255,255,.2);padding-top:24px}
+footer dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ochre);margin-bottom:6px}
+footer dd{font-size:15px}
+footer .disc{font-size:13px;color:rgba(255,255,255,.6);margin-top:34px;max-width:80ch}
+.top{display:inline-block;margin-top:20px;color:var(--ochre);font-weight:600;text-decoration:none}
+
+.lb{position:fixed;inset:0;background:rgba(10,10,24,.92);z-index:100;display:none;place-items:center;padding:30px}
+.lb.on{display:grid}
+.lb img{max-width:94vw;max-height:calc(var(--vh,1vh)*84);border-radius:8px;background:#fff}
+.lb p{color:#fff;text-align:center;margin-top:10px;font-size:14px}
+.lb button{position:absolute;top:16px;right:22px;color:#fff;font-size:30px}
+
+@media (max-width:1080px){.nav ul{display:none}.ideas,.stats,.bigstats,.dash,.chal,.sec{grid-template-columns:1fr 1fr}.bmc{grid-template-columns:1fr 1fr}.bmc .kp,.bmc .vp,.bmc .cs{grid-row:auto}.bmc .cost,.bmc .rev{grid-column:span 2}}
+@media (max-width:900px){
+  section{padding:76px 0}
+  .two,.hero .wrap,.mapbox,.charts,.brand-g,.proto,.matrix,.three,.relev{grid-template-columns:1fr}
+  .wallgrid{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px 220px}.wallgrid .photo:first-child{grid-column:span 2;grid-row:auto}
+  .sortbtns{grid-template-columns:1fr 1fr}
+  .pcard,.pcard .main{grid-template-columns:1fr}
+  .ins{grid-template-columns:1fr}
+  .obj{grid-template-columns:1fr}
+  .pstage{position:static}
+  .jpanel{grid-template-columns:1fr}
+  .relev .disc{width:200px;height:200px}
+  footer .cr{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}.wrap{padding:0 18px}
+  .steps3,.ideas,.stats,.bigstats,.dash,.chal,.sec,.emp,.sw,.typo,.quad{grid-template-columns:1fr}
+  .dt.w2{grid-column:auto}
+  .sw{grid-template-columns:repeat(3,1fr)}.sw button{height:110px}
+  .bmc{grid-template-columns:1fr}.bmc .cost,.bmc .rev{grid-column:auto}
+  .jsteps{grid-template-columns:repeat(3,1fr)}.jcurve{overflow-x:auto}.jcurve svg{min-width:640px}
+  .boards{overflow-x:auto}.boards table{min-width:560px}
+  .hmeta{grid-template-columns:1fr}.hmeta div:nth-last-child(2){border-bottom:1px solid rgba(23,22,54,.12)}
+  .phone{width:270px;height:580px}
+  .cards span{width:calc(50% - 5px)}
+  footer .cr{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}.hero .logo,.flat .it{opacity:1;transform:none;translate:none}.words span{opacity:1;transform:none}}
+html.embedded .nav,html.embedded .prog{display:none!important}
+html.embedded .lb{position:absolute;inset:auto 0 auto 0;top:0}
+html.embedded .copied{position:absolute;bottom:auto}
+</style>
+<script>(function(){var emb=false;try{emb=window.parent!==window&&!!window.parent.document}catch(e){}
+if(!emb)return;var d=document.documentElement,P=window.parent;d.classList.add('embedded');
+function v(){d.style.setProperty('--vh',(P.innerHeight/100)+'px')}v();P.addEventListener('resize',v);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);
+ var t=id&&document.getElementById(id);if(!t)return;e.preventDefault();
+ var y=t.getBoundingClientRect().top+window.frameElement.getBoundingClientRect().top+P.scrollY-20;
+ P.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},true);})();</script>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<nav class="nav" id="nav">
+  <a href="#top" class="brand" aria-label="Re.Use, back to top"><img src="img/logo.png" alt="REUSE"></a>
+  <ul>
+    <li><a class="l" href="#context">Context</a></li>
+    <li><a class="l" href="#investigation">Investigation</a></li>
+    <li><a class="l" href="#problem">Problem</a></li>
+    <li><a class="l" href="#solution-1">Solution 1</a></li>
+    <li><a class="l" href="#solution-2">Solution 2</a></li>
+    <li><a class="l" href="#spatial">3D space</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <img class="logo" src="img/logo.png" alt="REUSE logo: bold navy letters with overlapping light-blue U and S">
+      <h1>A design thinking journey from India's education system to <em>the cost of a student's stationery</em>.</h1>
+      <p class="tagline">Reuse · Resell · Redesign education</p>
+    </div>
+    <dl class="hmeta">
+      <div><dt>My role</dt><dd>Researcher, visual designer, 3D modeler</dd></div>
+      <div><dt>Type</dt><dd>Group project · Design thinking</dd></div>
+      <div><dt>Programme</dt><dd>M.Des, Semester 1</dd></div>
+      <div><dt>Outcome</dt><dd>Exchange app + co-working stationery bank</dd></div>
+      <div><dt>Methods</dt><dd>Brainstorming, mapping, card sorting, survey, interviews</dd></div>
+      <div><dt>Tools</dt><dd>Figma, 3D modelling</dd></div>
+    </dl>
+  </div>
+  <div class="sketch"><svg class="flat" viewBox="0 0 1600 560" role="img" aria-label="Flat lay of stationery: notebooks, coloured pencils, ruler, set square, washi tape, sticky notes, eraser, paper clips, brush and scissors"><defs><filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#171636" flood-opacity=".18"/></filter><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#8ac6ea" stroke-width="1" opacity=".55"/></pattern></defs><g filter="url(#sh)"><g class="it" style="--d:0ms" transform="translate(560 70) rotate(7)"><g class="lift"><rect width="420" height="330" rx="10" fill="#fdfcf8"/><rect width="420" height="330" rx="10" fill="url(#grid)"/><rect x="0" y="0" width="420" height="34" rx="10" fill="#fcc96d"/>
+<g fill="#171636"><circle cx="30" cy="17" r="6" fill="#fdfcf8"/><circle cx="60" cy="17" r="6" fill="#fdfcf8"/><circle cx="90" cy="17" r="6" fill="#fdfcf8"/><circle cx="120" cy="17" r="6" fill="#fdfcf8"/><circle cx="150" cy="17" r="6" fill="#fdfcf8"/><circle cx="180" cy="17" r="6" fill="#fdfcf8"/><circle cx="210" cy="17" r="6" fill="#fdfcf8"/><circle cx="240" cy="17" r="6" fill="#fdfcf8"/><circle cx="270" cy="17" r="6" fill="#fdfcf8"/><circle cx="300" cy="17" r="6" fill="#fdfcf8"/><circle cx="330" cy="17" r="6" fill="#fdfcf8"/><circle cx="360" cy="17" r="6" fill="#fdfcf8"/><circle cx="390" cy="17" r="6" fill="#fdfcf8"/></g>
+<path d="M70 200 C140 120 220 260 330 150" fill="none" stroke="#1f3d7a" stroke-width="3" stroke-linecap="round"/><circle cx="330" cy="150" r="7" fill="#e0522b"/></g></g><g class="it" style="--d:120ms" transform="translate(300 150) rotate(-8)"><g class="lift"><rect width="340" height="250" rx="14" fill="#1f3d7a"/><rect x="0" width="40" height="250" rx="12" fill="#171636"/><rect x="190" y="0" width="34" height="250" fill="#8ac6ea" opacity=".9"/>
+<rect x="70" y="70" width="100" height="10" rx="5" fill="#fff" opacity=".85"/><rect x="70" y="92" width="70" height="8" rx="4" fill="#fff" opacity=".5"/><rect x="250" y="20" width="12" height="230" fill="#e0522b"/></g></g><g class="it" style="--d:240ms" transform="translate(60 330) rotate(-14)"><g class="lift"><rect width="590" height="56" rx="6" fill="#eceaea"/><rect x="14" y="0" width="2" height="16" fill="#171636" opacity=".7"/><rect x="28" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="42" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="56" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="70" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="84" y="0" width="2" height="16" fill="#171636" opacity=".7"/><rect x="98" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="112" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="126" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="140" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="154" y="0" width="2" height="16" fill="#171636" opacity=".7"/><rect x="168" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="182" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="196" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="210" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="224" y="0" width="2" height="16" fill="#171636" opacity=".7"/><rect x="238" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="252" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="266" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="280" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="294" y="0" width="2" height="16" fill="#171636" opacity=".7"/><rect x="308" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="322" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="336" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="350" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="364" y="0" width="2" height="16" fill="#171636" opacity=".7"/><rect x="378" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="392" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="406" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="420" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="434" y="0" width="2" height="16" fill="#171636" opacity=".7"/><rect x="448" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="462" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="476" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="490" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="504" y="0" width="2" height="16" fill="#171636" opacity=".7"/><rect x="518" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="532" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="546" y="0" width="2" height="9" fill="#171636" opacity=".7"/><rect x="560" y="0" width="2" height="9" fill="#171636" opacity=".7"/></g></g><g class="it" style="--d:300ms" transform="translate(940 330) rotate(-12)"><g class="lift">
+<rect x="0" y="-11" width="470" height="22" rx="3" fill="#fcc96d"/><rect x="0" y="-11" width="470" height="7" fill="#fff" opacity=".22"/>
+<rect x="410" y="-11" width="10" height="22" fill="#c9c3bd"/><rect x="-26" y="-11" width="28" height="22" rx="5" fill="#f2a9a0"/><rect x="0" y="-11" width="8" height="22" fill="#b8b2ab"/>
+<path d="M470 -11 L532 0 L470 11 Z" fill="#f2d8b6"/><path d="M514 -3.2 L532 0 L514 3.2 Z" fill="#171636"/></g></g><g class="it" style="--d:380ms" transform="translate(946 364) rotate(-8)"><g class="lift">
+<rect x="0" y="-11" width="470" height="22" rx="3" fill="#ceda83"/><rect x="0" y="-11" width="470" height="7" fill="#fff" opacity=".22"/>
+<rect x="410" y="-11" width="10" height="22" fill="#c9c3bd"/><rect x="-26" y="-11" width="28" height="22" rx="5" fill="#f2a9a0"/><rect x="0" y="-11" width="8" height="22" fill="#b8b2ab"/>
+<path d="M470 -11 L532 0 L470 11 Z" fill="#f2d8b6"/><path d="M514 -3.2 L532 0 L514 3.2 Z" fill="#171636"/></g></g><g class="it" style="--d:460ms" transform="translate(952 398) rotate(-4)"><g class="lift">
+<rect x="0" y="-11" width="470" height="22" rx="3" fill="#8ac6ea"/><rect x="0" y="-11" width="470" height="7" fill="#fff" opacity=".22"/>
+<rect x="410" y="-11" width="10" height="22" fill="#c9c3bd"/><rect x="-26" y="-11" width="28" height="22" rx="5" fill="#f2a9a0"/><rect x="0" y="-11" width="8" height="22" fill="#b8b2ab"/>
+<path d="M470 -11 L532 0 L470 11 Z" fill="#f2d8b6"/><path d="M514 -3.2 L532 0 L514 3.2 Z" fill="#171636"/></g></g><g class="it" style="--d:540ms" transform="translate(958 432) rotate(0)"><g class="lift">
+<rect x="0" y="-11" width="470" height="22" rx="3" fill="#1f3d7a"/><rect x="0" y="-11" width="470" height="7" fill="#fff" opacity=".22"/>
+<rect x="410" y="-11" width="10" height="22" fill="#c9c3bd"/><rect x="-26" y="-11" width="28" height="22" rx="5" fill="#f2a9a0"/><rect x="0" y="-11" width="8" height="22" fill="#b8b2ab"/>
+<path d="M470 -11 L532 0 L470 11 Z" fill="#f2d8b6"/><path d="M514 -3.2 L532 0 L514 3.2 Z" fill="#171636"/></g></g><g class="it" style="--d:620ms" transform="translate(964 466) rotate(4)"><g class="lift">
+<rect x="0" y="-11" width="470" height="22" rx="3" fill="#e0522b"/><rect x="0" y="-11" width="470" height="7" fill="#fff" opacity=".22"/>
+<rect x="410" y="-11" width="10" height="22" fill="#c9c3bd"/><rect x="-26" y="-11" width="28" height="22" rx="5" fill="#f2a9a0"/><rect x="0" y="-11" width="8" height="22" fill="#b8b2ab"/>
+<path d="M470 -11 L532 0 L470 11 Z" fill="#f2d8b6"/><path d="M514 -3.2 L532 0 L514 3.2 Z" fill="#171636"/></g></g><g class="it" style="--d:520ms" transform="translate(1150 40) rotate(10)"><g class="lift"><path d="M0 0 L300 0 L0 220 Z" fill="#8ac6ea" opacity=".55" stroke="#1f3d7a" stroke-width="2"/><path d="M60 40 L190 40 L60 135 Z" fill="#d2e1ed"/></g></g><g class="it" style="--d:600ms" transform="translate(1440 290)"><g class="lift spin"><circle r="78" fill="#fcc96d"/><circle r="78" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="14 18" opacity=".5"/><circle r="46" fill="#d2e1ed"/><circle r="46" fill="none" stroke="#e9b55a" stroke-width="4"/></g></g><g class="it" style="--d:680ms" transform="translate(70 90) rotate(-6)"><g class="lift"><rect width="150" height="150" fill="#ceda83"/><rect x="18" y="30" width="100" height="8" rx="4" fill="#171636" opacity=".35"/><rect x="18" y="52" width="80" height="8" rx="4" fill="#171636" opacity=".25"/></g></g><g class="it" style="--d:740ms" transform="translate(190 40) rotate(9)"><g class="lift"><rect width="120" height="120" fill="#fcc96d"/><rect x="0" y="0" width="120" height="22" fill="#000" opacity=".05"/></g></g><g class="it" style="--d:820ms" transform="translate(1290 430) rotate(-18)"><g class="lift"><rect width="120" height="56" rx="10" fill="#fdfcf8"/><rect x="44" y="0" width="76" height="56" rx="6" fill="#1f3d7a"/><rect x="58" y="18" width="46" height="8" rx="4" fill="#8ac6ea"/></g></g><g class="it" style="--d:880ms" transform="translate(820 40) rotate(20)"><g class="lift"><path d="M10 0 H40 A10 10 0 0 1 40 20 H6 A6 6 0 0 1 6 8 H36" fill="none" stroke="#1f3d7a" stroke-width="3.5" stroke-linecap="round"/></g></g><g class="it" style="--d:930ms" transform="translate(860 30) rotate(40)"><g class="lift"><path d="M10 0 H40 A10 10 0 0 1 40 20 H6 A6 6 0 0 1 6 8 H36" fill="none" stroke="#e0522b" stroke-width="3.5" stroke-linecap="round"/></g></g><g class="it" style="--d:980ms" transform="translate(900 50) rotate(5)"><g class="lift"><path d="M10 0 H40 A10 10 0 0 1 40 20 H6 A6 6 0 0 1 6 8 H36" fill="none" stroke="#171636" stroke-width="3.5" stroke-linecap="round"/></g></g><g class="it" style="--d:1000ms" transform="translate(30 480) rotate(-4)"><g class="lift"><rect width="300" height="12" rx="6" fill="#171636"/><rect x="300" y="-2" width="50" height="16" rx="3" fill="#c9c3bd"/><path d="M350 -4 Q400 6 350 16 Z" fill="#e0522b"/></g></g><g class="it" style="--d:1080ms" transform="translate(560 505) rotate(-6)"><g class="lift"><path d="M0 0 L190 -14 L190 -4 Z" fill="#c9c3bd"/><path d="M0 4 L190 18 L190 8 Z" fill="#b8b2ab"/>
+<circle cx="-28" cy="-14" r="22" fill="none" stroke="#1f3d7a" stroke-width="11"/><circle cx="-28" cy="22" r="22" fill="none" stroke="#1f3d7a" stroke-width="11"/><circle cx="6" cy="2" r="5" fill="#171636"/></g></g></g></svg></div>
+</header>
+<div class="marq" aria-hidden="true"><div>
+  <span>Empathize</span><i>✦</i><span>Define</span><i>✦</i><span>Ideate</span><i>✦</i><span>Design</span><i>✦</i><span>Reuse</span><i>✦</i><span>Resell</span><i>✦</i><span>Redesign</span><i>✦</i>
+  <span>Empathize</span><i>✦</i><span>Define</span><i>✦</i><span>Ideate</span><i>✦</i><span>Design</span><i>✦</i><span>Reuse</span><i>✦</i><span>Resell</span><i>✦</i><span>Redesign</span><i>✦</i>
+</div></div>
+
+<main>
+<!-- CONTEXT -->
+<section id="context">
+  <div class="wrap">
+    <div class="two">
+      <div class="reveal">
+        <div class="kick"><b>01</b>Starting point · Education</div>
+        <h2>A vast system, <span class="g">seen through a student's eyes</span></h2>
+      </div>
+      <div class="reveal">
+        <p class="lede" style="margin-top:0">India's education framework is large and diverse: public and private institutions, early childhood to higher education and vocational training. Literacy has risen and digital learning is growing, but unequal access, weak rural infrastructure and socio-economic gaps persist.</p>
+        <p class="lede">Our brief was simply “Education”. We started wide, then narrowed down to the people most affected.</p>
+      </div>
+    </div>
+    <div class="steps3 reveal">
+      <div class="st3" style="background:var(--blue)"><b>10</b><span>years of primary and secondary schooling</span></div>
+      <div class="st3" style="background:var(--gray)"><b>+2</b><span>years of higher secondary education</span></div>
+      <div class="st3" style="background:var(--moss)"><b>+3</b><span>years of undergraduate studies</span></div>
+    </div>
+    <div class="boards reveal">
+      <table>
+        <thead><tr><th>Board</th><th>Schools</th><th>Students enrolled (approx.)</th><th>Focus</th></tr></thead>
+        <tbody>
+          <tr><td>State Boards</td><td>1,000,000+</td><td><div class="barcell"><i style="width:130px"></i>130 M+</div></td><td>Regional languages, local culture</td></tr>
+          <tr><td>CBSE</td><td>24,000+</td><td><div class="barcell"><i style="width:21px"></i>21 M+</div></td><td>STEM, competitive exam prep</td></tr>
+          <tr><td>ICSE</td><td>2,600+</td><td><div class="barcell"><i style="width:4px"></i>2.5 M+</div></td><td>English proficiency, holistic learning</td></tr>
+          <tr><td>International</td><td>600+</td><td><div class="barcell"><i style="width:2px"></i>0.2 M+</div></td><td>Global outlook, critical thinking</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Board figures as cited in our research deck (UDISE+, 2021–22).</p>
+    <div class="facil reveal"><span>Extracurricular facilities</span><span>Access to technology</span><span>Sanitation and hygiene</span><span>Libraries and laboratories</span><span>Classroom infrastructure</span></div>
+  </div>
+</section>
+
+<!-- BRAINSTORM -->
+<section id="brainstorm" style="background:var(--paper)">
+  <div class="wrap two">
+    <div class="reveal">
+      <div class="kick"><b>02</b>Brainstorming</div>
+      <h2>80–100 ideas, <span class="g">sorted by relevance</span></h2>
+      <p class="lede">The whole team added words about education to one chart, then sorted them into four tiers. The “most relevant” tier set our direction.</p>
+      <div class="tiers"><span>Most relevant</span><span>Relevant</span><span>Least relevant</span><span>Not relevant</span></div>
+      <div class="relev reveal" style="margin-top:30px">
+        <div class="disc">Most<br>relevant<small>the words we kept</small></div>
+        <div class="words" id="words"></div>
+      </div>
+    </div>
+    <figure class="photo reveal" data-cap="Brainstorming on the chart" style="height:620px"><img src="img/brainstorm.jpg" alt="Team brainstorming around a large paper chart" loading="lazy"></figure>
+  </div>
+</section>
+
+<!-- INVESTIGATION -->
+<section class="inv" id="investigation">
+  <div class="wrap">
+    <div class="two">
+      <div class="reveal">
+        <div class="kick"><b>03</b>Investigation</div>
+        <h2>Mapping the system <span class="g">on a wall</span></h2>
+      </div>
+      <p class="lede reveal" style="margin-top:0">Using the design thinking investigation method, we pinned everything from brainstorming and secondary research to a board and linked it with string: who, what, why, when, where and how. Following each thread from the student's point of view showed us that <b>students are the most affected stakeholders</b>.</p>
+    </div>
+    <div class="wallgrid reveal">
+      <figure class="photo" data-cap="The investigation board: who, what, why, when, where, how"><img src="img/wall-1.jpg" alt="Investigation board with pinned notes and strings around the word EDUCATION" loading="lazy"></figure>
+      <figure class="photo" data-cap="Detail: curriculum, course and activities"><img src="img/wall-detail-1.jpg" alt="Close-up of curriculum and course notes linked by string" loading="lazy"></figure>
+      <figure class="photo" data-cap="Detail: medium, classroom and electronic learning"><img src="img/wall-detail-2.jpg" alt="Close-up of notes on medium, classroom learning and electronic learning" loading="lazy"></figure>
+      <figure class="photo" data-cap="Early word map around EDUCATION"><img src="img/wall-education.jpg" alt="Hand-written word map around the word EDUCATION" loading="lazy"></figure>
+      <figure class="photo" data-cap="The finished board"><img src="img/wall-2.jpg" alt="The complete investigation board in a frame" loading="lazy"></figure>
+    </div>
+    <div class="mapbox reveal">
+      <figure class="photo" data-cap="Digitised investigation map" style="background:#fff"><img src="img/investigation-map.jpg" alt="Digital bubble map connecting education to curriculum, boards, facilities, aspirations and more" loading="lazy"></figure>
+      <div>
+        <h3>The digitised map</h3>
+        <p>Each coloured thread is one path a student travels through the system.</p>
+        <ul class="legend">
+          <li><i style="background:#1f2a5a"></i>Student → Curriculum → Policies</li>
+          <li><i style="background:#e0522b"></i>Student → Hierarchy → Curriculum → Medium → Boards</li>
+          <li><i style="background:#2aa35a"></i>Student → Facilities → Rural/Urban</li>
+          <li><i style="background:#2f8fe0"></i>Student → Extracurricular → Personality development → Medium → Aspirations</li>
+          <li><i style="background:#8b52d9"></i>Student → Hierarchy → Language flexibility → Career opportunities → Aspirations</li>
+          <li><i style="background:#f09a2a"></i>Student → Hierarchy → Boards → Subjects → Personality development</li>
+          <li><i style="background:#e03aa8"></i>Student → Curriculum → Classroom learning</li>
+          <li><i style="background:#f5c04a"></i>Student → Courses → Facilities → Supporting students with disability</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARD SORTING -->
+<section id="sorting">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kick"><b>04</b>Card sorting</div>
+      <h2>Four focus areas. <span class="g">We chose expenditure.</span></h2>
+      <p class="lede">Card sorting grouped everything into four areas that affect students most. Select an area to see its cards.</p>
+    </div>
+    <div class="sortbtns reveal" role="tablist" id="sortbtns"></div>
+    <div class="cards" id="cards" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="prob" id="problem">
+  <div class="wrap">
+    <div class="two">
+      <div class="reveal">
+        <div class="kick"><b>05</b>Design project · Problem statement</div>
+        <p class="ttl">Expense on stationery</p>
+        <h2>Paying too much, <span class="g">wasting too much</span></h2>
+      </div>
+      <p class="lede reveal" style="margin-top:0">Students and their families spend heavily on physical and digital study materials and stationery. It strains household budgets and raises questions of sustainability and access. Without streamlined, cost-effective options, the result is waste, inequality and inefficient use of materials. We set out to cut these costs while keeping access to good-quality, affordable, eco-friendly resources.</p>
+    </div>
+    <div class="stats">
+      <div class="stat reveal" style="--c:var(--ochre)"><b data-count="2.5–3 L">2.5–3 L</b><span>approx. students pursuing design in India</span></div>
+      <div class="stat reveal" style="--c:var(--moss)"><b>2,200+</b><span>design schools in India</span><div class="split"><span><em>490+</em>Government</span><span><em>1,700+</em>Private</span></div></div>
+      <div class="stat reveal" style="--c:var(--blue)"><b>₹20–40K</b><span>range each design student spends per year on stationery</span></div>
+      <div class="stat reveal" style="--c:#fff"><b>35–40%</b><span>of stationery and art supplies used in Indian art and design schools estimated to go to waste</span></div>
+    </div>
+    <p class="note">Figures as compiled in our secondary research. They are estimates, not our own measurements.</p>
+  </div>
+</section>
+
+<!-- POSSIBLE SOLUTIONS -->
+<section id="ideas">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kick"><b>06</b>Possible solutions</div>
+      <h2>Four ideas, <span class="g">two developed</span></h2>
+    </div>
+    <div class="ideas">
+      <div class="idea pick reveal"><h3>Stationery exchange platform</h3><p>An app for buying and selling used stationery, for affordability and sustainability.</p><span class="tag">Developed · Solution 1</span><a href="#solution-1">Jump to the app ↓</a></div>
+      <div class="idea pick reveal"><h3>Workspace with stationery access</h3><p>A shared physical space that lends stationery on an issue-and-return basis.</p><span class="tag">Developed · Solution 2</span><a href="#solution-2">Jump to the space ↓</a></div>
+      <div class="idea reveal"><h3>Open curriculum with digital access</h3><p>Partner with education boards on open-source, government-backed digital curriculum repositories.</p><span class="tag">Explored</span></div>
+      <div class="idea reveal"><h3>Zero-waste material campaigns</h3><p>Awareness campaigns and school initiatives promoting zero-waste practices for educational materials.</p><span class="tag">Explored</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION 1 -->
+<div class="chap" id="solution-1" style="--c:var(--blue-l)">
+  <span class="num" aria-hidden="true">01</span>
+  <div class="wrap reveal">
+    <small>Design solution 1</small>
+    <h2>The REUSE app: a marketplace for pre-owned stationery</h2>
+    <div class="idea-l"><i>Idea</i><p>An app-based platform for buying and selling used stationery, promoting affordability and sustainability.</p></div>
+    <div class="obj">
+      <div><b>Objective</b><p>Connect people to buy and sell pre-owned, expensive stationery, making premium supplies more affordable.</p></div>
+      <div><b>Promise</b><p>Secure transactions, user convenience and a seamless interface.</p></div>
+      <div><b>Bigger picture</b><p>A circular economy that benefits students and professionals alike.</p></div>
+    </div>
+    <div class="dproc"><span>Empathize</span><span>Define</span><span>Ideate</span><span>Design</span></div>
+  </div>
+</div>
+
+<section id="s1-users">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kick"><b>1.1</b>Empathize &amp; define</div>
+      <h2>Two designers, <span class="g">two budgets</span></h2>
+    </div>
+    <div class="ptabs reveal" role="tablist" id="ptabs"></div>
+    <div class="pcard reveal" id="pcard" role="tabpanel"></div>
+    <h3 class="reveal" style="font-size:26px;margin-top:60px">Empathy map</h3>
+    <div class="emp reveal">
+      <div class="q" style="--c:var(--blue-l)"><h4>What they say</h4><ul><li>“Quality matters, but it's so expensive.”</li><li>“I wish there were affordable yet reliable second-hand options.”</li><li>“It's hard to find people who want to exchange or sell their leftovers.”</li></ul></div>
+      <div class="q" style="--c:var(--moss-l)"><h4>What they think</h4><ul><li>“Am I spending too much on supplies unnecessarily?”</li><li>“Are reused materials good enough for my projects?”</li><li>“How can I connect with others in my design community for mutual help?”</li></ul></div>
+      <div style="--c:var(--ochre-l)"><h4>What they do</h4><ul><li>Buy supplies frequently or occasionally, based on necessity.</li><li>Store leftover or unused materials but rarely find ways to pass them on.</li><li>Express interest in sustainable practices but lack clear access to them.</li></ul></div>
+      <div style="--c:var(--gray)"><h4>What they feel</h4><ul><li>Frustration over financial constraints, and guilt about contributing to waste.</li><li>Anxiety about keeping professional standards while avoiding waste.</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="s1-survey" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kick"><b>1.2</b>Observations from the survey</div>
+      <h2>Students want quality, <span class="g">and would happily reuse</span></h2>
+    </div>
+    <div class="charts">
+      <div class="card reveal">
+        <h4>How much do you weigh quality vs affordability when buying supplies?</h4>
+        <p class="sub">1 = least considered, 5 = most considered · % of respondents</p>
+        <div class="gbtn" role="group" aria-label="Show series"><button aria-pressed="true" data-g="both">Both</button><button aria-pressed="false" data-g="q">Quality</button><button aria-pressed="false" data-g="a">Affordability</button></div>
+        <div class="gb" id="gb"></div>
+        <div class="gx"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        <div class="lg"><span><i style="background:#7c8f73"></i>Quality</span><span><i style="background:var(--moss)"></i>Affordability</span></div>
+      </div>
+      <div class="card reveal pies">
+        <div class="pie" id="pie1"></div>
+        <div class="pie" id="pie2"></div>
+      </div>
+    </div>
+    <div class="bigstats">
+      <div class="bs reveal" style="--c:var(--blue-l)"><b class="cnt" data-n="53.8">0</b><b>%</b><span>have taken leftover stationery or art supplies from seniors</span></div>
+      <div class="bs reveal" style="--c:var(--gray)"><b class="cnt" data-n="64.1">0</b><b>%</b><span>are interested in reusing seniors' stationery and art materials</span></div>
+      <div class="bs reveal" style="--c:var(--navy);color:#fff"><b class="cnt" data-n="67.9">0</b><b>%</b><span>thought of selling or donating leftovers but couldn't find anyone to take them</span></div>
+      <div class="bs reveal" style="--c:var(--moss-l)"><b class="cnt" data-n="67.9">0</b><b>%</b><span>are interested in reselling excess stationery and art materials to juniors</span></div>
+    </div>
+    <div class="card reveal spendimg"><h4>How much do you spend (or spent as a student) on stationery and art supplies each month?</h4><p class="sub">Over half of the students reported frequent or occasional spending on stationery and art supplies. Bar widths follow the survey chart.</p>
+      <div class="pencil" id="pencil"><span style="--w:44.3%;--c:#a9c5e3">0–₹1,000</span><span style="--w:21.2%;--c:#fcc96d">₹1,000–2,000</span><span style="--w:17.1%;--c:#ceda83">₹2,000–3,000</span><span style="--w:11.5%;--c:#7fb0d6">₹3,000–5,000</span><span style="--w:5.9%;--c:#dca55a">₹5,000+</span><i aria-hidden="true"></i></div></div>
+  </div>
+</section>
+
+<section id="s1-interviews">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kick"><b>1.3</b>Insights from interviews</div>
+      <h2>What students asked <span class="g">the platform to do</span></h2>
+      <p class="lede">Tap a card to open it.</p>
+    </div>
+    <div class="ins" id="ins1"></div>
+  </div>
+</section>
+
+<section id="s1-brand" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kick"><b>1.4</b>Ideate &amp; design · Brand guidelines</div>
+      <h2>Letters that <span class="g">overlap and reuse each other</span></h2>
+    </div>
+    <div class="brand-g">
+      <div class="bl reveal"><img src="img/logo.png" alt="REUSE logo"><p>Bold, interconnected letters for unity between creators and resources. The overlap stands for the circular economy.</p></div>
+      <div class="reveal">
+        <div class="sw" id="sw"></div>
+        <div class="typo"><div><b style="font-family:var(--d);text-transform:uppercase">Oswald</b><small>Display and headings</small></div><div><b style="font-family:var(--s)">League Spartan</b><small>Sub-heads and UI text</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s1-structure">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kick"><b>1.5</b>Structure</div>
+      <h2>From architecture <span class="g">to wireframes</span></h2>
+    </div>
+    <div class="dtabs reveal" role="tablist" id="dtabs">
+      <button role="tab" aria-selected="true" data-i="0">Information architecture</button>
+      <button role="tab" aria-selected="false" data-i="1">User flow: buy &amp; sell</button>
+      <button role="tab" aria-selected="false" data-i="2">Wireframes</button>
+    </div>
+    <figure class="dview reveal" id="dview"><img id="dimg" src="img/ia.jpg" alt="Information architecture: login leads to Home, About, Sell, Donate and Profile branches"><p id="dcap">Login → Home, About us, Sell, Donate, Profile. Click to enlarge.</p></figure>
+  </div>
+</section>
+
+<section class="appsec" id="s1-app">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kick"><b>1.6</b>Application</div>
+      <h2>Click through <span class="g">the app</span></h2>
+      <p class="lede">Pick a flow, then use the arrows or tap the phone to move through it.</p>
+    </div>
+    <div class="proto">
+      <div class="flows reveal" role="tablist" id="flows"></div>
+      <div class="pstage reveal">
+        <div class="phone"><div class="notch"></div><div class="scr" id="pscr" tabindex="0" role="button" aria-label="Next screen"><img id="pimg" src="img/s-splash.jpg" alt=""></div></div>
+        <div class="pctl"><button id="prev" aria-label="Previous screen">←</button><div class="dots" id="dots"></div><button id="next" aria-label="Next screen">→</button></div>
+        <p class="pcap" id="pcap"></p>
+      </div>
+    </div>
+    <div class="onb reveal" aria-label="Onboarding screens">
+      <figure><img src="img/s-splash.jpg" alt="Splash: REUSE hello!" loading="lazy"></figure>
+      <figure><img src="img/s-onb1.jpg" alt="Onboarding: Find gems, not junk. Start creating sustainably!" loading="lazy"></figure>
+      <figure><img src="img/s-onb2.jpg" alt="Onboarding: Declutter. Earn. Inspire. Pass it on!" loading="lazy"></figure>
+      <figure><img src="img/s-onb3.jpg" alt="Onboarding: Design together. Thrive together. Welcome to Reuse!" loading="lazy"></figure>
+      <figure><img src="img/s-login.jpg" alt="Login with mobile number, email, Facebook or Google" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION 2 -->
+<div class="chap" id="solution-2" style="--c:var(--ochre-l)">
+  <span class="num" aria-hidden="true">02</span>
+  <div class="wrap reveal">
+    <small>Design solution 2</small>
+    <h2>A co-working stationery bank</h2>
+    <div class="idea-l"><i>Idea</i><p>A creative co-working space where students and professionals access affordable stationery and art supplies through memberships or daily fees.</p></div>
+    <div class="obj">
+      <div><b>Goal</b><p>A space that promotes sustainability, accessibility and creativity by reusing pre-owned art materials.</p></div>
+      <div><b>Target audience</b><p>Students, professionals, and anyone in art and design fields.</p></div>
+      <div><b>Revenue</b><p>Membership and per-day fee options.</p></div>
+    </div>
+    <div class="dproc"><span>Define</span><span>Ideate</span><span>Design</span></div>
+  </div>
+</div>
+
+<section id="s2-research">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kick"><b>2.1</b>Primary research · from our survey</div>
+      <h2>Would students use <span class="g">a stationery bank?</span></h2>
+    </div>
+    <div class="dash">
+      <div class="dt reveal" style="--c:var(--navy);--t:#fff"><b><span class="cnt" data-n="60.9">0</span>%</b><span>use high-quality or expensive stationery for projects or assignments</span></div>
+      <div class="dt w2 reveal" style="--c:var(--moss-l)"><span style="margin-top:0;font-weight:600">Difficulty faced in accessing expensive stationery</span>
+        <div class="diff" id="diff"><i style="background:var(--navy);color:#fff" data-w="52.2">Cost 52.2%</i><i style="background:var(--moss)" data-w="30.4">Limited use 30.4%</i><i style="background:var(--ochre)" data-w="17.4">Storage 17.4%</i></div></div>
+      <div class="dt reveal" style="--c:var(--gray)"><b><span class="cnt" data-n="73.9">0</span>%</b><span>are interested in a stationery bank where they can issue expensive materials and work on-site</span></div>
+      <div class="dt reveal" style="--c:var(--ochre)"><b><span class="cnt" data-n="82.6">0</span>%</b><span>want craft materials like glue and boards at the stationery bank</span></div>
+      <div class="dt reveal" style="--c:var(--blue-l)"><b><span class="cnt" data-n="82.6">0</span>%</b><span>are interested in renting supplies for a small fee instead of buying</span></div>
+      <div class="dt reveal" style="--c:var(--moss)"><b><span class="cnt" data-n="78.3">0</span>%</b><span>expect access to tools such as cutting machines and printers</span></div>
+      <div class="dt reveal" style="--c:var(--gray)"><b><span class="cnt" data-n="74">0</span>%</b><span>like the idea of a stationery workstation</span></div>
+      <div class="dt w2 reveal" style="--c:var(--navy);--t:#fff"><b>₹100–300</b><span>the most students would pay per hour to use such a facility</span></div>
+    </div>
+    <h3 class="reveal" style="font-size:26px;margin-top:60px">Insights from interviews about a co-working space</h3>
+    <div class="ins ins4" id="ins2"></div>
+  </div>
+</section>
+
+<section id="s2-secondary" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kick"><b>2.2</b>Secondary research</div>
+      <h2>Challenges faced by <span class="g">Indian students</span></h2>
+    </div>
+    <div class="chal reveal">
+      <div style="--c:var(--ochre)"><h4>Financial constraints</h4><ul><li>High costs of specialised stationery</li><li>Economic inequality</li></ul></div>
+      <div style="--c:var(--moss)"><h4>Institutional &amp; curriculum demands</h4><ul><li>Rigorous projects</li><li>Budget allocations</li><li>Examinations and portfolios</li></ul></div>
+      <div style="--c:var(--blue)"><h4>Psychological &amp; academic impact</h4><ul><li>Missed opportunities</li><li>Stress and anxiety</li></ul></div>
+      <div style="--c:var(--navy)"><h4>Lack of alternatives</h4><ul><li>DIY or low-cost substitutes</li><li>Sharing among students</li></ul></div>
+    </div>
+    <div class="sec reveal">
+      <div><b>60%</b><p>reported financial strain due to stationery costs</p><small>National Design Institute Survey (2020)</small></div>
+      <div><b>35%</b><p>avoided certain electives that need high-cost materials</p><small>National Design Institute Survey (2020)</small></div>
+      <div><b>70%</b><p>in state colleges rely on low-quality alternatives or donations</p><small>Public Art College Interviews (2019)</small></div>
+      <div><b>45%</b><p>of architecture students compromised on submission quality due to cost</p><small>Council of Architecture Report (2018)</small></div>
+      <div><b>85%</b><p>said lack of access to proper materials hindered their creative growth</p><small>As cited in the deck</small></div>
+      <div><b>15%</b><p>of colleges offer free or shared creative workspaces with tools</p><small>Education Ministry Report (2020)</small></div>
+      <div><b>35%</b><p>supported shared resources or “stationery libraries”</p><small>Online communities, Reddit (2022)</small></div>
+      <div><b>50%</b><p>skipped at least one project because they couldn't afford materials</p><small>India Arts Foundation Survey (2021)</small></div>
+    </div>
+    <p class="note">These figures and sources are reproduced as compiled in our project deck and have not been re-verified for this page.</p>
+  </div>
+</section>
+
+<section id="s2-ideate">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center">
+      <div class="kick" style="justify-content:center"><b>2.3</b>Solution &amp; ideation</div>
+      <h2 style="margin:0 auto">Students + REUSE = <span class="g">savings + access</span></h2>
+    </div>
+    <div class="eq reveal"><span class="ch" style="--c:var(--moss)">Students</span><span class="op">=</span><img src="img/logo.png" alt="REUSE"><span class="op">=</span><span class="ch" style="--c:var(--ochre)">Money saving</span><span class="op">+</span><span class="ch" style="--c:var(--blue)">Resource availability</span></div>
+    <div class="feats reveal"><span style="--c:var(--moss)">Co-working space</span><span style="--c:var(--ochre)">Memberships or subscriptions</span><span style="--c:var(--blue)">Material sourcing</span><span style="--c:var(--blue-l)">Walk-in facilities</span><span style="--c:var(--ochre-l)">Donation programme</span><span style="--c:var(--moss-l)">Resource management system</span></div>
+
+    <h3 class="reveal" style="font-size:26px;margin-top:70px">Business model canvas</h3>
+    <div class="bmc reveal">
+      <button class="kp" style="--c:var(--blue)"><h4>Key partners</h4><ul><li><b>Supply vendors</b> of physical art materials</li><li><b>Local colleges</b> for outreach and memberships</li><li><b>Maintenance services</b> for space and equipment</li></ul></button>
+      <button style="--c:var(--blue)"><h4>Key activities</h4><ul><li>Workspace management</li><li>Product inventory management</li><li>Membership management and student discounts</li></ul></button>
+      <button class="vp" style="--c:var(--gray)"><h4>Value propositions</h4><ul><li><b>Affordable access</b> to workspace and supplies</li><li><b>One-stop solution:</b> work, create and access tools under one roof</li><li><b>Quality tools</b> without ownership costs</li><li><b>Community</b> to collaborate, learn and grow</li><li><b>Flexibility:</b> pay-per-use or membership</li></ul></button>
+      <button style="--c:var(--moss)"><h4>Customer relationships</h4><ul><li>Personalised support on tools and workspace</li><li>Student discounts and loyalty rewards</li></ul></button>
+      <button class="cs" style="--c:var(--moss)"><h4>Customer segments</h4><ul><li><b>Primary:</b> students in art, design and creative disciplines</li><li><b>Secondary:</b> professionals seeking affordable co-working</li></ul></button>
+      <button style="--c:var(--blue)"><h4>Key resources</h4><ul><li>Physical space and supply counters</li><li>Tools and inventory</li><li>Reservation, payment and inventory software</li><li>Staff</li></ul></button>
+      <button style="--c:var(--moss)"><h4>Channels</h4><ul><li>Physical location</li><li>Social media</li><li>College partnerships</li></ul></button>
+      <button class="cost" style="--c:var(--ochre)"><h4>Cost structure</h4><ul><li><b>Fixed:</b> rent, utilities, salaries, equipment depreciation</li><li><b>Variable:</b> inventory, maintenance, marketing</li><li><b>Technology:</b> software and hardware upgrades</li></ul></button>
+      <button class="rev" style="--c:var(--ochre)"><h4>Revenue streams</h4><ul><li><b>Membership fees</b> from students and professionals</li><li><b>Pay-per-use</b> daily or hourly rental</li><li><b>Tool usage fees</b> for digital tools and consumables</li></ul></button>
+    </div>
+
+    <div class="matrix">
+      <div class="reveal"><p class="mtitle">SWOT analysis</p>
+        <div class="quad">
+          <div style="--c:var(--ochre)"><h4>Strengths</h4><ul><li>Affordable access for students</li><li>Diverse offerings</li><li>Community building</li><li>Sustainability focus</li><li>Membership model</li><li>Convenience, flexibility</li></ul></div>
+          <div style="--c:var(--gray)"><h4>Weaknesses</h4><ul><li>High initial investment</li><li>Limited usability</li><li>Maintenance challenges</li><li>Seasonal demand</li><li>Staffing needs</li><li>Location dependency, scalability</li></ul></div>
+          <div style="--c:var(--blue)"><h4>Opportunities</h4><ul><li>Collaborations with institutions</li><li>Skill development workshops</li><li>Corporate tie-ups</li><li>Growing creative industry</li></ul></div>
+          <div style="--c:var(--moss)"><h4>Threats</h4><ul><li>Competition</li><li>Economic fluctuations</li><li>Technology obsolescence</li><li>User behaviour</li></ul></div>
+          <span class="hub">SWOT</span>
+        </div>
+      </div>
+      <div class="reveal"><p class="mtitle">BCG matrix · market growth × market share</p>
+        <div class="quad">
+          <div style="--c:var(--gray)"><h4>Stars <span>★</span></h4><ul><li>Reusable art materials in high demand (premium sketching tools, canvases, specialty paints)</li><li>Customised kits for specific art forms</li></ul></div>
+          <div style="--c:var(--moss)"><h4>Question marks <span>?</span></h4><ul><li>Eco-friendly art materials</li><li>An art-material sharing platform that could grow quickly</li></ul></div>
+          <div style="--c:var(--ochre)"><h4>Cash cows</h4><ul><li>Basic art supplies (pencils, erasers, rulers, T-scales)</li><li>Long-term subscriptions for refills</li></ul></div>
+          <div style="--c:var(--blue)"><h4>Dogs</h4><ul><li>Outdated or low-quality supplies (used markers, dried paints)</li><li>Niche materials like gold leaf or pottery glazes</li></ul></div>
+          <span class="hub">BCG</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s2-journey" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kick"><b>2.4</b>Journey map &amp; 4 P's</div>
+      <h2>From first post <span class="g">to loyal member</span></h2>
+    </div>
+    <div class="jsteps reveal" role="tablist" id="jsteps"></div>
+    <div class="jcurve reveal"><svg viewBox="0 0 1000 200" id="jsvg" role="img" aria-label="Emotion curve: hopeful, anxious, curious, skeptical, confident, nervous, relieved, satisfied, proud, loyal"></svg></div>
+    <div class="jpanel" id="jpanel" role="tabpanel"></div>
+    <div class="matrix" style="margin-top:40px">
+      <div class="reveal"><p class="mtitle">4 P's</p>
+        <div class="quad">
+          <div style="--c:var(--moss)"><h4>Product</h4><ul><li>Pre-owned art materials still in usable condition: paints, brushes, canvases, sketchpads, easels, markers, crafting tools</li><li>Eco-friendly positioning</li></ul></div>
+          <div style="--c:var(--blue)"><h4>Price</h4><ul><li>Monthly or annual memberships for unlimited use of art materials</li></ul></div>
+          <div style="--c:var(--gray)"><h4>Place</h4><ul><li>Central location near art schools, universities and creative hubs</li><li>Sections by material type; a cosy, well-lit studio</li><li>Extended weekend hours</li></ul></div>
+          <div style="--c:var(--ochre)"><h4>Promotion</h4><ul><li>Instagram and YouTube</li><li>Schools, universities and art communities</li><li>First-time discounts and free trials</li><li>“Breathe New Life Into Old Art Supplies”</li></ul></div>
+          <span class="hub">4 P's</span>
+        </div>
+      </div>
+      <div class="reveal" style="align-self:center">
+        <p class="lede" style="margin-top:0">The journey moves from hope and curiosity through a nervous moment at sign-up, then settles into satisfaction, pride and loyalty once members use the space and see their materials reused.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="spat" id="spatial">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kick"><b>2.5</b>Spatial design · 70 × 35 ft</div>
+      <h2>Building the space <span class="g">in 2D and 3D</span></h2>
+      <p class="lede">I modelled the stationery bank in 3D from the 2D plan: a reception, shared work tables, a central drafting area, storage room and supply counters.</p>
+    </div>
+    <figure class="layout2d reveal" data-cap="2D layout, 70 × 35 ft"><span class="dim">70 ft × 35 ft</span><img src="img/layout-2d.jpg" alt="2D floor plan with reception, four work tables, drafting area, storage room and supply lockers" loading="lazy"></figure>
+    <div class="three reveal">
+      <div class="tstage" id="tstage"></div>
+      <div class="tthumbs" role="tablist" id="tthumbs"></div>
+    </div>
+    <p class="note">The 3D views change every few seconds. Hover to pause, click a view to jump to it, or click the large image to enlarge it.</p>
+  </div>
+</section>
+
+<section class="concl">
+  <div class="wrap reveal">
+    <div class="kick" style="justify-content:center"><b>✦</b>Conclusion</div>
+    <h2>Less spending, <span class="g">less waste, more sharing</span></h2>
+    <p>Through design thinking we tackled the cost of stationery for students: identifying key pain points, then shaping user-centred answers, from shared stationery banks to a resale app. Together they ease financial strain while encouraging sustainability and collaboration. The next step is to refine these ideas further.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="fl" src="img/logo-light.png" alt="REUSE">
+    <dl class="cr">
+      <div><dt>My role</dt><dd>Researcher, visual designer, 3D modeler</dd></div>
+      <div><dt>Project</dt><dd>Group project, design thinking</dd></div>
+      <div><dt>Programme</dt><dd>M.Des, Semester 1</dd></div>
+      <div><dt>By</dt><dd>Sahil Pawar and team</dd></div>
+    </dl>
+    <p class="disc">Re.Use is a student design project. Survey figures come from our own student survey; other figures are from secondary sources as cited in the project deck. Product photos in the app screens are placeholders.</p>
+    <a href="#top" class="top">↑ Back to top</a>
+  </div>
+</footer>
+
+<div class="copied" id="copied">Copied</div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><button aria-label="Close">×</button><div><img alt=""><p></p></div></div>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+const once=(el,fn,t=.3)=>new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){fn();o.disconnect()}}),{threshold:t}).observe(el);
+
+/* hero */
+requestAnimationFrame(()=>setTimeout(()=>$('.hero').classList.add('ready'),60));
+
+/* reveal, progress, nav */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+const nav=$('#nav'),prog=$('#prog'),links=$$('.nav a.l'),secs=links.map(a=>$(a.getAttribute('href')));
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';nav.classList.toggle('solid',scrollY>60);
+ let c=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)c=i});links.forEach((a,i)=>a.classList.toggle('on',i===c))},{passive:true});
+
+/* count-ups */
+$$('.cnt').forEach(el=>once(el,()=>{const n=+el.dataset.n,dec=String(n).includes('.')?1:0;if(RM){el.textContent=n.toFixed(dec);return}let s=null;const st=ts=>{s=s||ts;const p=Math.min((ts-s)/1300,1);el.textContent=(n*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)},.5));
+
+/* words */
+const W=['Students','Teachers','Schools','Colleges','Universities','Quality learning','Practical examples','Policies','Expense','Government','Subsidies','Books','Mental health','Passion','Growth','Schemes'];
+$('#words').innerHTML=W.map((w,i)=>`<span style="transition-delay:${i*45}ms">${w}</span>`).join('');
+
+/* card sorting */
+const CS=[
+ {n:'Expenditure',c:'#a9c5d6',pick:1,d:'Fees, materials and living costs',k:['Textbooks','Materials / stationery','Uniforms','Limited access to expensive learning materials','Subsidies','Low-income families','Accommodation and living expenses','Technology expense','Tuition and academic fees','Transportation','Examination and certification','Classroom learning','Holistic education']},
+ {n:'Mental health',c:'#dbe6a1',d:'Pressure, stress and support',k:['Academic pressure','Rigid hierarchical structure','Stress and anxiety','Competition','Lack of counselling','Lack of awareness','Less time for extracurricular activities','Poor social skills','Personality development','Guardian']},
+ {n:'School dropouts',c:'#fcd789',d:'Who leaves, and why',k:['More in rural areas','Lack of basic infrastructure','Socio-economic disparities','Curriculum relevance','Non-native language','Fewer career opportunities','No guidance or academic counselling','Underprivileged backgrounds']},
+ {n:'Board facilities',c:'#b8dfc8',d:'Services, boards and policy',k:['Curriculum','Boards','Hierarchy','Facilities','Provisions','Government','Policies']}];
+const sb=$('#sortbtns'),cd=$('#cards');
+sb.innerHTML=CS.map((c,i)=>`<button role="tab" aria-selected="${i==0}" data-i="${i}" style="--c:${c.c}">${c.pick?'<span class="pick">CHOSEN</span>':''}<b>${c.n}</b><small>${c.k.length} cards · ${c.d}</small></button>`).join('');
+function showCS(i){const c=CS[i];$$('button',sb).forEach((b,k)=>b.setAttribute('aria-selected',k==i));cd.innerHTML=c.k.map((k,j)=>`<span style="--c:${c.c};--r:${((j*37)%7-3)*.6}deg;--dl:${j*35}ms">${k}</span>`).join('')}
+sb.onclick=e=>{const b=e.target.closest('button');if(b)showCS(+b.dataset.i)};
+showCS(0);
+
+/* personas */
+const P=[
+ {n:'Arjun',t:'The budget-conscious designer',m:[['Age','22'],['Gender','Male'],['Education','Third-year student at a design institute'],['Living','Shared accommodation, limited monthly allowance from family']],
+  b:[['Goals',['Create high-quality projects with minimal spend on supplies','Find affordable but good-quality materials','Long term: save for design tools and courses','Contribute to a more sustainable design community']],['Behaviour &amp; habits',['Buys supplies more than twice a month','Spends around ₹1,000–₹2,000 a month on stationery','Searches for discounts or second-hand options but rarely finds good ones','Hesitant about leftovers due to stigma or availability']],['Motivations',['Prefers sustainability to reduce environmental impact','Believes in sharing resources within the design community','Excited by subsidised or recycled supplies']],['Technology',['Uses social media and student networks to share resources','Comfortable buying stationery through apps or websites']]]},
+ {n:'Rita',t:'The quality-oriented artist',m:[['Age','24'],['Gender','Female'],['Education','Freelance artist, recent design graduate'],['Living','Independent, home studio or rented space']],
+  b:[['Goals',['Professional-quality work for client projects','Use branded, reliable supplies','Long term: keep a reputation for quality','Sell unused or excess materials sustainably']],['Behaviour &amp; habits',['Buys occasionally but spends more per purchase','Chooses supplies strictly on quality','Considers donating or selling excess, but finds it inconvenient']],['Motivations',['Tools must match her professional standards','Wants sustainability without losing quality','Open to platforms for exchanging or selling materials']],['Technology',['Buys from Amazon and specialty art stores','Open to dedicated apps for art-resource sharing']]]}];
+const pt=$('#ptabs'),pc=$('#pcard');
+pt.innerHTML=P.map((p,i)=>`<button class="ptab" role="tab" aria-selected="${i==0}" data-i="${i}">${p.n}<small>${p.t}</small></button>`).join('');
+function showP(i){const p=P[i];$$('.ptab',pt).forEach((b,k)=>b.setAttribute('aria-selected',k==i));
+ pc.innerHTML=`<div class="side fadeswap"><div class="av">${p.n[0]}</div><h3>${p.n}</h3><p class="tl">${p.t}</p><dl>${p.m.map(m=>`<div><dt>${m[0]}</dt><dd>${m[1]}</dd></div>`).join('')}</dl></div><div class="main fadeswap">${p.b.map(b=>`<div class="box"><h4>${b[0]}</h4><ul>${li(b[1])}</ul></div>`).join('')}</div>`}
+pt.onclick=e=>{const b=e.target.closest('.ptab');if(b)showP(+b.dataset.i)};showP(0);
+
+/* grouped bars */
+const Q=[3.8,3.8,21.8,39.7,30.8],A=[3.8,12.8,41,28.2,14.1],gb=$('#gb');
+gb.innerHTML=Q.map((q,i)=>`<div class="g"><i class="q" data-v="${q}%" data-h="${q}"></i><i class="a" data-v="${A[i]}%" data-h="${A[i]}"></i></div>`).join('');
+once(gb,()=>$$('i',gb).forEach(i=>i.style.height=(i.dataset.h/45*100)+'%'),.4);
+$$('.gbtn button').forEach(b=>b.onclick=()=>{$$('.gbtn button').forEach(x=>x.setAttribute('aria-pressed',x===b));gb.classList.remove('only-q','only-a');if(b.dataset.g!=='both')gb.classList.add('only-'+b.dataset.g)});
+
+/* pies */
+function pie(el,title,parts){const C=2*Math.PI*45;let off=0;
+ el.innerHTML=`<svg viewBox="0 0 120 120" aria-hidden="true">${parts.map(p=>{const s=`<circle cx="60" cy="60" r="45" stroke="${p[2]}" stroke-dasharray="0 ${C}" stroke-dashoffset="${-off}" data-len="${p[1]/100*C}"/>`;off+=p[1]/100*C;return s}).join('')}</svg><div><h4>${title}</h4><ul>${parts.map(p=>`<li><i style="background:${p[2]}"></i>${p[0]}<b>${p[1]}%</b></li>`).join('')}</ul></div>`;
+ once(el,()=>$$('circle',el).forEach(c=>c.style.strokeDasharray=`${c.dataset.len} ${C}`),.4)}
+pie($('#pie1'),'Interested in buying subsidised, second-hand stationery and art supplies?',[['Yes',53.8,'#ceda83'],['Maybe',30.8,'#fcc96d'],['No',15.4,'#8ac6ea']]);
+pie($('#pie2'),'Have you ever passed on your leftover stationery or art material?',[['Yes',69.2,'#ceda83'],['No',30.8,'#fcc96d']]);
+
+/* insight accordions */
+function acc(el,items){el.innerHTML=items.map((x,i)=>`<button class="insc" aria-expanded="false" style="--c:${x.c}"><h4>${x.t}<i aria-hidden="true">+</i></h4><span class="peek">${x.p}</span><div class="bd">${x.b.map(b=>`<p>${b}</p>`).join('')}</div></button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('.insc');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')}}
+acc($('#ins1'),[
+ {t:'User needs &amp; expectations',c:'var(--moss)',p:'Convenience, cost, authenticity',b:['<b>Convenience:</b> clear categories for textbooks, notes and stationery, with search and filters by course, subject or material.','<b>Cost-effectiveness:</b> affordable prices and the option to negotiate with sellers.','<b>Authenticity:</b> worry about damaged items, so seller ratings, profiles and condition checks.']},
+ {t:'Features &amp; functions',c:'var(--gray)',p:'Eco metrics and community',b:['<b>Eco-friendly focus:</b> show how much waste was saved by buying second-hand.','<b>Community:</b> a forum or chat to discuss materials and share recommendations; giveaways for unsold items.']},
+ {t:'Design aesthetics &amp; branding',c:'var(--moss)',p:'Clean, creative, sustainable',b:['<b>Visual appeal:</b> clean, minimal design that still feels creative, with vibrant colours and dynamic visuals.','<b>Branding:</b> an eco-conscious, student-friendly platform, with a tagline like “Reuse, Resell, Redesign Education”.']},
+ {t:'Payment &amp; logistics',c:'var(--blue)',p:'Secure payments, local delivery',b:['<b>Payments:</b> UPI, PayPal, bank transfer, and cash on delivery for local deals.','<b>Delivery:</b> hyper-local delivery or pickup points to cut costs.']},
+ {t:'Incentives &amp; gamification',c:'var(--gray)',p:'Impact tracker and badges',b:['<b>Incentives:</b> an impact tracker showing how much waste each user has saved.','<b>Gamification:</b> badges like “Eco-Hero” or “Swap Star”, levels and leaderboards.']},
+ {t:'Feedback &amp; improvements',c:'var(--moss)',p:'An in-app feedback loop',b:['A feedback option inside the app to gather suggestions and keep improving the experience.']}]);
+acc($('#ins2'),[
+ {t:'Flexible membership plans',c:'var(--moss)',p:'Daily to semester-based',b:['Daily, weekly, monthly or semester-based plans.']},
+ {t:'Features &amp; functions',c:'var(--gray)',p:'Discipline-specific supplies',b:['Art supplies for design students and drafting tools for architecture students.']},
+ {t:'Digital booking &amp; inventory',c:'var(--moss)',p:'Browse and reserve online',b:['A simple app or platform to browse available supplies and reserve items.']},
+ {t:'Creative collaboration spaces',c:'var(--gray)',p:'Whiteboards and showcase walls',b:['Collaborative areas with whiteboards, bulletin boards and space to show finished work.']}]);
+
+/* palette */
+const SW=[['Navy blue','#1F3D7A','#fff'],['Light blue','#8AC6EA'],['Light gray','#ECEAEA'],['Moss green','#CEDA83'],['Ochre','#FCC96D']];
+$('#sw').innerHTML=SW.map(s=>`<button style="--c:${s[1]};${s[2]?'--t:#fff':''}" data-hex="${s[1]}" aria-label="Copy ${s[0]} ${s[1]}"><b>${s[0]}</b>${s[1]}</button>`).join('');
+const cp=$('#copied');$('#sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{navigator.clipboard.writeText(b.dataset.hex)}catch(_){}cp.textContent='Copied '+b.dataset.hex;if(document.documentElement.classList.contains('embedded')){const P=window.parent,ft=window.frameElement.getBoundingClientRect().top;cp.style.top=(Math.max(0,-ft)+P.innerHeight-70)+'px'}cp.classList.add('on');setTimeout(()=>cp.classList.remove('on'),1400)};
+
+/* diagrams */
+const DG=[['ia','Information architecture: Login → Home, About us, Sell, Donate, Profile','Login → Home, About us, Sell, Donate, Profile. Click to enlarge.'],['userflow','User flow for buying and selling, from login to checkout, tracking and review','Browse → cart → checkout → eco-friendly packaging → order → review. Selling: upload, price, preview, publish.'],['wireframes','Low-fidelity wireframes of ten app screens','Low-fidelity wireframes for home, login, categories, product, cart and listing.']];
+const dt=$('#dtabs'),di=$('#dimg'),dc=$('#dcap');
+dt.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=DG[+b.dataset.i];$$('button',dt).forEach(x=>x.setAttribute('aria-selected',x===b));di.style.opacity=0;setTimeout(()=>{di.src='img/'+d[0]+'.jpg';di.alt=d[1];dc.textContent=d[2];di.style.opacity=1},RM?0:150)};
+di.style.transition='opacity .3s';
+
+/* app prototype */
+const F=[
+ {n:'Onboarding',ic:'01',c:'var(--blue)',d:'Splash, three intro screens, login',s:[['s-splash','Splash: hello!'],['s-onb1','Find gems, not junk'],['s-onb2','Declutter. Earn. Inspire.'],['s-onb3','Design together. Thrive together.'],['s-login','Login']]},
+ {n:'Buy',ic:'02',c:'var(--moss)',d:'Browse, product details, checkout',s:[['s-home','Home: search and categories'],['s-home2','Home: listings'],['s-product','Product: diary'],['s-product2','Product: recycled notebook'],['s-checkout','Checkout with eco-friendly packaging option']]},
+ {n:'Sell',ic:'03',c:'var(--ochre)',d:'List your unused stationery',s:[['s-sellhome','Sell your stationery'],['s-category','Choose a category'],['s-adddetails','Add details and post']]},
+ {n:'Donate',ic:'04',c:'var(--gray)',d:'Give supplies to the community',s:[['s-donate','Donate your old supplies']]},
+ {n:'About &amp; profile',ic:'05',c:'var(--blue-l)',d:'Mission, vision and account',s:[['s-about','About us, vision and mission'],['s-profile','Profile']]}];
+let fi=0,si=0;const fl=$('#flows'),img=$('#pimg'),dots=$('#dots'),cap=$('#pcap'),pv=$('#prev'),nx=$('#next');
+fl.innerHTML=F.map((f,i)=>`<button class="flow" role="tab" aria-selected="${i==0}" data-i="${i}" style="--c:${f.c}"><span class="ic">${f.ic}</span><span><b>${f.n}</b><small>${f.d}</small></span><span class="cnt">${f.s.length} screen${f.s.length>1?'s':''}</span></button>`).join('');
+function render(){const f=F[fi],s=f.s[si];img.style.opacity=0;setTimeout(()=>{img.src='img/'+s[0]+'.jpg';img.alt=s[1];img.style.opacity=1},RM?0:150);
+ dots.innerHTML=f.s.map((_,i)=>`<i class="${i==si?'on':''}"></i>`).join('');cap.innerHTML=`${s[1]}<small>${f.n.replace('&amp;','&')} · ${si+1} of ${f.s.length}</small>`;pv.disabled=fi==0&&si==0;nx.disabled=fi==F.length-1&&si==f.s.length-1;$$('.flow',fl).forEach((b,k)=>b.setAttribute('aria-selected',k==fi))}
+function go(d){si+=d;if(si>=F[fi].s.length){if(fi<F.length-1){fi++;si=0}else si--}if(si<0){if(fi>0){fi--;si=F[fi].s.length-1}else si=0}render()}
+fl.onclick=e=>{const b=e.target.closest('.flow');if(b){fi=+b.dataset.i;si=0;render()}};
+pv.onclick=()=>go(-1);nx.onclick=()=>go(1);$('#pscr').onclick=()=>go(1);$('#pscr').onkeydown=e=>{if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft')go(-1)};
+F.flatMap(f=>f.s).forEach(s=>{const i=new Image();i.src='img/'+s[0]+'.jpg'});render();
+
+/* pencil */
+once($('#pencil'),()=>$('#pencil').classList.add('go'),.4);
+/* diff bar */
+once($('#diff'),()=>$$('#diff i').forEach(i=>i.style.width=i.dataset.w+'%'),.5);
+
+/* journey */
+const J=[
+ {n:'Awareness',a:'Potential members discover the service through online ads, social media or word of mouth, then visit the website or space to learn more.',t:'Social media, local art communities, posters nearby and in art supply stores.',th:'“This could be a great way to save money and reduce waste.” · “How does this work, and is it worth it for me?”'},
+ {n:'Consideration',a:'Researching subscription prices and available materials; reading reviews or asking for recommendations.',t:'Google reviews, customer testimonials, in-store staff.',th:'“Will this subscription have the materials I need for my projects?” · “Is this convenient and cost-effective compared to buying new?”'},
+ {n:'Subscription',a:'Signing up online or in-store; exploring member benefits like access to rare materials or workshop discounts.',t:'Registration desk and confirmation email.',th:'“This process was simple and straightforward.” · “I hope this fulfils my creative needs.”'},
+ {n:'Usage',a:'Visiting the space to browse and use art materials.',t:'In-store staff and fellow subscribers.',th:'“This space is inspiring and has everything I need.” · “I’m glad I joined; it’s great to see these materials reused.”'},
+ {n:'Feedback',a:'Giving feedback through surveys or reviews; renewing or referring others.',t:'Post-usage surveys, customer service, referral programmes, loyalty rewards.',th:'“I love this service; it’s been a huge help in my art journey.” · “What new materials will be available next month?”'}];
+const EMO=[['Hopeful',.21,.33],['Anxious',.11,.84],['Curious',.2,.64],['Skeptical',.31,.4],['Confident',.42,.2],['Nervous',.5,.96],['Relieved',.58,.6],['Satisfied',.67,.38],['Proud',.85,.28],['Loyal',.98,.25]];
+const STAGE_X=[[0,.2],[.2,.4],[.4,.6],[.6,.8],[.8,1]];
+const EX=[.01,.11,.2,.31,.42,.5,.58,.67,.85,.98];
+const js=$('#jsteps'),jp=$('#jpanel'),sv=$('#jsvg');
+js.innerHTML=J.map((j,i)=>`<button role="tab" aria-selected="${i==0}" data-i="${i}">${j.n}</button>`).join('');
+const X=v=>30+v*940,Y=v=>20+v*140;
+let pts=EMO.map((e,i)=>[X(EX[i]),Y(e[2])]);
+sv.innerHTML=`<rect id="jhl" x="0" y="0" width="200" height="200" fill="rgba(252,201,109,.35)" rx="10"/><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#171636" stroke-width="2.5" id="jline"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#171636"/><text class="jl" x="${p[0]+8}" y="${p[1]+(EMO[i][2]>.7?16:-8)}">${EMO[i][0]}</text>`).join('')}`;
+const jl=$('#jline');if(!RM){const L=jl.getTotalLength();jl.style.strokeDasharray=L;jl.style.strokeDashoffset=L;jl.style.transition='stroke-dashoffset 2.2s ease';once(sv,()=>jl.style.strokeDashoffset=0,.4)}
+const hl=$('#jhl');hl.style.transition='x .4s ease';
+function showJ(i){const j=J[i];$$('button',js).forEach((b,k)=>b.setAttribute('aria-selected',k==i));hl.setAttribute('x',30+i*188);hl.setAttribute('width',188);
+ jp.innerHTML=`<div class="fadeswap"><h4>Customer action</h4><p>${j.a}</p></div><div class="fadeswap"><h4>Touchpoints</h4><p>${j.t}</p></div><div class="th fadeswap"><h4>Thoughts</h4><p>${j.th}</p></div>`}
+js.onclick=e=>{const b=e.target.closest('button');if(b)showJ(+b.dataset.i)};showJ(0);
+
+/* 3D autoplay */
+const TD=[['3d-overview','3D overview'],['3d-iso','Isometric view of the full space'],['3d-top','Top view'],['3d-angle','Corner view with lockers'],['3d-reception','Reception desk and pin-up walls'],['3d-table','Drafting table with stools']];
+const ts=$('#tstage'),tt=$('#tthumbs');
+ts.innerHTML=TD.map((t,i)=>`<img src="img/${t[0]}.jpg" alt="${t[1]} of the stationery bank (3D model)" class="${i==0?'on':''}" loading="lazy">`).join('')+`<span class="lbl" id="tlbl">${TD[0][1]}</span>`;
+tt.innerHTML=TD.map((t,i)=>`<button role="tab" aria-selected="${i==0}" data-i="${i}" aria-label="${t[1]}"><img src="img/${t[0]}.jpg" alt="" loading="lazy"></button>`).join('');
+let ti=0,tH=false,tV=false,tT=null;
+function showT(i){ti=i;$$('img',ts).forEach((im,k)=>im.classList.toggle('on',k==i));$$('button',tt).forEach((b,k)=>b.setAttribute('aria-selected',k==i));$('#tlbl').textContent=TD[i][1]}
+function sched(){clearTimeout(tT);$$('button',tt).forEach(b=>b.classList.remove('run'));if(RM||tH||!tV)return;const c=$$('button',tt)[ti];void c.offsetWidth;c.classList.add('run');tT=setTimeout(()=>{showT((ti+1)%TD.length);sched()},4000)}
+tt.onclick=e=>{const b=e.target.closest('button');if(b){showT(+b.dataset.i);sched()}};
+const tw=$('.three');tw.addEventListener('pointerenter',()=>{tH=true;sched()});tw.addEventListener('pointerleave',()=>{tH=false;sched()});tw.addEventListener('focusin',()=>{tH=true;sched()});tw.addEventListener('focusout',()=>{tH=false;sched()});
+new IntersectionObserver(es=>es.forEach(e=>{tV=e.isIntersecting;sched()}),{threshold:.35}).observe(tw);
+
+/* lightbox */
+const lb=$('#lb'),lbi=$('img',lb),lbp=$('p',lb);let lastF=null;
+document.addEventListener('click',e=>{const f=e.target.closest('.photo,.dview,.layout2d,.tstage');if(!f)return;const im=f.classList.contains('tstage')?$('img.on',f):$('img',f);if(!im)return;lastF=document.activeElement;lbi.src=im.src;lbi.alt=im.alt;lbp.textContent=f.dataset.cap||im.alt;if(document.documentElement.classList.contains('embedded')){const P=window.parent,ft=window.frameElement.getBoundingClientRect().top;lb.style.top=Math.max(0,-ft)+'px';lb.style.height=P.innerHeight+'px'}lb.classList.add('on');$('button',lb).focus({preventScroll:true})});
+const closeLb=()=>{lb.classList.remove('on');lastF&&lastF.focus&&lastF.focus()};
+lb.onclick=e=>{if(e.target===lb||e.target.tagName==='BUTTON')closeLb()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))closeLb()});
+})();
+</script>
+</body>
+</html>
