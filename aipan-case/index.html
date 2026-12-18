@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aipan · The art of Kumaon · Brand &amp; experience case study</title>
+<meta name="claude:search" content="An interactive design case study on Aipan, the GI-tagged ritual folk art of Kumaon, Uttarakhand, drawn in white rice paste on red earth. Visitors move through Discover, Define and Design: systems mapping, motifs, a youth survey, stakeholders, an empathy map, AEIOU, a persona, a journey map, a value proposition canvas, brand identity, and three interventions, digital, physical and phygital, including a pattern you can colour in. Geru red and rice-paste white with Devanagari titles. Also a heritage branding, cultural tourism or service design portfolio.">
+<meta name="color-scheme" content="light">
+<style>
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Hind;src:url(fonts/hind-devanagari-500-normal.woff2) format("woff2");font-weight:500;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:Hind;src:url(fonts/hind-devanagari-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+:root{--m:#A11A1C;--m2:#6E1012;--m3:#F6E0DC;--k:#C9A46A;--k2:#EFE4D0;--cream:#FAF5EC;--paste:#FFFDF8;--ink:#2A1C1A;--ink2:#4B3A36;--grey:#7A6A63;--line:#E2D6C4;--max:1180px;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.06;letter-spacing:-.015em}
+h2{font-size:clamp(34px,4.4vw,56px)}
+h3{font-size:clamp(22px,2.2vw,29px)}
+.hi{font-family:Hind,Fraunces,serif;font-weight:600;letter-spacing:0}
+em.it{font-family:Fraunces;font-style:italic;font-weight:400;color:var(--m)}
+.k{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--m)}
+.k::before{content:"";width:22px;height:2px;background:currentColor}
+.lead{font-size:clamp(17.5px,1.5vw,20px);color:var(--ink2);max-width:62ch}
+.note{font-size:13px;color:var(--grey)}
+section{padding:116px 0;position:relative}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:18px 64px;align-items:end;margin-bottom:52px}
+.sec-head .k{grid-column:1/-1;margin-bottom:6px}
+.strip{height:44px;background:url(img/border-full.jpg) repeat-x center/auto 100%}
+.dots{height:14px;background:radial-gradient(circle,var(--paste) 2.4px,transparent 2.8px) 0 50%/14px 14px repeat-x,var(--m)}
+.phase{display:inline-flex;align-items:center;gap:10px;font-family:Fraunces;font-style:italic;font-size:15px;color:var(--grey)}
+.phase b{font-family:Inter;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;background:var(--m);color:#fff;padding:4px 10px;border-radius:99px}
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s;color:#fff}
+.nav.s{background:rgba(250,245,236,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);color:var(--ink)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces;font-size:20px;font-weight:500}
+.logo img{width:30px;height:30px;filter:drop-shadow(0 0 0 transparent)}
+.nav.s .logo img{background:var(--m);border-radius:50%;padding:2px}
+.nav ul{display:flex;gap:2px;list-style:none}
+.nav ul a{display:block;padding:8px 12px;border-radius:99px;font-size:14px;font-weight:500;text-decoration:none;transition:background .2s}
+.nav ul a:hover{background:rgba(127,127,127,.14)}
+.nav ul a.on{background:var(--m);color:#fff}
+.menu-b{display:none;border:1.5px solid currentColor;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--k);width:0}
+/* hero */
+.hero{min-height:calc(var(--vh,1vh)*100);display:grid;grid-template-columns:1.05fr .95fr;background:var(--m);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.6px) 0 0/22px 22px;pointer-events:none}
+.hero-l{padding:130px 56px 90px max(32px,calc((100vw - var(--max))/2 + 32px));display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.hero .hi.big{font-size:clamp(96px,13vw,190px);line-height:1;margin:6px 0 0;color:var(--paste)}
+.hero h1{font-size:clamp(26px,2.8vw,38px);font-weight:400;font-style:italic;color:var(--k2)}
+.hero .lead{color:rgba(255,255,255,.86);margin-top:22px;max-width:40ch;font-size:clamp(18px,1.6vw,21px)}
+.hero .k{color:var(--k2);margin-bottom:16px}
+.meta{display:grid;grid-template-columns:repeat(3,auto);gap:16px 34px;margin-top:38px;padding-top:22px;border-top:1px dotted rgba(255,255,255,.5);max-width:620px}
+.meta dt{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--k)}
+.meta dd{font-size:15px;font-weight:500;margin-top:2px;line-height:1.4}
+.hero-r{position:relative;display:grid;place-items:center;padding:110px 40px 90px}
+.mandala{position:absolute;width:min(620px,48vw);aspect-ratio:1;opacity:.16;animation:spin 120s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-r .frame{position:relative;width:min(440px,38vw);border-radius:6px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);transform:rotate(-2deg)}
+.hero-r .frame img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.hero .strip{position:absolute;left:0;right:0;bottom:0;z-index:3}
+/* glance */
+.glance{background:var(--k2);padding:0}
+.glance .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.glance .g{padding:36px 26px 38px;border-left:1px dotted var(--k)}
+.glance .g:first-child{border-left:0;padding-left:0}
+.glance b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--m);margin-bottom:8px}
+.glance p{font-size:15.5px;line-height:1.5;color:var(--ink2)}
+/* brief / double diamond */
+.brief{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.brief blockquote{font-family:Fraunces;font-size:clamp(24px,2.6vw,34px);line-height:1.3}
+.brief blockquote em{font-style:italic;color:var(--m)}
+.dd{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.dd svg{width:100%;height:auto;display:block}
+.dd .dph{cursor:pointer}
+.dd .dph path{transition:fill .3s}
+.dd .dph.on path{fill:var(--m)}
+.dd .dph.on text{fill:#fff}
+.dd text{font-family:Inter;font-weight:600;pointer-events:none}
+.ddinfo{margin-top:16px;min-height:96px}
+.ddinfo b{font-family:Fraunces;font-size:20px;font-weight:500}
+.ddinfo p{font-size:15px;color:var(--ink2);margin-top:4px}
+.ddinfo .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{padding:5px 11px;border-radius:99px;background:var(--cream);border:1px solid var(--line);font-size:13px;font-weight:500;animation:pop .4s backwards}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+/* discover */
+.quote-hi{background:var(--m);color:var(--paste);border-radius:var(--r);padding:48px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.quote-hi::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:radial-gradient(circle,var(--paste) 2.4px,transparent 2.8px) 0 50%/14px 14px repeat-x}
+.quote-hi p.hi{font-size:clamp(22px,2.4vw,30px);line-height:1.6;font-weight:500}
+.quote-hi .tr{font-family:Fraunces;font-style:italic;font-size:17px;line-height:1.55;color:var(--k2);border-left:2px dotted var(--k);padding-left:22px}
+.gi{margin-top:56px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.gi .badge{display:inline-flex;align-items:center;gap:14px;margin-bottom:16px}
+.gi .badge b{width:72px;height:72px;border-radius:50%;border:2px dotted var(--m);display:grid;place-items:center;font-family:Fraunces;font-size:22px;color:var(--m)}
+.gi .badge span{font-family:Fraunces;font-size:28px;line-height:1.1}
+.gi p{color:var(--ink2);font-size:16px}
+.gi p+p{margin-top:10px}
+.gi figure{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;position:relative}
+.gi figure figcaption{font-size:12px;color:var(--grey);margin-top:6px}
+.kumaon-pin{position:absolute;left:66%;top:78%;transform:translate(-50%,-100%);display:grid;justify-items:center;pointer-events:none}
+.kumaon-pin span{background:var(--m);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.kumaon-pin i{width:14px;height:14px;border-radius:50%;background:var(--m);border:3px solid #fff;margin-top:4px;box-shadow:0 0 0 0 rgba(161,26,28,.5);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 14px rgba(161,26,28,0)}}
+.tech{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tc{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.tc .im{display:grid;grid-template-columns:1fr 1fr;gap:4px;height:200px}
+.tc .im img{width:100%;height:200px;object-fit:cover}
+.tc .im.one{grid-template-columns:1fr}
+.tc .tx{padding:18px 20px 20px}
+.tc small{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+.tc h4{font-family:Fraunces;font-size:21px;font-weight:500;margin:2px 0 6px}
+.tc p{font-size:14.5px;color:var(--ink2)}
+.tc.bindu{background:var(--m);color:var(--paste);border-color:var(--m)}
+.tc.bindu small{color:var(--k2)}
+.tc.bindu p{color:rgba(255,255,255,.85)}
+.tc.bindu .im{background:var(--m);display:grid;place-items:center;grid-template-columns:1fr}
+.tc.bindu .im img{width:86%;height:auto;object-fit:contain}
+/* 4P systems map */
+.pmap{margin-top:80px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.quad{position:relative;aspect-ratio:1;max-width:500px;width:100%;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quad button{border-radius:var(--r);background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;align-content:center;gap:4px;padding:16px;transition:all .25s;text-align:center}
+.quad button b{font-family:Fraunces;font-size:24px;font-weight:500}
+.quad button span{font-size:12.5px;color:var(--grey);line-height:1.3}
+.quad button[aria-pressed=true]{background:var(--m);color:#fff;border-color:var(--m)}
+.quad button[aria-pressed=true] span{color:var(--k2)}
+.quad .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:28%;aspect-ratio:1;border-radius:50%;background:var(--paste);border:2px dotted var(--m);display:grid;place-items:center;font-family:Fraunces;font-size:18px;color:var(--m);pointer-events:none;box-shadow:0 0 0 10px var(--cream)}
+.pinfo{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;min-height:260px}
+.pinfo small{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+.pinfo h3{margin:6px 0 14px}
+.pinfo .chips{display:flex;flex-wrap:wrap;gap:8px}
+.pinfo .chips .chip{font-size:14px;padding:7px 13px}
+/* motifs */
+.motifs{background:var(--m);color:var(--paste)}
+.motifs .k{color:var(--k2)}
+.motifs .lead{color:rgba(255,255,255,.85)}
+.mgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.mt{border-radius:10px;overflow:hidden;position:relative;background:var(--m2);text-align:left;transition:transform .3s,box-shadow .3s}
+.mt img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .6s}
+.mt.wide{grid-column:span 2}
+.mt.wide img{aspect-ratio:2.06/1;object-fit:cover}
+.mt:hover{transform:translateY(-3px);box-shadow:0 18px 30px -16px rgba(0,0,0,.6)}
+.mt:hover img{transform:scale(1.05)}
+.mt span{position:absolute;left:8px;bottom:8px;background:var(--paste);color:var(--m);font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px}
+.mt.bindu{display:grid;place-items:center;aspect-ratio:1;background:var(--m2);border:1.5px dotted rgba(255,255,255,.5)}
+.mt.bindu i{width:22%;aspect-ratio:1;border-radius:50%;background:var(--paste);box-shadow:0 0 0 14px rgba(255,253,248,.08),0 0 0 28px rgba(255,253,248,.05)}
+.mt.bindu.sq{aspect-ratio:auto}
+.lightbox{position:fixed;inset:0;z-index:80;background:rgba(42,28,26,.88);display:grid;place-items:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .3s}
+.lightbox.on{opacity:1;pointer-events:auto}
+.lightbox figure{max-width:min(560px,90vw);text-align:center;color:var(--paste)}
+.lightbox img{width:100%;border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.lightbox figcaption{margin-top:14px;font-family:Fraunces;font-size:24px}
+.lightbox figcaption small{display:block;font-family:Inter;font-size:13px;color:var(--k2);margin-top:2px}
+.lightbox button.x{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;background:var(--paste);color:var(--ink);font-size:20px}
+.mnote{margin-top:16px;font-size:13px;color:rgba(255,255,255,.7)}
+/* survey */
+.survey{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+.big95{background:var(--m);color:var(--paste);border-radius:var(--r);padding:30px;position:relative;overflow:hidden}
+.big95 b{font-family:Fraunces;font-weight:500;font-size:clamp(80px,9vw,120px);line-height:1;display:block}
+.big95 p{font-size:16px;color:rgba(255,255,255,.85)}
+.big95::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:2px dotted rgba(255,255,255,.3)}
+.emo{margin-top:14px;display:grid;gap:10px}
+.emo div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;display:flex;gap:14px;align-items:center;font-size:15.5px;font-weight:500}
+.emo i{width:34px;height:34px;border-radius:50%;background:var(--k2);display:grid;place-items:center;font-style:normal;flex:none}
+.disc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.disc h4{font-family:Fraunces;font-size:22px;font-weight:500;margin-bottom:18px}
+.hbar{display:grid;grid-template-columns:200px 1fr 56px;gap:14px;align-items:center;margin-bottom:16px;font-size:15px}
+.hbar .t{height:30px;border-radius:6px;background:var(--cream);overflow:hidden;position:relative}
+.hbar .t i{position:absolute;inset:0 auto 0 0;width:0;background:repeating-linear-gradient(90deg,var(--m) 0 10px,#B52A2C 10px 12px);border-radius:6px;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.hbar b{font-family:Fraunces;font-size:22px;font-weight:500;color:var(--m);text-align:right}
+.want{margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.want div{background:var(--k2);border-radius:12px;padding:16px;font-size:14px;font-weight:500;line-height:1.4}
+.want i{display:block;font-style:normal;font-size:20px;margin-bottom:8px}
+/* stakeholders */
+.stake{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.srings{position:relative;max-width:500px;width:100%;aspect-ratio:1;margin:0 auto}
+.srings button{position:absolute;border-radius:50%;display:grid;place-items:start center;transition:box-shadow .3s;font-weight:600;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding-top:5.5%}
+.srings .r3{inset:0;background:var(--k2);border:2px dotted var(--k)}
+.srings .r2{inset:16%;background:var(--k)}
+.srings .r1{inset:32%;background:var(--m);color:#fff}
+.srings .ctr{position:absolute;inset:44%;border-radius:50%;background:var(--paste);display:grid;place-items:center;font-family:Fraunces;color:var(--m);font-size:17px;pointer-events:none}
+.srings button[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
+.slist{display:grid;gap:10px;margin-top:16px}
+.slist div{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;animation:pop .4s backwards;font-size:15px;font-weight:500}
+.slist i{width:30px;height:30px;border-radius:50%;background:var(--m);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:600}
+/* empathy */
+.empathy{background:#fff}
+.emap{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1.5px solid var(--ink);border-radius:var(--r);overflow:hidden;position:relative}
+.eq{padding:28px;border-color:var(--ink);transition:background .3s}
+.eq:nth-child(1){border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.eq:nth-child(2){border-bottom:1.5px solid var(--ink)}
+.eq:nth-child(3){border-right:1.5px solid var(--ink)}
+.eq h4{font-family:Fraunces;font-size:24px;font-weight:500;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.eq h4 i{font-style:normal;font-size:20px}
+.eq ul{list-style:none;display:grid;gap:8px}
+.eq li{font-size:15px;color:var(--ink2);padding-left:18px;position:relative}
+.eq li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--m)}
+.eq:hover{background:var(--cream)}
+.ecore{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:92px;height:92px;border-radius:50%;background:var(--m);color:#fff;display:grid;place-items:center;text-align:center;font-size:12px;font-weight:600;line-height:1.3;box-shadow:0 0 0 8px #fff;pointer-events:none}
+.aeiou{margin-top:90px}
+.atabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.atabs button{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:99px;border:1px solid var(--line);background:var(--cream);font-weight:500;font-size:15px}
+.atabs button i{width:32px;height:32px;border-radius:50%;background:#fff;border:1.5px solid var(--m);color:var(--m);display:grid;place-items:center;font-style:normal;font-family:Fraunces;font-size:17px;font-weight:600}
+.atabs button[aria-selected=true]{background:var(--m);color:#fff;border-color:var(--m)}
+.atabs button[aria-selected=true] i{background:var(--paste)}
+.acols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.acol{background:var(--cream);border-radius:var(--r);padding:22px;animation:pop .45s backwards;border-top:4px solid var(--k)}
+.acol:first-child{border-top-color:var(--m)}
+.acol small{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.acol p{font-size:16px;margin-top:8px;line-height:1.5}
+/* persona */
+.persona{display:grid;grid-template-columns:340px 1fr;gap:24px}
+.pc{background:var(--m);color:var(--paste);border-radius:var(--r);overflow:hidden}
+.pc img{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:top;filter:grayscale(1)}
+.pc .bd{padding:22px 24px 26px}
+.pc h3{font-size:28px}
+.pc dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin-top:10px;font-size:14.5px}
+.pc dt{color:var(--k2)}
+.pc blockquote{margin-top:16px;font-family:Fraunces;font-style:italic;font-size:17px;line-height:1.45;border-top:1px dotted rgba(255,255,255,.4);padding-top:14px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.pg small{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+.pg p{font-size:14.5px;color:var(--ink2);margin-top:6px;line-height:1.5}
+.pg p b{color:var(--ink);font-weight:600}
+.pg.span2{grid-column:span 2}
+.pg.warm{background:var(--m3);border-color:transparent}
+.story{margin-bottom:40px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+.story p{font-family:Fraunces;font-size:clamp(20px,2vw,26px);line-height:1.4}
+.story p em{color:var(--m)}
+/* journey */
+.journey{background:var(--k2)}
+.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.stages::before{content:"";position:absolute;left:10%;right:10%;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--m) 0 6px,transparent 6px 12px)}
+.st{text-align:center;padding:0 8px;position:relative}
+.st i{width:56px;height:56px;margin:0 auto;border-radius:50%;background:var(--paste);border:2px solid var(--m);color:var(--m);display:grid;place-items:center;font-style:normal;font-family:Fraunces;font-size:22px;transition:all .3s;position:relative;z-index:2}
+.st b{display:block;font-family:Fraunces;font-size:19px;font-weight:500;margin-top:12px}
+.st span{display:block;font-size:13px;color:var(--grey);margin-top:2px;line-height:1.35}
+.st[aria-pressed=true] i{background:var(--m);color:#fff;transform:scale(1.1)}
+.jout{margin-top:34px;display:grid;grid-template-columns:.9fr 1.1fr;gap:16px}
+.jout>div{background:#fff;border-radius:var(--r);padding:24px 26px}
+.jout small{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+.jout .goal{font-family:Fraunces;font-size:24px;line-height:1.3;margin-top:8px}
+.tps{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tp{padding:7px 13px;border-radius:8px;font-size:14px;font-weight:500;animation:pop .4s backwards}
+.tp.d{background:#E4EDF4;color:#2F5470}
+.tp.p{background:var(--m3);color:var(--m2)}
+.tp.g{background:#EFE6C8;color:#6B5420}
+.tleg{display:flex;gap:14px;margin-top:16px;font-size:12.5px;color:var(--grey);flex-wrap:wrap}
+.tleg span{display:inline-flex;align-items:center;gap:6px}
+.tleg i{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.sort{margin-top:56px;background:#fff;border-radius:var(--r);padding:20px}
+.sort img{border-radius:8px}
+/* hmw */
+.hmw{background:var(--ink);color:var(--paste);padding:130px 0;overflow:hidden}
+.hmw .k{color:var(--k)}
+.hmw blockquote{font-family:Fraunces;font-size:clamp(30px,4vw,54px);line-height:1.18;letter-spacing:-.02em;margin-top:24px;max-width:24ch;position:relative;z-index:2}
+.hmw blockquote em{font-style:italic;color:var(--k)}
+.hmw .mandala{right:-140px;top:50%;transform:translateY(-50%);width:560px;opacity:.12;animation:none}
+/* VPC */
+.vpc{display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:center}
+.vbox{aspect-ratio:1;position:relative;max-width:470px;width:100%;margin:0 auto}
+.vsq{background:#fff;border:2px solid var(--m);border-radius:6px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:100%}
+.vsq button:nth-child(1){grid-row:span 2;border-right:1.5px dashed var(--m)}
+.vsq button:nth-child(2){border-bottom:1.5px dashed var(--m)}
+.vcirc{border:2px solid var(--m);border-radius:50%;height:100%;position:relative;overflow:hidden;background:#fff}
+.vcirc button{position:absolute}
+.vcirc .gains{left:0;right:50%;top:0;bottom:50%;border-right:1.5px dashed var(--m);border-bottom:1.5px dashed var(--m)}
+.vcirc .pains{left:0;right:50%;top:50%;bottom:0;border-right:1.5px dashed var(--m)}
+.vcirc .jobs{left:50%;right:0;top:0;bottom:0}
+.vbox button{display:grid;place-items:center;font-family:Fraunces;font-size:18px;padding:10px;text-align:center;transition:background .25s,color .25s}
+.vbox button[aria-pressed=true]{background:var(--m);color:#fff}
+.vbox button:hover:not([aria-pressed=true]){background:var(--m3)}
+.vbox .lab{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.fit{display:grid;place-items:center;gap:6px;color:var(--m);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.fit svg{width:44px}
+.vout{margin-top:60px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;transition:border-color .3s,box-shadow .3s}
+.vcard.on{border-color:var(--m);box-shadow:0 0 0 2px var(--m)}
+.vcard small{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+.vcard h4{font-family:Fraunces;font-size:21px;font-weight:500;margin:4px 0 10px}
+.vcard ul{list-style:none;display:grid;gap:7px}
+.vcard li{font-size:15px;padding-left:18px;position:relative}
+.vcard li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--m)}
+.vcard.on li::before{background:var(--m)}
+/* brand */
+.brand{background:var(--m);color:var(--paste)}
+.brand .k{color:var(--k2)}
+.brand .lead{color:rgba(255,255,255,.85)}
+.ess{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.ess .tag{font-family:Fraunces;font-style:italic;font-size:clamp(28px,3.4vw,44px);line-height:1.2;color:var(--paste)}
+.ess .tag::before{content:"“";color:var(--k)}
+.ess .tag::after{content:"”";color:var(--k)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:56px}
+.trio div{border:1px dotted rgba(255,255,255,.5);border-radius:12px;padding:20px;position:relative}
+.trio div:not(:last-child)::after{content:"→";position:absolute;right:-16px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--paste);color:var(--m);display:grid;place-items:center;font-size:12px;z-index:2}
+.trio small{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--k2)}
+.trio p{font-family:Fraunces;font-size:20px;line-height:1.3;margin-top:6px}
+.pos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.pos div{background:var(--m2);border-radius:12px;padding:20px}
+.pos small{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--k)}
+.pos ul{list-style:none;margin-top:10px;display:grid;gap:7px}
+.pos li{font-size:15px;line-height:1.4;padding-left:16px;position:relative}
+.pos li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--paste)}
+.traits{margin-top:72px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.tw{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tw button{padding:9px 16px;border-radius:99px;border:1.5px solid rgba(255,255,255,.4);font-weight:500;font-size:15px;transition:all .25s}
+.tw button[aria-pressed=true]{background:var(--paste);color:var(--m);border-color:var(--paste)}
+.trait-out{margin-top:16px;font-family:Fraunces;font-style:italic;font-size:22px;line-height:1.35;min-height:62px}
+.voice{background:var(--paste);color:var(--ink);border-radius:var(--r);padding:26px}
+.voice small{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+.voice .w{font-family:Fraunces;font-size:26px;margin:6px 0 10px}
+.voice p{font-size:15px;color:var(--ink2)}
+.arch{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.arch div{background:var(--cream);border-radius:10px;padding:14px}
+.arch b{font-family:Fraunces;font-size:18px;font-weight:500;display:block}
+.arch span{font-size:13.5px;color:var(--ink2)}
+.exp{margin-top:72px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ex{background:var(--paste);color:var(--ink);border-radius:var(--r);padding:22px;position:relative;overflow:hidden}
+.ex b{font-family:Fraunces;font-size:28px;font-weight:500;display:block;color:var(--m)}
+.ex p{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.ex::after{content:"";position:absolute;right:-24px;bottom:-24px;width:80px;height:80px;border-radius:50%;border:2px dotted var(--k)}
+.board{margin-top:60px;border-radius:var(--r);overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+/* channels */
+.chan{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.cc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:6px}
+.cc b{font-family:Fraunces;font-size:40px;font-weight:500;color:var(--k);line-height:1}
+.cc h4{font-size:15px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.cc p{font-size:14px;color:var(--ink2)}
+.tree{margin-top:56px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px 24px}
+.tree .root{display:flex;justify-content:center}
+.node{padding:10px 18px;border-radius:10px;font-weight:600;font-size:14.5px;background:var(--m);color:#fff;text-align:center}
+.tbranches{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;position:relative}
+.tbranches::before{content:"";position:absolute;left:16.6%;right:16.6%;top:-22px;height:2px;background:var(--m)}
+.tbranches::after{content:"";position:absolute;left:50%;top:-40px;width:2px;height:18px;background:var(--m)}
+.tb{display:grid;justify-items:center;gap:10px;position:relative}
+.tb::before{content:"";position:absolute;top:-22px;left:50%;width:2px;height:22px;background:var(--m)}
+.tb .node{background:var(--k2);color:var(--ink);border:1.5px solid var(--m);min-width:140px}
+.tb .leaves{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.tb .leaves span{font-size:13px;padding:6px 11px;border-radius:99px;background:var(--cream);border:1px dashed var(--k)}
+/* interventions */
+.ivx{background:var(--cream)}
+.itabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px}
+.itabs button{text-align:left;padding:18px 20px;border-radius:var(--r);border:1.5px solid var(--line);background:#fff;transition:all .25s;display:grid;gap:2px}
+.itabs button small{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+.itabs button b{font-family:Fraunces;font-size:22px;font-weight:500}
+.itabs button span{font-size:13.5px;color:var(--grey)}
+.itabs button[aria-selected=true]{background:var(--m);border-color:var(--m);color:#fff}
+.itabs button[aria-selected=true] small,.itabs button[aria-selected=true] span{color:var(--k2)}
+.ipane[hidden]{display:none}
+.www{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.www div{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.www b{font-family:Fraunces;font-size:24px;font-weight:500;color:var(--m);display:block;margin-bottom:6px}
+.www p{font-size:15px;color:var(--ink2)}
+.ivis{margin-top:16px;display:grid;grid-template-columns:1.25fr .75fr;gap:16px;align-items:start}
+.browser{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}
+.bbar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#EFEAE0;border-bottom:1px solid var(--line)}
+.bbar i{width:10px;height:10px;border-radius:50%;background:#D5CBBB}
+.bbar .tabsb{display:flex;gap:4px;margin-left:10px;flex-wrap:wrap}
+.bbar .tabsb button{font-size:12.5px;font-weight:500;padding:5px 11px;border-radius:6px}
+.bbar .tabsb button[aria-pressed=true]{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.bview{height:520px;overflow-y:auto;scrollbar-width:thin}
+.bview img{width:100%}
+.iside{display:grid;gap:12px}
+.ta{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.ta small{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--m)}
+.ta ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ta li{font-size:13.5px;padding:5px 11px;border-radius:99px;background:var(--cream)}
+.impact{background:var(--m);color:var(--paste);border-radius:var(--r);padding:22px}
+.impact small{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--k2)}
+.impact .num{font-family:Fraunces;font-size:40px;line-height:1.05;margin:6px 0}
+.impact p{font-size:14px;color:rgba(255,255,255,.85)}
+.impact .est{display:inline-block;margin-top:10px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:1px dotted rgba(255,255,255,.6);padding:3px 8px;border-radius:99px}
+.sketch{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.sketch img{border-radius:8px}
+.colour{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:12px}
+.colour h4{font-family:Fraunces;font-size:20px;font-weight:500}
+.colour p{font-size:14px;color:var(--grey)}
+.cwrap{position:relative;max-width:340px;width:100%;margin:0 auto}
+.cwrap svg{width:100%;height:auto;display:block}
+.cwrap path,.cwrap circle{cursor:pointer;transition:fill .35s}
+.pal{display:flex;gap:8px;justify-content:center}
+.pal button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line);transition:transform .2s}
+.pal button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink);transform:scale(1.1)}
+.cprog{font-size:13px;color:var(--grey);text-align:center}
+.cprog b{color:var(--m)}
+.reset{font-size:13px;font-weight:600;color:var(--m);justify-self:center;text-decoration:underline}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;align-items:center}
+.kitbox{background:radial-gradient(circle at 50% 40%,#fff,var(--k2));border-radius:var(--r);padding:20px;position:relative}
+.kitbox img{transition:transform .6s}
+.kitbox:hover img{transform:scale(1.03) rotate(-1deg)}
+.hot{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--m);color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(161,26,28,.2);animation:ping 2s infinite}
+.kitlist{display:grid;gap:10px}
+.kitlist button{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;text-align:left;padding:14px 16px;border-radius:12px;background:#fff;border:1.5px solid var(--line);transition:all .25s}
+.kitlist button i{width:28px;height:28px;border-radius:50%;background:var(--m);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:600}
+.kitlist button b{display:block;font-size:15.5px}
+.kitlist button span{font-size:13.5px;color:var(--grey)}
+.kitlist button[aria-pressed=true]{border-color:var(--m);background:var(--m3)}
+.kitview{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;min-height:120px}
+.kitview img{border-radius:8px;width:100%}
+.kitview p{font-size:14px;color:var(--ink2);margin-top:10px}
+.hotel{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.hotel h4{font-family:Fraunces;font-size:21px;font-weight:500}
+.hotel ol{margin:10px 0 0 18px;display:grid;gap:6px;font-size:15px;color:var(--ink2)}
+/* conclusion & team */
+.concl{background:var(--k2)}
+.concl p.q{font-family:Fraunces;font-size:clamp(24px,2.8vw,36px);line-height:1.35;max-width:32ch}
+.concl p.q em{font-style:italic;color:var(--m)}
+.photos{margin-top:48px;display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:12px}
+.photos figure{border-radius:12px;overflow:hidden;height:280px;position:relative}
+.photos img{width:100%;height:100%;object-fit:cover}
+.photos figcaption{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:600;background:rgba(250,245,236,.94);padding:4px 10px;border-radius:99px}
+.team{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start}
+.me{border:1.5px solid var(--m);border-radius:var(--r);padding:28px;background:#fff;position:relative}
+.me .badge{position:absolute;top:-12px;left:22px;background:var(--m);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 11px;border-radius:99px}
+.me h3{font-size:30px}
+.me ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.me li{font-size:14px;font-weight:500;padding:7px 13px;border-radius:99px;background:var(--k2)}
+.crew{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
+.crew li{font-size:14.5px;padding:10px 14px;border-radius:10px;background:var(--cream);border:1px solid var(--line)}
+.credits{font-size:14.5px;color:var(--grey);display:grid;gap:12px}
+.credits b{color:var(--ink);font-weight:600}
+footer{background:var(--m);color:#fff;padding:0;overflow:hidden}
+footer .hi{font-size:clamp(90px,16vw,230px);line-height:1;color:var(--paste)}
+footer .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin:36px 0 40px;padding-top:20px;border-top:1px dotted rgba(255,255,255,.5);font-size:14px}
+.totop{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;background:var(--m);color:#fff;display:grid;place-items:center;z-index:40;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.totop.v{opacity:1;transform:none;pointer-events:auto}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+@media (max-width:1080px){
+ .nav ul{display:none;position:absolute;top:66px;right:20px;flex-direction:column;background:var(--cream);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:8px;min-width:200px;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
+ .nav ul.open{display:flex}
+ .menu-b{display:block}
+ .mgrid{grid-template-columns:repeat(4,1fr)}
+ .chan{grid-template-columns:repeat(3,1fr)}
+ .exp{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+ section{padding:80px 0}
+ .wrap{padding:0 20px}
+ .hero{grid-template-columns:1fr;min-height:auto}
+ .hero-l{padding:110px 20px 30px}
+ .hero-r{padding:20px 20px 90px}
+ .hero-r .frame{width:min(360px,80vw)}
+ .mandala{width:120vw}
+ .meta{grid-template-columns:1fr 1fr}
+ .glance .wrap{grid-template-columns:1fr 1fr}
+ .glance .g{padding:22px 16px;border-top:1px dotted var(--k)}
+ .glance .g:nth-child(odd){border-left:0;padding-left:0}
+ .sec-head,.brief,.quote-hi,.gi,.pmap,.survey,.stake,.persona,.story,.ess,.traits,.team,.ivis,.kit,.jout,.vout{grid-template-columns:1fr}
+ .sec-head{gap:16px;margin-bottom:36px}
+ .quote-hi{padding:30px 24px 40px}
+ .tech{grid-template-columns:1fr}
+ .want{grid-template-columns:1fr 1fr}
+ .hbar{grid-template-columns:130px 1fr 50px;font-size:14px}
+ .emap{grid-template-columns:1fr}
+ .eq{border-right:0!important;border-bottom:1.5px solid var(--ink)}
+ .eq:last-child{border-bottom:0}
+ .ecore{display:none}
+ .acols{grid-template-columns:1fr}
+ .pgrid{grid-template-columns:1fr}
+ .pg.span2{grid-column:auto}
+ .stages{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .st b{display:none}
+ .st span{display:none}
+ .st i{width:44px;height:44px;font-size:18px}
+ .stages::before{top:21px}
+ .vpc{grid-template-columns:1fr;gap:56px}
+ .fit{transform:rotate(90deg)}
+ .trio,.pos{grid-template-columns:1fr}
+ .trio div:not(:last-child)::after{right:50%;top:auto;bottom:-16px;transform:translateX(50%) rotate(90deg)}
+ .chan{grid-template-columns:1fr 1fr}
+ .tbranches{grid-template-columns:1fr;gap:22px}
+ .tbranches::before,.tbranches::after,.tb::before{display:none}
+ .itabs{grid-template-columns:1fr}
+ .www{grid-template-columns:1fr}
+ .bview{height:420px}
+ .photos{grid-template-columns:1fr 1fr}
+ .photos figure{height:200px}
+ .photos figure:first-child{grid-column:1/-1}
+}
+@media (max-width:560px){
+ body{font-size:16px}
+ .mgrid{grid-template-columns:repeat(2,1fr)}
+ .exp{grid-template-columns:1fr}
+ .chan{grid-template-columns:1fr}
+ .crew{grid-template-columns:1fr}
+ .want{grid-template-columns:1fr}
+ .hbar{grid-template-columns:1fr 50px}
+ .hbar span:first-child{grid-column:1/-1}
+}
+
+/* embedded in the portfolio (iframe) */
+html.embedded .nav,html.embedded .totop{display:none!important}
+html.embedded .lightbox{position:absolute;inset:auto;left:0;right:0;top:0;height:100vh}
+</style>
+<script>(function(){var emb=false;try{emb=window.parent!==window&&!!window.parent.document}catch(e){}
+if(!emb)return;var d=document.documentElement,P=window.parent;d.classList.add('embedded');
+function v(){d.style.setProperty('--vh',(P.innerHeight/100)+'px')}v();P.addEventListener('resize',v);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);
+ var t=id&&document.getElementById(id);if(!t)return;e.preventDefault();
+ var y=t.getBoundingClientRect().top+window.frameElement.getBoundingClientRect().top+P.scrollY-20;
+ P.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},true);})();</script>
+</head>
+<body>
+
+<nav class="nav" id="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="img/logo-mark.png" alt="" width="30" height="30">Aipan</a>
+    <button class="menu-b" id="menuB" aria-expanded="false" aria-controls="navList">Menu</button>
+    <ul id="navList">
+      <li><a href="#discover">Discover</a></li>
+      <li><a href="#motifs">Motifs</a></li>
+      <li><a href="#people">People</a></li>
+      <li><a href="#define">Define</a></li>
+      <li><a href="#brand">Brand</a></li>
+      <li><a href="#interventions">Interventions</a></li>
+    </ul>
+  </div>
+  <div class="prog" id="prog"></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-l">
+    <span class="k">Heritage brand &amp; experience design · 2025</span>
+    <div class="hi big" lang="hi">एपन</div>
+    <h1>Aipan, the art of Kumaon</h1>
+    <p class="lead">A plan to take Uttarakhand's GI-tagged ritual folk art to a global audience, as a mindful practice rather than just decoration.</p>
+    <dl class="meta">
+      <div><dt>Programme</dt><dd>M.Des, NIFT<br>Gandhinagar</dd></div>
+      <div><dt>Region</dt><dd>Kumaon,<br>Uttarakhand</dd></div>
+      <div><dt>Team</dt><dd>Group 1 ·<br>4 designers</dd></div>
+    </dl>
+  </div>
+  <div class="hero-r">
+    <svg class="mandala" viewBox="-100 -100 200 200" aria-hidden="true" id="heroMandala"></svg>
+    <div class="frame"><img src="img/framed.jpg" alt="A framed Aipan painting, white rice-paste mandala on red, set against Himalayan hills" width="1100" height="1100"></div>
+  </div>
+  <div class="strip" aria-hidden="true"></div>
+</header>
+
+<div class="glance">
+  <div class="wrap">
+    <div class="g"><b>The art</b><p>White rice paste (biswar) on red earth (geru), drawn on walls, floors and cloth for rituals.</p></div>
+    <div class="g"><b>The brief</b><p>Take GI-tagged Aipan global, with an honest brand and a digital experience to match.</p></div>
+    <div class="g"><b>The process</b><p>Discover, Define, Design, using systems mapping, a survey, empathy mapping, AEIOU, a persona and a journey map.</p></div>
+    <div class="g"><b>The output</b><p>A brand identity and three interventions: an official listing, a wellness installation and a hotel welcome kit.</p></div>
+  </div>
+</div>
+
+<!-- BRIEF -->
+<section id="brief">
+  <div class="wrap">
+    <div class="brief">
+      <div class="rv">
+        <span class="k">01 · Project brief</span>
+        <blockquote style="margin-top:18px">Position Uttarakhand's GI-tagged folk art Aipan for <em>global recognition</em>, with an intuitive digital experience and a strong brand that shows its authenticity, heritage and market relevance.</blockquote>
+      </div>
+      <div class="dd rv">
+        <svg viewBox="0 0 600 220" role="group" aria-label="Design process: Discover, Define, Design" id="ddSvg"></svg>
+        <div class="ddinfo" id="ddInfo" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCOVER -->
+<section id="discover" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="k">02 · Discover</span>
+      <h2>Not decoration. <em class="it">Devotion.</em></h2>
+      <p class="lead">We started with what Aipan means to the people who draw it. Then we looked at how it is protected, how it is made, and who and what surrounds it.</p>
+    </div>
+    <div class="quote-hi rv">
+      <p class="hi" lang="hi">एपन उत्तराखंड की पारंपरिक लोककला है, जो बिंदु और रूपों के माध्यम से जीवन के सोलह संस्कारों को दर्शाती है। यह केवल सजावट नहीं, बल्कि आस्था और संस्कृति की अभिव्यक्ति है।</p>
+      <p class="tr">Aipan is Uttarakhand's traditional folk art. Through dots and forms, it depicts the sixteen sacraments of life. It is not just decoration: it is an expression of faith and culture.</p>
+    </div>
+
+    <div class="gi">
+      <div class="rv">
+        <div class="badge"><b>GI</b><span>Geographical Indication<br>tag, 2021</span></div>
+        <p>Aipan received the GI tag because it is a traditional ritual folk art rooted in the heritage of Kumaon. It is known for intricate white patterns in rice paste on red backgrounds, drawn at entrances, on walls and in places of worship during festivals and ceremonies.</p>
+        <p>The tag recognises Aipan as an exclusive cultural product of Kumaon. It aims to protect the art from imitation, raise artisans' incomes and promote it in India and abroad.</p>
+      </div>
+      <figure class="rv"><img src="img/map.jpg" alt="Map of Uttarakhand's districts, with Kumaon in the south-east" loading="lazy"><div class="kumaon-pin" aria-hidden="true"><span>Kumaon · Almora, Nainital</span><i></i></div><figcaption>Map: Wikimedia Commons</figcaption></figure>
+    </div>
+
+    <div class="tech">
+      <div class="tc rv"><div class="im"><img src="img/geru.jpg" alt="Red ochre earth powder" loading="lazy"><img src="img/drawing.jpg" alt="Fingers drawing white lines on red ground" loading="lazy"></div><div class="tx"><small>Technique</small><h4>Geru + biswar</h4><p>A layer of geru (red earth clay), then patterns drawn by finger in white rice paste.</p></div></div>
+      <div class="tc rv"><div class="im one"><img src="img/wall-artist.jpg" alt="An artist painting large Aipan mandalas on a village house wall" loading="lazy"></div><div class="tx"><small>Medium</small><h4>Wall, floor, cloth</h4><p>Thresholds, prayer rooms and courtyards, and now décor and clothing.</p></div></div>
+      <div class="tc bindu rv"><div class="im"><img src="img/bindu-square.png" alt="A dot, an arrow, and a full Aipan chowki that grew from it" loading="lazy"></div><div class="tx"><small>Philosophy</small><h4>It begins at the bindu</h4><p>Aipan is seen as meditation. The ritual centres attention on the bindu, the centre of all being.</p></div></div>
+    </div>
+
+    <div class="pmap">
+      <div class="rv">
+        <span class="k">Systems map</span>
+        <h3 style="margin:12px 0 10px">People, place, practice, product.</h3>
+        <p class="lead" style="font-size:16.5px">We mapped the Aipan system in four parts: who is involved, where it lives, how it is made, and what it becomes. Select a quadrant.</p>
+        <div class="pinfo" id="pinfo" style="margin-top:22px" aria-live="polite"></div>
+      </div>
+      <div class="quad rv" id="quad">
+        <button data-q="0" aria-pressed="true"><b>People</b><span>Who is involved and affected</span></button>
+        <button data-q="1" aria-pressed="false"><b>Place</b><span>Where Aipan lives and spreads</span></button>
+        <button data-q="2" aria-pressed="false"><b>Practice</b><span>How it is made and lived</span></button>
+        <button data-q="3" aria-pressed="false"><b>Product</b><span>What it becomes</span></button>
+        <div class="core">Aipan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOTIFS -->
+<section id="motifs" class="motifs">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="k">03 · Motifs &amp; patterns</span>
+      <h2>A visual language <em class="it" style="color:var(--k2)">of blessings.</em></h2>
+      <p class="lead">Every pattern starts and ends at the bindu. We redrew the main symbols, chowkis and borders as a motif library for the brand. Select one to see it larger.</p>
+    </div>
+    <div class="mgrid" id="mgrid"></div>
+    <p class="mnote rv">Motif artwork drawn by the team for this project.</p>
+  </div>
+</section>
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Motif"><button class="x" aria-label="Close">×</button><figure><img src="" alt=""><figcaption></figcaption></figure></div>
+
+<!-- SURVEY + STAKEHOLDERS -->
+<section id="people">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="k">04 · Survey</span>
+      <h2>Young people already <em class="it">feel it.</em></h2>
+      <p class="lead">We surveyed young people about how they found Aipan, how it makes them feel, and how they would like to experience it.</p>
+    </div>
+    <div class="survey">
+      <div class="rv">
+        <div class="big95"><b data-count="95" data-suf="%">0</b><p>of respondents were 16 to 30 years old</p></div>
+        <div class="emo">
+          <div><i aria-hidden="true">🕉</i>Calmness &amp; spirituality</div>
+          <div><i aria-hidden="true">🪔</i>Festive feeling &amp; nostalgia</div>
+          <div><i aria-hidden="true">🏡</i>Connection with heritage &amp; family traditions</div>
+        </div>
+        <p class="note" style="margin-top:8px">Emotional responses to Aipan</p>
+      </div>
+      <div class="rv">
+        <div class="disc" id="disc">
+          <h4>How did they discover Aipan?</h4>
+          <div class="hbar"><span>Social media</span><span class="t"><i data-w="80"></i></span><b>80%</b></div>
+          <div class="hbar"><span>Home &amp; festivals</span><span class="t"><i data-w="57"></i></span><b>57%</b></div>
+          <div class="hbar"><span>Products (clothing, décor, diaries)</span><span class="t"><i data-w="42"></i></span><b>42%</b></div>
+          <div class="hbar"><span>School / college</span><span class="t"><i data-w="22"></i></span><b>22%</b></div>
+          <p class="note">More than one answer allowed.</p>
+        </div>
+        <h4 style="font-family:Fraunces;font-size:20px;font-weight:500;margin:26px 0 4px">How would they like to experience it?</h4>
+        <div class="want">
+          <div><i aria-hidden="true">🎓</i>Hands-on workshops in school and college</div>
+          <div><i aria-hidden="true">🛍</i>Buy Aipan products</div>
+          <div><i aria-hidden="true">🏔</i>Immersive visits to cultural sites</div>
+          <div><i aria-hidden="true">▶</i>YouTube shorts and documentaries</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stake" style="margin-top:100px">
+      <div class="rv">
+        <span class="k">Stakeholder mapping</span>
+        <h3 style="margin:12px 0 10px">From the artist outward.</h3>
+        <p class="lead" style="font-size:16.5px">Primary stakeholders make and govern Aipan, secondary ones carry it to new audiences, and tertiary ones amplify it. Select a ring.</p>
+        <div class="slist" id="slist" aria-live="polite"></div>
+      </div>
+      <div class="srings rv" id="srings">
+        <button class="r3" data-s="t" aria-pressed="false">Tertiary</button>
+        <button class="r2" data-s="s" aria-pressed="false">Secondary</button>
+        <button class="r1" data-s="p" aria-pressed="true">Primary</button>
+        <div class="ctr">Aipan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMPATHY -->
+<section class="empathy" id="empathy">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="k">05 · Empathize</span>
+      <h2>What people <em class="it">think, see, say and hear.</em></h2>
+      <p class="lead">An empathy map of the young audience, built from survey answers and conversations.</p>
+    </div>
+    <div class="emap rv">
+      <div class="eq"><h4><i aria-hidden="true">💭</i>Think &amp; feel</h4><ul><li>It's spiritual, calming, festive</li><li>Brings back childhood and family memories</li><li>Feels like a link to Indian roots</li><li>Some feel curious or nostalgic</li></ul></div>
+      <div class="eq"><h4><i aria-hidden="true">👁</i>See</h4><ul><li>On Instagram and during festivals</li><li>On diaries, clothes and décor</li><li>At home entrances and in pooja rooms</li><li>Now and then at exhibitions and art fairs</li></ul></div>
+      <div class="eq"><h4><i aria-hidden="true">🗣</i>Say &amp; do</h4><ul><li>Want to attend workshops or own Aipan products</li><li>Never saw it at school or in their city</li><li>Some already use it on clothes or notebooks</li><li>Share posts about it at festivals</li></ul></div>
+      <div class="eq"><h4><i aria-hidden="true">👂</i>Hear</h4><ul><li>From grandparents and elders</li><li>On cultural and spiritual trips</li><li>Through Instagram reels and festive stories</li><li>From peers doing similar art</li></ul></div>
+      <div class="ecore">Young<br>audience</div>
+    </div>
+
+    <div class="aeiou">
+      <div class="sec-head rv" style="margin-bottom:26px"><span class="k">AEIOU framework</span><h3 style="font-size:clamp(26px,3vw,38px)">How Aipan lives, then and now.</h3><p class="lead" style="font-size:16.5px">Each letter shows three views: the tradition, how it has changed, and where it is reaching today.</p></div>
+      <div class="atabs rv" role="tablist" id="atabs"></div>
+      <div class="acols rv" id="acols" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEFINE -->
+<section id="define">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:32px">
+      <span class="k">06 · Define</span>
+      <h2>Aipan is <em class="it">a living meditation.</em></h2>
+      <p class="lead">Its symbols, like the swastika, lotus, tulsi and shankh, come from Hindu philosophy. They express peace, protection and harmony. We defined the project around the person who carries that practice.</p>
+    </div>
+    <div class="persona">
+      <div class="pc rv">
+        <img src="img/persona.jpg" alt="Black and white portrait of an elderly woman in glasses" loading="lazy">
+        <div class="bd">
+          <span class="k" style="color:var(--k2)">User persona</span>
+          <h3 style="margin-top:8px">Meena Joshi</h3>
+          <dl><dt>Age</dt><dd>80</dd><dt>Home</dt><dd>Almora, Uttarakhand</dd><dt>Role</dt><dd>Aipan artist &amp; artisan</dd></dl>
+          <blockquote>"Aipan is not just art; it's a part of Kumaoni culture and should be protected or done right."</blockquote>
+        </div>
+      </div>
+      <div class="pgrid">
+        <div class="pg rv"><small>Personal</small><p>Her family has practised Aipan for generations. She learned from her mother and passes it on.</p></div>
+        <div class="pg rv"><small>Professional</small><p>15+ years drawing Aipan for weddings, ceremonies and festivals.</p></div>
+        <div class="pg rv"><small>Skills</small><p>Intricate designs and the right use of rice paste.</p></div>
+        <div class="pg rv"><small>Goals</small><p><b>Preserve the tradition.</b> The next generation has little accurate knowledge, and her age limits how much she can teach.</p></div>
+        <div class="pg warm rv"><small>Frustrations</small><p>She can't reach a wider audience. She needs a platform that supports traditional art and teaches the right techniques.</p></div>
+        <div class="pg rv"><small>Tech</small><p>Mainly a smartphone, with Facebook, Instagram, YouTube and WhatsApp.</p></div>
+        <div class="pg span2 rv"><small>Needs</small><p><b>Functional:</b> better ways to show the art is authentic. <b>Emotional:</b> recognition for her craft and pride in keeping her culture alive.</p></div>
+        <div class="pg rv"><small>Behaviour</small><p>Decides through family, community feedback and experience. Communicates on WhatsApp.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="journey" id="journey">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="k">Customer journey map</span>
+      <h2>From first glimpse <em class="it">to advocate.</em></h2>
+      <p class="lead">Five stages of a wellness-minded buyer, each with its own goal and touchpoints. Choose a stage.</p>
+    </div>
+    <div class="stages rv" id="stages" role="group" aria-label="Journey stages"></div>
+    <div class="jout rv" id="jout" aria-live="polite"></div>
+    <div class="tleg rv"><span><i style="background:#E4EDF4"></i>Digital</span><span><i style="background:var(--m3)"></i>Physical</span><span><i style="background:#EFE6C8"></i>Phygital</span></div>
+    <figure class="sort rv"><img src="img/cardsort.jpg" alt="Card sorting board: touchpoints grouped into digital, physical and phygital sticky notes" loading="lazy"><figcaption class="note" style="margin-top:8px">Card sorting of touchpoints into physical, digital and phygital.</figcaption></figure>
+  </div>
+</section>
+
+<!-- HMW -->
+<section class="hmw" id="hmw">
+  <svg class="mandala" viewBox="-100 -100 200 200" aria-hidden="true" id="hmwMandala"></svg>
+  <div class="wrap">
+    <span class="k rv">07 · How might we</span>
+    <blockquote class="rv">How might we turn Aipan from a traditional art form into a <em>wellness experience</em> that promotes <em>mindful living</em> around the world?</blockquote>
+  </div>
+</section>
+
+<!-- VPC -->
+<section id="vpc">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="k">Value proposition canvas</span>
+      <h2>Where Aipan meets <em class="it">what people need.</em></h2>
+      <p class="lead">The value map on the left answers the customer profile on the right. Select any part of either side to see its pair.</p>
+    </div>
+    <div class="vpc rv">
+      <div class="vbox"><div class="vsq" id="vsq">
+        <button data-v="ps" aria-pressed="false">Products &amp; services</button>
+        <button data-v="gc" aria-pressed="false">Gain creators</button>
+        <button data-v="pr" aria-pressed="true">Pain relievers</button>
+      </div><span class="lab">Value map</span></div>
+      <div class="fit" aria-hidden="true"><svg viewBox="0 0 44 24"><path d="M2 12h40M34 4l8 8-8 8M10 4L2 12l8 8" fill="none" stroke="currentColor" stroke-width="2"/></svg>fit</div>
+      <div class="vbox"><div class="vcirc" id="vcirc">
+        <button class="gains" data-v="g" aria-pressed="false">Gains</button>
+        <button class="pains" data-v="p" aria-pressed="true">Pains</button>
+        <button class="jobs" data-v="j" aria-pressed="false">Customer jobs</button>
+      </div><span class="lab">Customer segment</span></div>
+    </div>
+    <div class="vout" id="vout" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- BRAND -->
+<div class="strip" aria-hidden="true"></div>
+<section class="brand" id="brand">
+  <div class="wrap">
+    <span class="phase rv" style="color:var(--k2)"><b>Design</b>brand identity</span>
+    <div class="ess" style="margin-top:22px">
+      <div class="rv">
+        <span class="k">08 · Brand essence</span>
+        <p class="tag" style="margin-top:16px">Drawn with devotion, blessed with fortune</p>
+      </div>
+      <p class="lead rv">Aipan is a sacred signature of fortune and heritage. Each hand-drawn line invites positivity, protection and prosperity. Shared through global collaborations, this sacred geometry can become a universal design language.</p>
+    </div>
+    <div class="trio">
+      <div class="rv"><small>Brand value</small><p>Good luck and protection</p></div>
+      <div class="rv"><small>Brand story</small><p>Bringing India's culture of mindful living to the world</p></div>
+      <div class="rv"><small>Brand messaging</small><p>Aipan patterns carry blessings</p></div>
+    </div>
+    <div class="pos">
+      <div class="rv"><small>Target audience</small><ul><li>Global art and culture enthusiasts</li><li>Ethical consumers</li><li>Design and décor industry</li><li>Cultural tourism sector</li></ul></div>
+      <div class="rv"><small>Unique value proposition</small><ul><li>Handcrafted ritual art with cultural depth</li><li>GI-certified authenticity</li><li>Women-led artisan collectives</li><li>A universal look for décor, textiles and digital</li></ul></div>
+      <div class="rv"><small>Brand attributes</small><ul><li>Authentic</li><li>Sacred</li><li>Sustainable</li><li>Indian heritage</li></ul></div>
+    </div>
+
+    <div class="traits">
+      <div class="rv">
+        <span class="k">Brand persona</span>
+        <h3 style="margin:12px 0 4px">Five core traits.</h3>
+        <div class="tw" id="tw" role="group" aria-label="Personality traits"></div>
+        <p class="trait-out" id="traitOut" aria-live="polite"></p>
+      </div>
+      <div class="voice rv">
+        <small>Tone of voice</small>
+        <p class="w">Warm. Spiritual. Artful. Hopeful.</p>
+        <p>It speaks like a calm elder giving a blessing at the threshold, or a young artisan sharing wisdom through each stroke. It soothes, informs and inspires.</p>
+        <small style="display:block;margin-top:18px">Brand archetype</small>
+        <div class="arch"><div><b>The Creator</b><span>Sparks sacred expression through art and imagination.</span></div><div><b>The Sage</b><span>Shares timeless wisdom: every pattern tells a story.</span></div></div>
+      </div>
+    </div>
+
+    <div class="exp">
+      <div class="ex rv"><b>Feel it</b><p>In wellness centres, meditation halls, art studios and digital mindfulness platforms.</p></div>
+      <div class="ex rv"><b>Learn it</b><p>At cultural retreats and hands-on workshops.</p></div>
+      <div class="ex rv"><b>Wear it</b><p>On the pichoda, spiritual wear and heritage-inspired fashion.</p></div>
+      <div class="ex rv"><b>Share it</b><p>As sacred keepsakes at weddings, housewarmings, festivals and on pilgrimages.</p></div>
+    </div>
+    <p class="lead rv" style="margin-top:28px;font-size:16.5px"><b style="color:var(--paste)">Positioning in tourism:</b> cultural plus wellness tourism, through mindful immersion in the craft, local artisans in tourist experiences, and souvenirs that stand for healing and heritage.</p>
+    <img class="board rv" src="img/brandboard.jpg" alt="Brand board: Aipan logo, tagline, technique, the bindu-to-chowki idea, and the brand value, story and messaging" loading="lazy">
+  </div>
+</section>
+<div class="strip" aria-hidden="true"></div>
+
+<!-- CHANNELS -->
+<section id="channels">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="k">09 · Possible channels</span>
+      <h2>Five ways <em class="it">into the world.</em></h2>
+      <p class="lead">We explored five channels, then narrowed them to the tourism industry, split into digital, physical and phygital areas.</p>
+    </div>
+    <div class="chan">
+      <div class="cc rv"><b>1</b><h4>Social media</h4><p>Campaigns on Instagram, YouTube and Pinterest that frame Aipan as a living ritual.</p></div>
+      <div class="cc rv"><b>2</b><h4>Government</h4><p>Official tourism platforms with GI certification, artist directories and buying options.</p></div>
+      <div class="cc rv"><b>3</b><h4>Global exhibitions</h4><p>Aipan artists at international art fairs and design shows.</p></div>
+      <div class="cc rv"><b>4</b><h4>Wellness centres</h4><p>Aipan workshops with yoga studios, ashrams and mindfulness retreats.</p></div>
+      <div class="cc rv"><b>5</b><h4>Hospitality</h4><p>Hotels and homestays use Aipan in décor, guest experiences and welcome hampers.</p></div>
+    </div>
+    <div class="tree rv" aria-label="Targeted areas">
+      <div class="root"><span class="node">Tourism industry</span></div>
+      <div class="tbranches">
+        <div class="tb"><span class="node">Digital</span><div class="leaves"><span>Incredible India</span><span>Uttarakhand Tourism</span></div></div>
+        <div class="tb"><span class="node">Physical</span><div class="leaves"><span>Meditation camps</span><span>Wellness centres</span><span>Retreats</span></div></div>
+        <div class="tb"><span class="node">Phygital</span><div class="leaves"><span>Hospitality segment</span><span>Hotel chains</span><span>Resorts</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERVENTIONS -->
+<section class="ivx" id="interventions">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="k">10 · Interventions</span>
+      <h2>Digital, physical, <em class="it">phygital.</em></h2>
+      <p class="lead">One intervention for each targeted area. Each answers what, why and how, and comes with designs and an estimated reach.</p>
+    </div>
+    <div class="itabs rv" role="tablist" id="itabs">
+      <button role="tab" aria-selected="true" aria-controls="iv0" data-i="0"><small>1 · Digital</small><b>On the official map</b><span>Ministry of Tourism listing</span></button>
+      <button role="tab" aria-selected="false" aria-controls="iv1" data-i="1"><small>2 · Physical</small><b>Colour the calm</b><span>Wellness centre installation</span></button>
+      <button role="tab" aria-selected="false" aria-controls="iv2" data-i="2"><small>3 · Phygital</small><b>A blessing to take home</b><span>Hotel welcome kit + QR</span></button>
+    </div>
+
+    <div class="ipane" id="iv0" role="tabpanel">
+      <div class="www">
+        <div><b>What?</b><p>List Aipan in the spiritual and cultural sections of the Incredible India and Uttarakhand government websites. Present it as a sacred, meditative folk art, with links to verified artists, workshops and authentic products.</p></div>
+        <div><b>Why?</b><p>Diluted, decorative versions of Aipan are being sold, and buyers can't tell the authentic patterns apart. Official recognition protects the culture and points buyers to genuine, GI-certified artisans.</p></div>
+        <div><b>How?</b><p>Work with cultural departments, NGOs and artist collectives to create trustworthy content. List all verified Aipan artists and their social media accounts in a dedicated section, so people can find them directly.</p></div>
+      </div>
+      <div class="ivis">
+        <div class="browser">
+          <div class="bbar"><i></i><i></i><i></i><div class="tabsb" id="webTabs"><button aria-pressed="true" data-w="web-home">Home</button><button aria-pressed="false" data-w="web-artform">Art form</button><button aria-pressed="false" data-w="web-artist">Artist</button></div></div>
+          <div class="bview" id="bview" tabindex="0" aria-label="Website concept, scroll to explore"><img src="img/web-home.jpg" alt="Website concept page" id="webImg"></div>
+        </div>
+        <div class="iside">
+          <div class="ta"><small>Target audience</small><ul><li>Spiritual &amp; wellness seekers</li><li>Curious travellers</li><li>Conscious consumers</li><li>Design enthusiasts</li><li>Art educators</li></ul></div>
+          <div class="impact"><small>Impact</small><p style="margin-top:8px;font-size:15px">Being on official platforms builds credibility for the art form and its artists. It protects authenticity, raises cultural awareness and supports ethical buying from government-certified creators. In the long term, it positions Aipan worldwide as a symbol of mindful, spiritual living.</p></div>
+          <p class="note">Concept redesign of tourism pages, made as a student project. Not an official government page.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ipane" id="iv1" role="tabpanel" hidden>
+      <div class="www">
+        <div><b>What?</b><p>Partner with wellness centres such as the Art of Living, Isha Foundation, Brahma Kumaris and international mindfulness institutes, so Aipan becomes known worldwide as a meditative practice.</p></div>
+        <div><b>Why?</b><p>These centres already attract people looking for calm, cultural connection and intentional living, values that match Aipan's ritual roots. Presented as a spiritual experience, Aipan becomes a new, culturally rooted form of meditation.</p></div>
+        <div><b>How?</b><p>An interactive installation: Aipan line art on the walls, drawn directly or outlined on panels. Visitors fill in the patterns together with natural colours, and the shared activity becomes a meditative ritual.</p></div>
+      </div>
+      <div class="ivis">
+        <figure class="sketch"><img src="img/install.jpg" alt="Sketches of the installation: isometric views of a room with Aipan line art on the walls, a top view and a wall pattern" loading="lazy"><figcaption class="note" style="margin-top:8px">Sketches: isometric views, top view and the wall pattern.</figcaption></figure>
+        <div class="iside">
+          <div class="colour">
+            <h4>Try it: fill the pattern</h4>
+            <p>Choose a colour, then tap the shapes. This is how the installation feels: slow, together, one shape at a time.</p>
+            <div class="pal" id="pal" role="group" aria-label="Colours"></div>
+            <div class="cwrap"><svg viewBox="-110 -110 220 220" id="cSvg" role="img" aria-label="Aipan pattern to colour"></svg></div>
+            <p class="cprog" id="cprog" aria-live="polite"></p>
+            <button class="reset" id="cReset">Start again</button>
+          </div>
+          <div class="impact"><small>Impact · team estimate</small><p class="num">2–5 million</p><p>people could meet Aipan if just 1% of the world's estimated 200–500 million meditation practitioners took part. Audience: wellness seekers, spiritual practitioners and travellers.</p><span class="est">Projection, not a measured result</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ipane" id="iv2" role="tabpanel" hidden>
+      <div class="www">
+        <div><b>What?</b><p>Hotels and resorts give guests a handcrafted Aipan frame with a QR code. Scanning it opens the art's meaning, the artist's story, a making-of video, and ways to support or buy more.</p></div>
+        <div><b>Why?</b><p>Travellers want authentic cultural experiences of the places they visit. Aipan in hospitality gives them meaningful souvenirs and supports local artisans, in line with values of authenticity, sustainability and social impact.</p></div>
+        <div><b>How?</b><p>Aipan artists work directly with resorts and hotels to make the frames. Each frame's QR code links to the story of the art and a profile of the artist.</p></div>
+      </div>
+      <div class="kit">
+        <div class="kitbox"><img src="img/kit.png" alt="Open gift box with a framed Aipan painting, a pamphlet and coupon cards" loading="lazy"></div>
+        <div>
+          <h3 style="font-size:24px;margin-bottom:12px">What's in the kit</h3>
+          <div class="kitlist" id="kitlist">
+            <button aria-pressed="true" data-k="0"><i>1</i><span><b>Painting</b><span>A handcrafted Aipan frame with a QR code</span></span></button>
+            <button aria-pressed="false" data-k="1"><i>2</i><span><b>Pamphlet</b><span>The art form, the artist and where the design comes from</span></span></button>
+            <button aria-pressed="false" data-k="2"><i>3</i><span><b>Discount coupons</b><span>Codes for future purchases from the artisans</span></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="kitview" id="kitview" aria-live="polite"></div>
+      <div class="ivis" style="grid-template-columns:1fr 1fr">
+        <div class="hotel"><h4>When culture greets guests</h4><p class="note" style="margin-top:4px">How hotels and resorts can promote Aipan</p><ol><li>Aipan experience corners with demos in lounges</li><li>Phygital welcome hampers in premium suites</li><li>Aipan storytelling touchpoints in rooms</li><li>Rotating art walls or Aipan-themed décor</li><li>Seasonal artist-residency workshops</li></ol><p class="note" style="margin-top:12px">Optional: guests leave notes for the artists through the QR code, so appreciation flows both ways.</p></div>
+        <div class="impact"><small>Impact · team estimate</small><p class="num">10,000+</p><p>meaningful interactions per location each year, if 1% of guests engage, across Indian hotel chains with a global presence such as Taj (13 countries) and Oberoi (7 countries). Audience: domestic and international travellers at eco-stays, heritage and luxury hotels, and resorts.</p><span class="est">Projection, not a measured result</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section class="concl" id="conclusion">
+  <div class="wrap">
+    <span class="k rv">Conclusion</span>
+    <p class="q rv" style="margin-top:18px">Aipan has the potential to become <em>a global symbol of mindful living</em>, preserved in its authentic form and heard on global platforms.</p>
+    <p class="lead rv" style="margin-top:18px">Through interactive experiences, wellness partnerships and ethical storytelling, the project connects tradition with today. Systems mapping, stakeholder work and immersive design keep the art authentic while carrying it further.</p>
+    <div class="photos">
+      <figure class="rv"><img src="img/women.jpg" alt="Kumaoni women in traditional dress standing in a line" loading="lazy"><figcaption>Kumaon</figcaption></figure>
+      <figure class="rv"><img src="img/rice-paste-2.jpg" alt="Hand drawing white rice-paste patterns on red ground" loading="lazy"><figcaption>Biswar on geru</figcaption></figure>
+      <figure class="rv"><img src="img/women-aipan.jpg" alt="Women seated around an Aipan drawing" loading="lazy"><figcaption>A shared practice</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="wrap">
+    <div class="sec-head rv" style="margin-bottom:36px">
+      <span class="k">Team &amp; credits</span>
+      <h2 style="font-size:clamp(30px,3.6vw,46px)">Group 1, <em class="it">four designers.</em></h2>
+    </div>
+    <div class="team">
+      <div class="me rv">
+        <span class="badge">My contribution</span>
+        <h3>Sahil Singh Pawar</h3>
+        <ul><li>Research analysis</li><li>Design system</li><li>Concept</li><li>Motif design</li><li>Presentation</li></ul>
+        <ul class="crew" aria-label="Team members"><li><b>Sahil Singh Pawar</b></li><li>Vaishnavi</li><li>Pritam</li><li>Neha</li></ul>
+      </div>
+      <div class="credits rv">
+        <p><b>Context:</b> M.Des, NIFT Gandhinagar, 2025.</p>
+        <p><b>Not affiliated:</b> the tourism pages, hotel kit and wellness partnerships are student concepts. They are not endorsed by the Ministry of Tourism, Uttarakhand Tourism or the brands named.</p>
+        <p><b>Images:</b> motifs, brand, sketches and renders by the team. Map from Wikimedia Commons. Some reference photos come from the original presentation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="strip" aria-hidden="true"></div>
+  <div class="wrap" style="padding-top:70px">
+    <div class="hi" lang="hi">एपन</div>
+    <div class="row"><span>Aipan · The art of Kumaon</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+/* nav */
+const nav=$('#nav'),prog=$('#prog'),tt=$('#totop');
+addEventListener('scroll',()=>{const y=scrollY;nav.classList.toggle('s',y>innerHeight*.6);prog.style.width=(y/(document.documentElement.scrollHeight-innerHeight)*100)+'%';tt.classList.toggle('v',y>900)},{passive:true});
+tt.onclick=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});
+$('#menuB').onclick=e=>{const o=$('#navList').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+$$('#navList a').forEach(a=>a.addEventListener('click',()=>{$('#navList').classList.remove('open');$('#menuB').setAttribute('aria-expanded','false')}));
+const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#navList a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('#navList a').forEach(a=>{const s=$(a.getAttribute('href'));if(s)navIO.observe(s)});
+/* reveal */
+const count=el=>{const t=+el.dataset.count,suf=el.dataset.suf||'';if(RM){el.textContent=t+suf;return}const t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/1300),e=1-Math.pow(1-p,3);el.textContent=Math.round(t*e)+suf;if(p<1)requestAnimationFrame(f)})(t0)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');$$('[data-count]',e.target).forEach(count);$$('.hbar i',e.target).forEach(i=>i.style.width=i.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+
+/* mandala generator (rice-paste dots & petals) */
+const mandala=(svg,col)=>{let h='';
+ for(let r of [[92,48,3.2],[78,40,2.4],[34,20,2.6]]){for(let i=0;i<r[1];i++){const a=i/r[1]*Math.PI*2;h+=`<circle cx="${(r[0]*Math.cos(a)).toFixed(2)}" cy="${(r[0]*Math.sin(a)).toFixed(2)}" r="${r[2]}" fill="${col}"/>`}}
+ for(let i=0;i<16;i++){const a=i*22.5;h+=`<path d="M0 -44 C 9 -54 9 -64 0 -72 C -9 -64 -9 -54 0 -44Z" transform="rotate(${a})" fill="none" stroke="${col}" stroke-width="2.2"/>`}
+ for(let i=0;i<8;i++){h+=`<path d="M0 -14 C 7 -20 7 -26 0 -30 C -7 -26 -7 -20 0 -14Z" transform="rotate(${i*45})" fill="${col}"/>`}
+ h+=`<circle r="86" fill="none" stroke="${col}" stroke-width="1.5"/><circle r="40" fill="none" stroke="${col}" stroke-width="1.5"/><circle r="6" fill="${col}"/>`;svg.innerHTML=h};
+mandala($('#heroMandala'),'#FFFDF8');mandala($('#hmwMandala'),'#C9A46A');
+
+/* double diamond */
+{const P=[['Discover','Understand the art, its people and its audience.',['Literature & GI study','Systems map','Motif study','Survey','Stakeholders','Empathy map','AEIOU']],
+ ['Define','Turn the insights into one clear direction.',['Persona','Journey map','Card sorting','How might we','Value proposition']],
+ ['Design','Build the brand and the experiences that carry it.',['Brand identity','Channels','Digital listing','Wellness installation','Hotel welcome kit']]];
+ const svg=$('#ddSvg');const shapes=['M10 110 L105 20 L200 110 L105 200 Z','M200 110 L295 20 L390 110 L295 200 Z','M390 110 L490 20 L590 110 L490 200 Z'];
+ svg.innerHTML=P.map((p,i)=>`<g class="dph" data-i="${i}" tabindex="0" role="button" aria-label="${p[0]}"><path d="${shapes[i]}" fill="${['#F6E0DC','#EFE4D0','#F6E0DC'][i]}" stroke="#A11A1C" stroke-width="1.5" stroke-dasharray="${i===1?'4 4':'0'}"/><text x="${[105,295,490][i]}" y="116" text-anchor="middle" font-size="17" fill="#2A1C1A">${p[0]}</text></g>`).join('');
+ const set=i=>{$$('.dph',svg).forEach((g,k)=>g.classList.toggle('on',k===i));$('#ddInfo').innerHTML=`<b>${P[i][0]}</b><p>${P[i][1]}</p><div class="chips">${P[i][2].map((c,j)=>`<span class="chip" style="animation-delay:${j*40}ms">${c}</span>`).join('')}</div>`};
+ $$('.dph',svg).forEach(g=>{g.onclick=()=>set(+g.dataset.i);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(+g.dataset.i)}}});set(0)}
+
+/* 4P */
+{const Q=[['People','Who is involved and affected',['Artists','Community','Consumers','Cultural NGOs','Government bodies']],
+ ['Place','Where Aipan lives and spreads',['Kumaon: Almora & Nainital','Homes','Temples','Tourist places','Community spaces','Marriage venues','Fairs','Galleries']],
+ ['Practice','How Aipan is made and lived',['White rice paste on red ground','Rituals','Pujas','Marriages','Taught mother to daughter']],
+ ['Product','What Aipan becomes and how it reaches people',['Wall','Floor','Home décor','Clothing']]];
+ const set=i=>{$$('#quad button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#pinfo').innerHTML=`<small>${Q[i][1]}</small><h3>${Q[i][0]}</h3><div class="chips">${Q[i][2].map((c,j)=>`<span class="chip" style="animation-delay:${j*40}ms">${c}</span>`).join('')}</div>`};
+ $$('#quad button').forEach((b,i)=>b.onclick=()=>set(i));set(0)}
+
+/* motifs */
+{const M=[['bindu','Bindu','The starting and ending point of all Aipan'],['m-swastika','Swastika','Symbol'],['m-shankh','Shankh','Symbol'],['m-pad','Pad chinha','Footprints'],['m-surya','Surya','Symbol'],['m-lakshmi','Lakshmi chowki','Chowki'],['m-rekha','Rekha','Border','wide'],['m-bel','Ghaneli bel','Border','wide'],['m-rekha-2','Rekha','Border','wide'],['m-parrot','Parrot','Motif'],['m-paisley','Paisley','Motif'],['m-bel-2','Bel','Border','wide']];
+ $('#mgrid').innerHTML=M.map((m,i)=>m[0]==='bindu'?`<div class="mt bindu rv" title="${m[2]}"><i></i><span>Bindu</span></div>`:`<button class="mt rv${m[3]?' wide':''}" data-i="${i}"><img src="img/${m[0]}.jpg" alt="${m[1]} motif" loading="lazy"><span>${m[1]}</span></button>`).join('');
+ $$('#mgrid .rv').forEach(el=>io.observe(el));
+ const lb=$('#lb');let last=null;
+ const close=()=>{lb.classList.remove('on');last&&last.focus()};
+ $$('#mgrid button').forEach(b=>b.onclick=()=>{const m=M[+b.dataset.i];last=b;$('img',lb).src='img/'+m[0]+'.jpg';$('img',lb).alt=m[1];$('figcaption',lb).innerHTML=`${m[1]}<small>${m[2]}</small>`;lb.classList.add('on');if(document.documentElement.classList.contains('embedded')&&window.frameElement){lb.style.top=Math.max(0,-window.frameElement.getBoundingClientRect().top)+'px';lb.style.height=window.parent.innerHeight+'px'}$('.x',lb).focus()});
+ $('.x',lb).onclick=close;lb.onclick=e=>{if(e.target===lb)close()};addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close()})}
+
+/* stakeholders */
+{const S={p:['Aipan artists & artisan communities','Local NGOs, self-help groups & craft cooperatives','Government bodies'],s:['Designers & creative professionals','Cultural institutions, art festivals & global NGOs','Buyers, collectors & tourists'],t:['Influencers, travel bloggers & media houses','Digital marketplaces & tech platforms','Educational institutions & design schools']};
+ const N={p:'Primary',s:'Secondary',t:'Tertiary'};
+ const set=k=>{$$('#srings button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));$('#slist').innerHTML=`<span class="k" style="margin-bottom:2px">${N[k]} stakeholders</span>`+S[k].map((s,i)=>`<div style="animation-delay:${i*60}ms"><i>${i+1}</i>${s}</div>`).join('')};
+ $$('#srings button').forEach(b=>b.onclick=()=>set(b.dataset.s));set('p')}
+
+/* AEIOU */
+{const A=[['A','Activities',['Women draw Aipan at religious ceremonies and festivals, and teach it informally, often mother to daughter.','Preparing the surface with ochre or red mud, then drawing with rice paste (biswar).','Aipan in workshops, design education and souvenirs.']],
+ ['E','Environment',['Traditional Kumaoni homes: prayer rooms, entrances, courtyards and walls, temples, pooja ghars and wedding venues.','Urban spaces: NGOs, design institutes and online, on Instagram and YouTube.','Government efforts: Parliament House walls, GI-tag promotion and Padma Shri awards.']],
+ ['I','Interactions',['An emotional and spiritual bond: Aipan is believed to bring prosperity and ward off negativity.','Elders teaching younger family members.','The public meets it at festivals, live demonstrations and on social media.']],
+ ['O','Objects',['Fingers or cotton swabs dipped in rice paste, on a red ochre (geru) floor or canvas.','Common motifs: bindu, swastika, lotus, peacock, panchpradip, alpana, geometric grids and deities.','Acrylics, fabric paints, stencils and digital styluses for digital Aipan.']],
+ ['U','Users',['Traditionally Kumaoni women: homemakers, ritual specialists and community elders.','Today: young artists, design students, NGOs, tourists, culture enthusiasts and branding professionals.','Urban buyers of Aipan-inspired home décor.']]];
+ const L=['Tradition','Changing','Wider reach'];
+ $('#atabs').innerHTML=A.map((a,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}"><i>${a[0]}</i>${a[1]}</button>`).join('');
+ const set=i=>{$$('#atabs button').forEach((b,k)=>b.setAttribute('aria-selected',k===i));$('#acols').innerHTML=A[i][2].map((t,j)=>`<div class="acol" style="animation-delay:${j*80}ms"><small>${L[j]}</small><p>${t}</p></div>`).join('')};
+ $$('#atabs button').forEach(b=>b.onclick=()=>set(+b.dataset.i));set(0)}
+
+/* journey */
+{const J=[['Awareness','Discover Aipan and what it means as art and wellness',[['Murals','p'],['Festivals','p'],['Social media','d'],['Websites & blogs','d'],['Word of mouth','p'],['Home','p'],['Tourism','p']]],
+ ['Consideration','Connect Aipan to personal well-being',[['Artisan videos & blogs','d'],['Product storytelling','g'],['Pop-ups','p'],['Aipan for mindfulness','g'],['Workshops','p'],['Artist-run Instagram accounts','d']]],
+ ['Purchase','Buy Aipan that is ethically and mindfully made',[['E-commerce website','d'],['Craft expos','p'],['Community meditations','p'],['Exhibitions','p'],['Small businesses','p']]],
+ ['Retention','Build a ritual and a relationship with the art form',[['Emailers','d'],['Meditative journals','g'],['Loyalty programmes','g']]],
+ ['Advocacy','Share the experience and promote its cultural value',[['Feedback','d'],['Research','d'],['Brand collaborations','g'],['Referrals','p']]]];
+ $('#stages').innerHTML=J.map((j,i)=>`<button class="st" data-i="${i}" aria-pressed="${i===0}"><i>${i+1}</i><b>${j[0]}</b><span>${j[1].split(' ').slice(0,4).join(' ')}…</span></button>`).join('');
+ const set=i=>{$$('.st').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));const j=J[i];$('#jout').innerHTML=`<div><small>Stage ${i+1} · ${j[0]}</small><p class="goal">${j[1]}</p></div><div><small>Touchpoints</small><div class="tps">${j[2].map((t,k)=>`<span class="tp ${t[1]}" style="animation-delay:${k*40}ms">${t[0]}</span>`).join('')}</div></div>`};
+ $$('.st').forEach(b=>b.onclick=()=>set(+b.dataset.i));set(0)}
+
+/* VPC */
+{const V={ps:['Products & services',['Handcrafted Aipan home décor and clothing','Workshops, a website and pop-up experiences','QR-enabled products with artist stories'],'j'],
+ gc:['Gain creators',['Access to cultural events and artist-led meditations','Aipan as a daily mindfulness practice','Support for artisans, and wellness'],'g'],
+ pr:['Pain relievers',['GI-tag-certified authenticity builds trust','Transparent sourcing from artisans','Educational content'],'p'],
+ j:['Customer jobs',['Find products that bring calm and meaning to their space','Support traditional and ethical crafts','Discover culturally rooted wellness practices'],'ps'],
+ g:['Gains',['A practice that brings focus, calm and cultural meaning','A deeper connection with Indian roots','Pride in supporting women-led artisan communities'],'gc'],
+ p:['Pains',['Wellness brands often feel very commercial','Cultural art feels hard to access','Hard to know whether products are authentic or fairly sourced'],'pr']};
+ const set=k=>{const pair=V[k][2];const left=['ps','gc','pr'].includes(k)?k:pair,right=left===k?pair:k;
+  $$('.vbox button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===left||b.dataset.v===right));
+  $('#vout').innerHTML=[left,right].map((x,i)=>`<div class="vcard${x===k?' on':''}"><small>${i?'Customer profile':'Value map'}</small><h4>${V[x][0]}</h4><ul>${V[x][1].map(l=>`<li>${l}</li>`).join('')}</ul></div>`).join('')};
+ $$('.vbox button').forEach(b=>b.onclick=()=>set(b.dataset.v));set('pr')}
+
+/* traits */
+{const T=[['Auspicious','Every line is a prayer. Every form is intentional.'],['Elegant','Refined yet rooted. Minimal yet powerful.'],['Cultural','Deeply part of Indian ritual, especially festivals and life’s turning points.'],['Uplifting','Inspires calm, grace and spiritual well-being.'],['Empowering','Revives heritage through taking part and modern expression.']];
+ $('#tw').innerHTML=T.map((t,i)=>`<button aria-pressed="${i===0}" data-i="${i}">${t[0]}</button>`).join('');
+ const set=i=>{$$('#tw button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#traitOut').textContent=T[i][1]};
+ $$('#tw button').forEach(b=>b.onclick=()=>set(+b.dataset.i));set(0)}
+
+/* interventions tabs */
+$$('#itabs button').forEach(b=>b.onclick=()=>{$$('#itabs button').forEach(x=>{x.setAttribute('aria-selected',x===b);$('#'+x.getAttribute('aria-controls')).hidden=x!==b})});
+$$('#webTabs button').forEach(b=>b.onclick=()=>{$$('#webTabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#webImg').src='img/'+b.dataset.w+'.jpg';$('#bview').scrollTop=0});
+
+/* colouring installation */
+{const svg=$('#cSvg');const cols=[['#A11A1C','Geru red'],['#C9A46A','Turmeric'],['#2F5470','Indigo'],['#5E7A3A','Leaf green'],['#FFFDF8','Rice white']];let cur=cols[0][0];
+ const shapes=[];let h='<circle r="104" fill="#FAF5EC" stroke="#2A1C1A" stroke-width="1"/>';
+ const add=(d,extra='')=>{shapes.push(1);h+=`<path class="cs" d="${d}" ${extra} fill="#fff" stroke="#2A1C1A" stroke-width="1.2"/>`};
+ for(let i=0;i<16;i++){const a=i*22.5;add('M0 -62 C 12 -74 12 -88 0 -100 C -12 -88 -12 -74 0 -62Z',`transform="rotate(${a})"`)}
+ for(let i=0;i<8;i++){const a=i*45+22.5;add('M0 -30 C 16 -40 18 -52 0 -60 C -18 -52 -16 -40 0 -30Z',`transform="rotate(${a})"`)}
+ for(let i=0;i<8;i++){const a=i*45;add('M0 -12 C 8 -18 9 -24 0 -28 C -9 -24 -8 -18 0 -12Z',`transform="rotate(${a})"`)}
+ h+='<circle class="cs" r="9" fill="#fff" stroke="#2A1C1A" stroke-width="1.2"/>';shapes.push(1);
+ for(let i=0;i<32;i++){const a=i/32*Math.PI*2;h+=`<circle cx="${(58*Math.cos(a)).toFixed(1)}" cy="${(58*Math.sin(a)).toFixed(1)}" r="1.6" fill="#2A1C1A"/>`}
+ svg.innerHTML=h;const total=$$('.cs',svg).length;
+ $('#pal').innerHTML=cols.map((c,i)=>`<button style="background:${c[0]}" aria-label="${c[1]}" aria-pressed="${i===0}" data-c="${c[0]}"></button>`).join('');
+ $$('#pal button').forEach(b=>b.onclick=()=>{cur=b.dataset.c;$$('#pal button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ const upd=()=>{const n=$$('.cs',svg).filter(s=>s.dataset.f).length;$('#cprog').innerHTML=n===total?'<b>Complete.</b> A pattern finished slowly, one shape at a time.':`<b>${n}</b> of ${total} shapes filled`};
+ $$('.cs',svg).forEach(s=>{s.setAttribute('tabindex','0');s.onclick=()=>{s.setAttribute('fill',cur);s.dataset.f=1;upd()};s.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();s.onclick()}}});
+ $('#cReset').onclick=()=>{$$('.cs',svg).forEach(s=>{s.setAttribute('fill','#fff');delete s.dataset.f});upd()};upd()}
+
+/* kit */
+{const K=[['framed.jpg','The handcrafted frame. Its QR code opens the meaning of the art, the artist’s story and a making-of video.'],['pamphlet.jpg','The pamphlet explains the art form, the artist and where the design comes from, and includes coupon codes.'],['coupon.jpg','"Extend the blessings beyond your journey": a coupon card for future purchases from the artisan community.']];
+ const set=i=>{$$('#kitlist button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#kitview').innerHTML=`<img src="img/${K[i][0]}" alt="" style="${i===0?'max-width:360px;margin:0 auto':''}"><p>${K[i][1]}</p>`};
+ $$('#kitlist button').forEach(b=>b.onclick=()=>set(+b.dataset.k));set(1)}
+</script>
+</body>
+</html>
