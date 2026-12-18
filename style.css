@@ -798,3 +798,12 @@ video.cover-img{width:100%; height:100%; object-fit:cover; display:block}
 .squad-wrap{margin-top:56px; border-top:1px solid var(--rule); padding-top:10px}
 .squad-frame{display:block; width:100%; height:100vh; border:0; border-radius:16px; background:#000; overflow:hidden}
 .squad-frame--light{background:#fff; border:1px solid var(--rule)}
+
+/* project clusters: key-number square + real screen card */
+.t-stat{display:flex; flex-direction:column; justify-content:flex-end; gap:.35vmax; padding:.8vmax; color:#fff; box-sizing:border-box}
+.t-stat b{font-family:var(--f-display); font-weight:400; font-size:clamp(18px,2vmax,34px); line-height:.95; letter-spacing:-.02em}
+.t-stat b small{font-size:.45em; font-weight:500; margin-left:.12em; letter-spacing:0}
+.t-stat em{font-style:normal; font-family:var(--f-mono); font-size:clamp(8px,.62vmax,11px); line-height:1.25; text-transform:uppercase; letter-spacing:.04em; opacity:.92}
+.t-stat--dark{color:#141414}
+.t-wire.t-shot{padding:0; display:block; background:#fff; box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.t-shot .cover-img{object-position:top center}
